@@ -1,0 +1,51 @@
+{
+  "Name": "SCREAM-NET-007-edb_jenkins_cli_probing",
+  "Priority": 290,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\.jar)(?:/|$)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "remoting=false",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "CONTAINS"
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-007"
+  }
+}

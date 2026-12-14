@@ -1,0 +1,177 @@
+{
+  "Name": "SCREAM-LLM-005-ai_agent_headless_scan",
+  "Priority": 210,
+  "Action": {
+    "Challenge": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "headlesschrome",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "playwright",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "puppeteer",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "firecrawl",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "crawl4ai",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "browseruse",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "langchain",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "mcp-client",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "headlesschrome",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "sec-ch-ua"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "CONTAINS"
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-005"
+  }
+}

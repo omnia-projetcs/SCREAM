@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-003",
+  "description": "SCREAM-NET-003: Apache Tomcat Manager & Host-Manager External Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(starts_with(lower(url_decode(http.request.uri.path)), \"/manager/html\") or starts_with(lower(url_decode(http.request.uri.path)), \"/manager/text/deploy\") or starts_with(lower(url_decode(http.request.uri.path)), \"/host-manager/html\"))"
+}

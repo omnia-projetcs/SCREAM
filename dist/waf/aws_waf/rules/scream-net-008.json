@@ -1,0 +1,52 @@
+{
+  "Name": "SCREAM-NET-008-edb_edge_vpn_gateway_probe",
+  "Priority": 300,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)^/(?:api/v1/totp/user-backup-code/|dana-ws/|ssl-vpn/hipreport\\.esp)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)sessid=.*\\.\\./",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "cookie"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-008"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-001",
+  "description": "SCREAM-NET-001: Apache HTTP Server Path Normalization Traversal",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.uri.path matches \"(?i)^/(?:cgi-bin|icons)/\") and (http.request.uri.path matches \"(?i)(?:%2e%2e|\\\\.\\\\.%2f|%2e%2e%2f|%%32%65)\")"
+}

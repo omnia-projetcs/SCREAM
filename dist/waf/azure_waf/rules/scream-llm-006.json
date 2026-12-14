@@ -1,0 +1,32 @@
+{
+  "name": "SCREAMLLM006",
+  "priority": 220,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/.well-known/ai-plugin.json",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/mcp",
+        "/.well-known/mcp",
+        "/openapi.json",
+        "/swagger.json"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 100
+}

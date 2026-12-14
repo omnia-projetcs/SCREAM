@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-008",
+  "description": "SCREAM-NET-008: Edge VPN & Firewall Gateway Remote Endpoint Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/v1/totp/user-backup-code/|dana-ws/|ssl-vpn/hipreport\\\\.esp)\") or (url_decode(http.cookie) matches \"(?i)sessid=.*\\\\.\\\\./\")"
+}

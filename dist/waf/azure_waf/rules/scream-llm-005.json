@@ -1,0 +1,61 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMLLM005Cond1",
+      "priority": 210,
+      "ruleType": "MatchRule",
+      "action": "JSChallenge",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "headlesschrome",
+            "playwright",
+            "puppeteer",
+            "firecrawl",
+            "crawl4ai",
+            "browseruse",
+            "langchain",
+            "mcp-client"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMLLM005Cond2",
+      "priority": 211,
+      "ruleType": "MatchRule",
+      "action": "JSChallenge",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Sec-CH-UA"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "headlesschrome"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

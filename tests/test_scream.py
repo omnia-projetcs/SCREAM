@@ -10,6 +10,7 @@ from pathlib import Path
 from scream.cli import main
 from scream.compilers import COMPILERS, get_compiler
 from scream.dataset import build_training_records, export_jsonl
+from scream.exploitdb import import_exploitdb_signatures
 from scream.models import load_signatures
 from scream.report import generate_html_report
 from scream.scanner import parse_log_line, scan_log_file
@@ -26,14 +27,21 @@ class TestScreamValidation(unittest.TestCase):
         errors = validate_directory(SIGNATURES_DIR, SCHEMA_PATH)
         self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
 
-    def test_all_five_categories_present(self) -> None:
+    def test_all_six_categories_present(self) -> None:
         sigs = load_signatures(SIGNATURES_DIR)
         categories = {s.category for s in sigs}
         self.assertEqual(
             categories,
-            {"web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"},
+            {
+                "web_owasp",
+                "cve",
+                "api_abuse",
+                "system_correlated",
+                "ai_llm_abuse",
+                "network_exploits",
+            },
         )
-        self.assertGreaterEqual(len(sigs), 30)
+        self.assertGreaterEqual(len(sigs), 49)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -155,10 +163,21 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         found_categories = {f.signature.category for f in result.findings}
         self.assertEqual(
             found_categories,
-            {"web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"},
+            {
+                "web_owasp",
+                "cve",
+                "api_abuse",
+                "system_correlated",
+                "ai_llm_abuse",
+                "network_exploits",
+            },
         )
         # Single login line in demo_access.log must NOT trip 100-req rate limit
         self.assertNotIn("SCREAM-API-001", result.signature_counts)
+        # New security tool and AI scanner detections trigger cleanly
+        self.assertIn("SCREAM-API-008", result.signature_counts)
+        self.assertIn("SCREAM-LLM-004", result.signature_counts)
+        self.assertIn("SCREAM-LLM-005", result.signature_counts)
 
         report_html = generate_html_report(result)
         self.assertIn("<!DOCTYPE html>", report_html)
@@ -222,6 +241,33 @@ class TestJsonlExporterAndCli(unittest.TestCase):
             self.assertTrue((waf_out / "cloudflare" / "scream_cloudflare_ruleset.json").exists())
             self.assertTrue(jsonl_out.exists())
             self.assertTrue(report_out.exists())
+
+
+class TestExploitDbImporter(unittest.TestCase):
+    def test_import_remote_csv_produces_schema_valid_signatures(self) -> None:
+        sample_csv = "\n".join(
+            [
+                "id,file,description,date_published,author,type,platform,port,date_added,date_updated,verified,codes,tags,aliases,screenshot_url,application_url,source_url",
+                '50383,exploits/multiple/remote/50383.sh,"Apache HTTP Server 2.4.49 - Path Traversal & Remote Code Execution",2021-10-05,Author,remote,multiple,80,2021-10-05,2021-10-05,1,CVE-2021-41773,,,,,',
+                '49479,exploits/multiple/remote/49479.py,"Oracle WebLogic Server - Authentication Bypass",2021-01-25,Author,remote,multiple,7001,2021-01-25,2021-01-25,1,CVE-2020-14882,,,,,',
+                '99999,exploits/linux/local/99999.c,"Linux Kernel - Local Privilege Escalation",2023-01-01,Author,local,linux,,2023-01-01,2023-01-01,1,,,,,,',
+            ]
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "imported"
+            written = import_exploitdb_signatures(
+                sample_csv,
+                out_dir,
+                types=("remote",),
+                verified_only=True,
+                limit=10,
+            )
+            # Only the 2 remote entries should be imported (local skipped)
+            self.assertEqual(len(written), 2)
+            errors = validate_directory(out_dir, SCHEMA_PATH)
+            self.assertEqual(errors, [], f"Imported signatures failed validation: {errors}")
+            imported = load_signatures(out_dir)
+            self.assertEqual({s.taxonomy.exploitdb_id for s in imported}, {"EDB-50383", "EDB-49479"})
 
 
 if __name__ == "__main__":

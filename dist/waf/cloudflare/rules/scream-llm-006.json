@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-LLM-006",
+  "description": "SCREAM-LLM-006: AI-Assisted Autonomous Recon Endpoint Probing Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(starts_with(lower(http.request.uri.path), \"/.well-known/ai-plugin.json\") or starts_with(lower(http.request.uri.path), \"/llms.txt\") or starts_with(lower(http.request.uri.path), \"/llms-full.txt\") or starts_with(lower(http.request.uri.path), \"/mcp\") or starts_with(lower(http.request.uri.path), \"/.well-known/mcp\") or starts_with(lower(http.request.uri.path), \"/openapi.json\") or starts_with(lower(http.request.uri.path), \"/swagger.json\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 100,
+    "mitigation_timeout": 300
+  }
+}

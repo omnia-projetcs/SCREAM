@@ -1,0 +1,27 @@
+{
+  "name": "SCREAMNET003",
+  "priority": 250,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/manager/html",
+        "/manager/text/deploy",
+        "/host-manager/html"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

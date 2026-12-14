@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-004",
+  "description": "SCREAM-LLM-004: AI Crawler & LLM Dataset Scraping Bot Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "((lower(http.user_agent) contains \"gptbot\") or (lower(http.user_agent) contains \"chatgpt-user\") or (lower(http.user_agent) contains \"oai-searchbot\") or (lower(http.user_agent) contains \"claudebot\") or (lower(http.user_agent) contains \"anthropic-ai\") or (lower(http.user_agent) contains \"perplexitybot\") or (lower(http.user_agent) contains \"ccbot\") or (lower(http.user_agent) contains \"bytespider\") or (lower(http.user_agent) contains \"meta-externalagent\") or (lower(http.user_agent) contains \"diffbot\") or (lower(http.user_agent) contains \"amazonbot\"))"
+}

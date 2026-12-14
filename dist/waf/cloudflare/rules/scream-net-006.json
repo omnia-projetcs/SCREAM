@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-006",
+  "description": "SCREAM-NET-006: Router & IoT HNAP / Boaform Remote Device Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:hnap1/?|boaform/admin/|gponform/diag_form|cgi-bin/luci)\")"
+}

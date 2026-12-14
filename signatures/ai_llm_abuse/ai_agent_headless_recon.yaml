@@ -1,0 +1,41 @@
+id: SCREAM-LLM-005
+title: AI Agent & Headless Browser Automation Scanner Pattern
+category: ai_llm_abuse
+severity: medium
+status: experimental
+description: Detects autonomous AI browsing agents, LLM scraping frameworks, and headless browser automation tools probing web endpoints.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Collection
+  owasp: Automated Threats
+detection:
+  logic: any
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "headlesschrome"
+        - "playwright"
+        - "puppeteer"
+        - "firecrawl"
+        - "crawl4ai"
+        - "browseruse"
+        - "langchain"
+        - "mcp-client"
+      transforms:
+        - lowercase
+    - field: header
+      header_name: Sec-CH-UA
+      operator: contains
+      values:
+        - "headlesschrome"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: challenge
+  false_positive_notes: Allowlist internal synthetic monitoring, Playwright E2E test runners, and authorized QA automation subnets.
+ai_training:
+  intent_label: ai_agent_headless_scan
+  detection_rationale: Headless browser and AI agent framework identifiers indicate automated scraping or AI-orchestrated reconnaissance.
+  benign_counterexample_note: Authorized synthetic uptime checks or CI/CD Playwright end-to-end tests running from known IPs.

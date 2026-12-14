@@ -6,12 +6,13 @@ SCREAM est une base **Detection-as-Code** de signatures d'attaques normalisées 
 
 ## Périmètre couvert
 
-- **5 familles de signatures (33 signatures)** :
+- **6 familles de signatures (49 signatures)** :
   - `web_owasp` : SQLi, XSS, Path Traversal, SSRF, NoSQLi, SSTI, XXE, Prototype Pollution, CRLF, Exposition de fichiers sensibles, Désérialisation
   - `cve` : JNDI lookup, ClassLoader binding, Spring Boot Actuator, OGNL, Proxy/Middleware Header Bypass, CMS XML-RPC & Edge probing
-  - `api_abuse` : Brute-force auth, Scanners automatisés, GraphQL Introspection, Énumération BOLA/IDOR, Password Reset Flood, JWT `alg: none`, DoS endpoints coûteux
+  - `api_abuse` : Brute-force auth, Scanners automatisés (Nikto/SQLMap/Nuclei), Fuzzers (ffuf/Gobuster/Feroxbuster), Scanners DAST (ZAP/Acunetix/Nessus/Qualys), Balayage de chemins de reconnaissance, GraphQL Introspection, Énumération BOLA/IDOR, Password Reset Flood, JWT `alg: none`, DoS endpoints coûteux
   - `system_correlated` : Webshell + exécution hôte, Command injection + télémétrie processus, Upload suspect + écriture disque, SSRF interne + trafic sortant, Admin API + changement d'identité, Tunneling HTTP + lecture fichier sensible
-  - `ai_llm_abuse` : Prompt Injection, Extraction de prompt système, Rate-limit inférence LLM
+  - `ai_llm_abuse` : Prompt Injection, Extraction de prompt système, Rate-limit inférence LLM, Crawlers/Bots IA (`GPTBot`, `ClaudeBot`, `PerplexityBot`…), Agents IA & navigateurs headless (`HeadlessChrome`, `Playwright`, `Firecrawl`, `Crawl4AI`…), Balayage autonome de manifests/endpoints IA (`/llms.txt`, `/mcp`, `/openapi.json`)
+  - `network_exploits` : Détections défensives inspirées des exploits réseau/remote **Exploit-DB** (Apache path traversal, Shellshock CGI, Tomcat Manager, WebLogic console, Citrix NetScaler, IoT/Router HNAP, Jenkins CLI, passerelles Edge/VPN, PHP-CGI, GitLab/DevOps) + importeur automatique depuis `files_exploits.csv`
 - **5 WAF supportés (format natif)** :
   - **AWS WAF v2** (JSON `Rules`)
   - **Azure WAF** (Application Gateway / Front Door `customRules` JSON)
@@ -58,6 +59,11 @@ python3 -m scream export-jsonl --format chat
 python3 scripts/scan_logs.py /chemin/vers/access.log -o dist/rapport.html
 # ou via le CLI intégré :
 python3 -m scream scan samples/demo_access.log -o dist/scream_report.html
+
+# 6. Importer des brouillons défensifs depuis le catalogue CSV Exploit-DB (type=remote)
+python3 -m scream import-exploitdb --fetch --types remote --verified-only --limit 50
+# ou depuis un clone local d'exploitdb :
+python3 -m scream import-exploitdb --csv /chemin/vers/exploitdb/files_exploits.csv --port 443 --limit 50
 ```
 
 ## Exécuter les tests

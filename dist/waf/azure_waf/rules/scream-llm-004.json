@@ -1,0 +1,35 @@
+{
+  "name": "SCREAMLLM004",
+  "priority": 200,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "User-Agent"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "gptbot",
+        "chatgpt-user",
+        "oai-searchbot",
+        "claudebot",
+        "anthropic-ai",
+        "perplexitybot",
+        "ccbot",
+        "bytespider",
+        "meta-externalagent",
+        "diffbot",
+        "amazonbot"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ]
+}

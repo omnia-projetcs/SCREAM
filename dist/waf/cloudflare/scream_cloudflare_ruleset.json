@@ -87,6 +87,35 @@
       }
     },
     {
+      "ref": "SCREAM-API-008",
+      "description": "SCREAM-API-008: Directory & Content Fuzzing Security Tool Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(http.user_agent) contains \"ffuf\") or (lower(http.user_agent) contains \"gobuster\") or (lower(http.user_agent) contains \"feroxbuster\") or (lower(http.user_agent) contains \"dirsearch\") or (lower(http.user_agent) contains \"dirbuster\") or (lower(http.user_agent) contains \"wfuzz\") or (lower(http.user_agent) contains \"katana\") or (lower(http.user_agent) contains \"projectdiscovery\")) or ((http.request.uri.path contains \"/FUZZ\") or (http.request.uri.path contains \"/WFUZZ\"))"
+    },
+    {
+      "ref": "SCREAM-API-009",
+      "description": "SCREAM-API-009: DAST & Vulnerability Assessment Scanner Pattern",
+      "enabled": true,
+      "action": "managed_challenge",
+      "expression": "((lower(http.user_agent) contains \"zaproxy\") or (lower(http.user_agent) contains \"owasp zap\") or (lower(http.user_agent) contains \"acunetix\") or (lower(http.user_agent) contains \"nessus\") or (lower(http.user_agent) contains \"qualys\") or (lower(http.user_agent) contains \"wpscan\") or (lower(http.user_agent) contains \"arachni\") or (lower(http.user_agent) contains \"w3af\") or (lower(http.user_agent) contains \"appscan\") or (lower(http.user_agent) contains \"skipfish\")) or (http.request.headers[\"x-scanner\"][0] matches \".+\") or (http.request.headers[\"acunetix-product\"][0] matches \".+\")"
+    },
+    {
+      "ref": "SCREAM-API-010",
+      "description": "SCREAM-API-010: Automated Security Reconnaissance Path Sweep Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.request.method eq \"GET\") or (http.request.method eq \"HEAD\")) and (starts_with(lower(http.request.uri.path), \"/swagger\") or starts_with(lower(http.request.uri.path), \"/openapi\") or starts_with(lower(http.request.uri.path), \"/api-docs\") or starts_with(lower(http.request.uri.path), \"/v2/api-docs\") or starts_with(lower(http.request.uri.path), \"/v3/api-docs\") or starts_with(lower(http.request.uri.path), \"/server-status\") or starts_with(lower(http.request.uri.path), \"/phpinfo\") or starts_with(lower(http.request.uri.path), \"/.well-known/\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 300,
+        "requests_per_period": 100,
+        "mitigation_timeout": 300
+      }
+    },
+    {
       "ref": "SCREAM-CVE-001",
       "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
       "enabled": true,
@@ -156,6 +185,105 @@
         "requests_per_period": 120,
         "mitigation_timeout": 300
       }
+    },
+    {
+      "ref": "SCREAM-LLM-004",
+      "description": "SCREAM-LLM-004: AI Crawler & LLM Dataset Scraping Bot Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "((lower(http.user_agent) contains \"gptbot\") or (lower(http.user_agent) contains \"chatgpt-user\") or (lower(http.user_agent) contains \"oai-searchbot\") or (lower(http.user_agent) contains \"claudebot\") or (lower(http.user_agent) contains \"anthropic-ai\") or (lower(http.user_agent) contains \"perplexitybot\") or (lower(http.user_agent) contains \"ccbot\") or (lower(http.user_agent) contains \"bytespider\") or (lower(http.user_agent) contains \"meta-externalagent\") or (lower(http.user_agent) contains \"diffbot\") or (lower(http.user_agent) contains \"amazonbot\"))"
+    },
+    {
+      "ref": "SCREAM-LLM-005",
+      "description": "SCREAM-LLM-005: AI Agent & Headless Browser Automation Scanner Pattern",
+      "enabled": true,
+      "action": "managed_challenge",
+      "expression": "((lower(http.user_agent) contains \"headlesschrome\") or (lower(http.user_agent) contains \"playwright\") or (lower(http.user_agent) contains \"puppeteer\") or (lower(http.user_agent) contains \"firecrawl\") or (lower(http.user_agent) contains \"crawl4ai\") or (lower(http.user_agent) contains \"browseruse\") or (lower(http.user_agent) contains \"langchain\") or (lower(http.user_agent) contains \"mcp-client\")) or (lower(http.request.headers[\"sec-ch-ua\"][0]) contains \"headlesschrome\")"
+    },
+    {
+      "ref": "SCREAM-LLM-006",
+      "description": "SCREAM-LLM-006: AI-Assisted Autonomous Recon Endpoint Probing Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(starts_with(lower(http.request.uri.path), \"/.well-known/ai-plugin.json\") or starts_with(lower(http.request.uri.path), \"/llms.txt\") or starts_with(lower(http.request.uri.path), \"/llms-full.txt\") or starts_with(lower(http.request.uri.path), \"/mcp\") or starts_with(lower(http.request.uri.path), \"/.well-known/mcp\") or starts_with(lower(http.request.uri.path), \"/openapi.json\") or starts_with(lower(http.request.uri.path), \"/swagger.json\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 300,
+        "requests_per_period": 100,
+        "mitigation_timeout": 300
+      }
+    },
+    {
+      "ref": "SCREAM-NET-001",
+      "description": "SCREAM-NET-001: Apache HTTP Server Path Normalization Traversal",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.uri.path matches \"(?i)^/(?:cgi-bin|icons)/\") and (http.request.uri.path matches \"(?i)(?:%2e%2e|\\\\.\\\\.%2f|%2e%2e%2f|%%32%65)\")"
+    },
+    {
+      "ref": "SCREAM-NET-002",
+      "description": "SCREAM-NET-002: CGI Environment Function Header Pattern (Shellshock)",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.user_agent contains \"() {\") or (http.user_agent contains \"(){\")) or ((http.request.headers[\"referer\"][0] contains \"() {\") or (http.request.headers[\"referer\"][0] contains \"(){\")) or ((http.cookie contains \"() {\") or (http.cookie contains \"(){\"))"
+    },
+    {
+      "ref": "SCREAM-NET-003",
+      "description": "SCREAM-NET-003: Apache Tomcat Manager & Host-Manager External Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(starts_with(lower(url_decode(http.request.uri.path)), \"/manager/html\") or starts_with(lower(url_decode(http.request.uri.path)), \"/manager/text/deploy\") or starts_with(lower(url_decode(http.request.uri.path)), \"/host-manager/html\"))"
+    },
+    {
+      "ref": "SCREAM-NET-004",
+      "description": "SCREAM-NET-004: Oracle WebLogic Console Traversal & Auth Bypass Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.path) matches \"(?i)^/console/(?:images|css)/.*\\\\.\\\\./.*console\\\\.portal\") or (url_decode(http.request.uri.path) matches \"(?i)^/wls-wsat/\"))"
+    },
+    {
+      "ref": "SCREAM-NET-005",
+      "description": "SCREAM-NET-005: Citrix ADC / NetScaler Gateway Directory Traversal Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.path) matches \"(?i)/vpn/\\\\.\\\\./vpns/\") or (url_decode(http.request.uri.path) matches \"(?i)/vpns/(?:cfg/smb\\\\.conf|portal/scripts/)\"))"
+    },
+    {
+      "ref": "SCREAM-NET-006",
+      "description": "SCREAM-NET-006: Router & IoT HNAP / Boaform Remote Device Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:hnap1/?|boaform/admin/|gponform/diag_form|cgi-bin/luci)\")"
+    },
+    {
+      "ref": "SCREAM-NET-007",
+      "description": "SCREAM-NET-007: Jenkins CLI & Script Console External Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\\\.jar)(?:/|$)\") or (lower(http.request.uri.query) contains \"remoting=false\")"
+    },
+    {
+      "ref": "SCREAM-NET-008",
+      "description": "SCREAM-NET-008: Edge VPN & Firewall Gateway Remote Endpoint Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/v1/totp/user-backup-code/|dana-ws/|ssl-vpn/hipreport\\\\.esp)\") or (url_decode(http.cookie) matches \"(?i)sessid=.*\\\\.\\\\./\")"
+    },
+    {
+      "ref": "SCREAM-NET-009",
+      "description": "SCREAM-NET-009: PHP-CGI Argument Injection Query Flag Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.query) matches \"(?i)(?:%ad|-)d\\\\s*allow_url_include\") or (url_decode(http.request.uri.query) matches \"(?i)(?:%ad|-)d\\\\s*auto_prepend_file\"))"
+    },
+    {
+      "ref": "SCREAM-NET-010",
+      "description": "SCREAM-NET-010: GitLab & DevOps Unauthenticated Upload & Runner Probing",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:uploads/user|api/v4/runners)(?:/|$)\")"
     },
     {
       "ref": "SCREAM-SYS-001",

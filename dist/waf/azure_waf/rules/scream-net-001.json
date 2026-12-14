@@ -1,0 +1,35 @@
+{
+  "name": "SCREAMNET001",
+  "priority": 230,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:cgi-bin|icons)/"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:%2e%2e|\\.\\.%2f|%2e%2e%2f|%%32%65)"
+      ],
+      "transforms": []
+    }
+  ]
+}

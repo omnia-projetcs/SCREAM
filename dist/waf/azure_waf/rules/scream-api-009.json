@@ -1,0 +1,84 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI009Cond1",
+      "priority": 90,
+      "ruleType": "MatchRule",
+      "action": "JSChallenge",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "zaproxy",
+            "owasp zap",
+            "acunetix",
+            "nessus",
+            "qualys",
+            "wpscan",
+            "arachni",
+            "w3af",
+            "appscan",
+            "skipfish"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI009Cond2",
+      "priority": 91,
+      "ruleType": "MatchRule",
+      "action": "JSChallenge",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Scanner"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            ".+"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI009Cond3",
+      "priority": 92,
+      "ruleType": "MatchRule",
+      "action": "JSChallenge",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Acunetix-Product"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            ".+"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

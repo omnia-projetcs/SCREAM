@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET004",
+  "priority": 260,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/console/(?:images|css)/.*\\.\\./.*console\\.portal",
+        "(?i)^/wls-wsat/"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

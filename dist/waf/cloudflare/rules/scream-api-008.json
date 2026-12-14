@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-008",
+  "description": "SCREAM-API-008: Directory & Content Fuzzing Security Tool Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(http.user_agent) contains \"ffuf\") or (lower(http.user_agent) contains \"gobuster\") or (lower(http.user_agent) contains \"feroxbuster\") or (lower(http.user_agent) contains \"dirsearch\") or (lower(http.user_agent) contains \"dirbuster\") or (lower(http.user_agent) contains \"wfuzz\") or (lower(http.user_agent) contains \"katana\") or (lower(http.user_agent) contains \"projectdiscovery\")) or ((http.request.uri.path contains \"/FUZZ\") or (http.request.uri.path contains \"/WFUZZ\"))"
+}

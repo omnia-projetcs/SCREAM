@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-005-nosql_injection",
-  "Priority": 270,
+  "Priority": 430,
   "Action": {
     "Block": {}
   },

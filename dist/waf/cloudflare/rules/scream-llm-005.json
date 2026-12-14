@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-005",
+  "description": "SCREAM-LLM-005: AI Agent & Headless Browser Automation Scanner Pattern",
+  "enabled": true,
+  "action": "managed_challenge",
+  "expression": "((lower(http.user_agent) contains \"headlesschrome\") or (lower(http.user_agent) contains \"playwright\") or (lower(http.user_agent) contains \"puppeteer\") or (lower(http.user_agent) contains \"firecrawl\") or (lower(http.user_agent) contains \"crawl4ai\") or (lower(http.user_agent) contains \"browseruse\") or (lower(http.user_agent) contains \"langchain\") or (lower(http.user_agent) contains \"mcp-client\")) or (lower(http.request.headers[\"sec-ch-ua\"][0]) contains \"headlesschrome\")"
+}

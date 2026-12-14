@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scream.compilers import get_compiler, list_vendors
 from scream.dataset import export_jsonl
+from scream.exploitdb import fetch_exploitdb_csv, import_exploitdb_signatures
 from scream.models import load_signatures
 from scream.report import write_html_report
 from scream.scanner import scan_log_file
@@ -24,6 +25,7 @@ CATEGORY_CHOICES = [
     "api_abuse",
     "system_correlated",
     "ai_llm_abuse",
+    "network_exploits",
 ]
 
 
@@ -150,6 +152,39 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_import_exploitdb(args: argparse.Namespace) -> int:
+    if args.csv:
+        csv_path = Path(args.csv)
+        if not csv_path.is_file():
+            print(f"[ERROR] Exploit-DB CSV not found: {csv_path}", file=sys.stderr)
+            return 1
+        csv_text = csv_path.read_text(encoding="utf-8", errors="replace")
+    elif args.fetch:
+        try:
+            csv_text = fetch_exploitdb_csv()
+        except Exception as exc:
+            print(f"[ERROR] Unable to fetch Exploit-DB CSV: {exc}", file=sys.stderr)
+            return 1
+    else:
+        print("[ERROR] Specify either --csv <files_exploits.csv> or --fetch.", file=sys.stderr)
+        return 1
+
+    types = tuple(t.strip() for t in args.types.split(",") if t.strip())
+    out_dir = Path(args.out)
+    written = import_exploitdb_signatures(
+        csv_text,
+        out_dir,
+        types=types,
+        platform=args.platform,
+        port=args.port,
+        verified_only=args.verified_only,
+        search=args.search,
+        limit=args.limit,
+    )
+    print(f"[IMPORTED] {len(written)} draft signature(s) written to {out_dir}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="scream",
@@ -229,6 +264,33 @@ def build_parser() -> argparse.ArgumentParser:
         help="Override rate-limit rule threshold for short log excerpts.",
     )
     p_scan.set_defaults(func=_cmd_scan)
+
+    p_edb = sub.add_parser(
+        "import-exploitdb",
+        help="Scaffold defensive draft signatures from Exploit-DB files_exploits.csv metadata.",
+    )
+    p_edb.add_argument("--csv", help="Path to a local Exploit-DB files_exploits.csv file.")
+    p_edb.add_argument(
+        "--fetch",
+        action="store_true",
+        help="Fetch files_exploits.csv directly from Exploit-DB on GitLab.",
+    )
+    p_edb.add_argument(
+        "--types",
+        default="remote",
+        help="Comma-separated Exploit-DB types to import (default: remote).",
+    )
+    p_edb.add_argument("--platform", help="Filter by platform (e.g., linux, hardware, multiple).")
+    p_edb.add_argument("--port", type=int, help="Filter by target network port (e.g., 80, 443, 8080).")
+    p_edb.add_argument("--verified-only", action="store_true", help="Only import verified entries.")
+    p_edb.add_argument("--search", help="Keyword filter on Exploit-DB description.")
+    p_edb.add_argument("--limit", type=int, default=25, help="Maximum signatures to generate (default: 25).")
+    p_edb.add_argument(
+        "--out",
+        default=str(DEFAULT_SIGNATURES_DIR / "network_exploits" / "imported"),
+        help="Output directory for generated draft YAML signatures.",
+    )
+    p_edb.set_defaults(func=_cmd_import_exploitdb)
 
     return parser
 

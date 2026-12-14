@@ -1,0 +1,53 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMNET007Cond1",
+      "priority": 290,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\.jar)(?:/|$)"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET007Cond2",
+      "priority": 291,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "remoting=false"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-011: Unexpected Serialized Object Marker Detection",
   "enabled": true,
-  "priority": 330,
+  "priority": 490,
   "action": "RULE_ACTION_ALERT",
   "filter": "(Cookie contains \"rO0AB\" | Cookie contains \"O:8:\\\"stdClass\\\"\") | RequestBody contains \"rO0AB\"",
   "metadata": {

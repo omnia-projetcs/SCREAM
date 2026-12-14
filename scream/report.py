@@ -22,6 +22,7 @@ _CATEGORY_LABELS = {
     "api_abuse": "Abus API & Bots",
     "system_correlated": "Corrélation Système",
     "ai_llm_abuse": "IA / LLM",
+    "network_exploits": "Exploits Réseau (EDB)",
 }
 
 _ACTION_LABELS = {
@@ -260,7 +261,8 @@ def _render_waf_recommendations(result: ScanResult) -> str:
         cat_label = _CATEGORY_LABELS.get(sig.category, sig.category)
         hits = result.signature_counts.get(sig.id, 0)
         tactics = ", ".join(sig.taxonomy.mitre_tactics)
-        extra_tax = sig.taxonomy.cve or sig.taxonomy.owasp or ""
+        ref_parts = [p for p in (sig.taxonomy.cve, sig.taxonomy.exploitdb_id, sig.taxonomy.owasp) if p]
+        extra_tax = " · ".join(ref_parts)
 
         tab_buttons: list[str] = []
         tab_panels: list[str] = []

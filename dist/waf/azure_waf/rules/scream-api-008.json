@@ -1,0 +1,59 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI008Cond1",
+      "priority": 80,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "ffuf",
+            "gobuster",
+            "feroxbuster",
+            "dirsearch",
+            "dirbuster",
+            "wfuzz",
+            "katana",
+            "projectdiscovery"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI008Cond2",
+      "priority": 81,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "/FUZZ",
+            "/WFUZZ"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

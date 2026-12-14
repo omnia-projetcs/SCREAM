@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-002",
+  "description": "SCREAM-NET-002: CGI Environment Function Header Pattern (Shellshock)",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.user_agent contains \"() {\") or (http.user_agent contains \"(){\")) or ((http.request.headers[\"referer\"][0] contains \"() {\") or (http.request.headers[\"referer\"][0] contains \"(){\")) or ((http.cookie contains \"() {\") or (http.cookie contains \"(){\"))"
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-004-ssrf",
-  "Priority": 260,
+  "Priority": 420,
   "Action": {
     "Block": {}
   },

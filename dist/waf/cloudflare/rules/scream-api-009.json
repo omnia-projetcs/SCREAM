@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-009",
+  "description": "SCREAM-API-009: DAST & Vulnerability Assessment Scanner Pattern",
+  "enabled": true,
+  "action": "managed_challenge",
+  "expression": "((lower(http.user_agent) contains \"zaproxy\") or (lower(http.user_agent) contains \"owasp zap\") or (lower(http.user_agent) contains \"acunetix\") or (lower(http.user_agent) contains \"nessus\") or (lower(http.user_agent) contains \"qualys\") or (lower(http.user_agent) contains \"wpscan\") or (lower(http.user_agent) contains \"arachni\") or (lower(http.user_agent) contains \"w3af\") or (lower(http.user_agent) contains \"appscan\") or (lower(http.user_agent) contains \"skipfish\")) or (http.request.headers[\"x-scanner\"][0] matches \".+\") or (http.request.headers[\"acunetix-product\"][0] matches \".+\")"
+}

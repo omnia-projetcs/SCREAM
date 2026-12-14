@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-008: Edge VPN & Firewall Gateway Remote Endpoint Probing",
+  "enabled": true,
+  "priority": 300,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/(?:api/v1/totp/user-backup-code/|dana-ws/|ssl-vpn/hipreport\\\\.esp)\" | Cookie matches \"(?i)sessid=.*\\\\.\\\\./\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-008",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

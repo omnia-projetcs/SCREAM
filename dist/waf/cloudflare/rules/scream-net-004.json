@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-004",
+  "description": "SCREAM-NET-004: Oracle WebLogic Console Traversal & Auth Bypass Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.path) matches \"(?i)^/console/(?:images|css)/.*\\\\.\\\\./.*console\\\\.portal\") or (url_decode(http.request.uri.path) matches \"(?i)^/wls-wsat/\"))"
+}

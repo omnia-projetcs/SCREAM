@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-010",
+  "description": "SCREAM-NET-010: GitLab & DevOps Unauthenticated Upload & Runner Probing",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:uploads/user|api/v4/runners)(?:/|$)\")"
+}

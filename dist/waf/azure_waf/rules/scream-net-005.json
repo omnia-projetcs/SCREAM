@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET005",
+  "priority": 270,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)/vpn/\\.\\./vpns/",
+        "(?i)/vpns/(?:cfg/smb\\.conf|portal/scripts/)"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

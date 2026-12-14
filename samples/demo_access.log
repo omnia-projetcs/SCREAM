@@ -12,3 +12,8 @@
 {"timestamp": "2026-12-14T19:05:19Z", "client_ip": "203.0.113.99", "method": "GET", "uri": "/admin", "headers": {"X-Original-URL": "/internal/admin", "User-Agent": "Mozilla/5.0"}, "status": 403}
 {"timestamp": "2026-12-14T19:06:00Z", "client_ip": "198.51.100.24", "method": "POST", "uri": "/api/v1/fetch", "body": "{\"url\": \"http://169.254.169.254/latest/meta-data/\"}", "status": 403, "user_agent": "Mozilla/5.0"}
 {"timestamp": "2026-12-14T19:06:15Z", "client_ip": "192.0.2.15", "method": "POST", "uri": "/api/v1/auth/login", "status": 200, "user_agent": "Mozilla/5.0"}
+203.0.113.60 - - [14/Dec/2026:19:06:40 +0000] "GET /cgi-bin/%2e%2e%2fcheck HTTP/1.1" 403 210 "-" "curl/8.4.0"
+203.0.113.60 - - [14/Dec/2026:19:06:48 +0000] "GET /vpn/../vpns/portal/scripts/probe.pl HTTP/1.1" 403 195 "-" "curl/8.4.0"
+198.51.100.120 - - [14/Dec/2026:19:07:02 +0000] "GET /FUZZ HTTP/1.1" 404 150 "-" "Fuzz Faster U Fool v2.1.0 ffuf"
+198.51.100.121 - - [14/Dec/2026:19:07:15 +0000] "GET /api/v1/catalog HTTP/1.1" 200 1204 "-" "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"
+{"timestamp": "2026-12-14T19:07:30Z", "client_ip": "198.51.100.122", "method": "GET", "uri": "/openapi.json", "headers": {"Sec-CH-UA": "\"HeadlessChrome\";v=\"131\"", "User-Agent": "Firecrawl-Agent/1.0"}, "status": 200}

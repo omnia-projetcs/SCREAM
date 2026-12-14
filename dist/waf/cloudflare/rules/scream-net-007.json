@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-007",
+  "description": "SCREAM-NET-007: Jenkins CLI & Script Console External Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\\\.jar)(?:/|$)\") or (lower(http.request.uri.query) contains \"remoting=false\")"
+}

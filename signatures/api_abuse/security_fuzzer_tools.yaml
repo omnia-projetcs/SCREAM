@@ -1,0 +1,39 @@
+id: SCREAM-API-008
+title: Directory & Content Fuzzing Security Tool Pattern
+category: api_abuse
+severity: medium
+status: stable
+description: Detects automated directory discovery and web fuzzing tools via default User-Agent strings or unresolved fuzzing placeholder tokens.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Discovery
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "ffuf"
+        - "gobuster"
+        - "feroxbuster"
+        - "dirsearch"
+        - "dirbuster"
+        - "wfuzz"
+        - "katana"
+        - "projectdiscovery"
+      transforms:
+        - lowercase
+    - field: uri
+      operator: contains
+      values:
+        - "/FUZZ"
+        - "/WFUZZ"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exempt authorized penetration-testing or continuous ASM scanner IP ranges during scheduled engagements.
+ai_training:
+  intent_label: security_fuzzer_scan
+  detection_rationale: Fuzzing tool identifiers or placeholder tokens in URIs indicate automated content discovery and brute-force enumeration.
+  benign_counterexample_note: Scheduled internal or contracted security assessments running from allowlisted source IPs.

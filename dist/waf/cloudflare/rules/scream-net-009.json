@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-009",
+  "description": "SCREAM-NET-009: PHP-CGI Argument Injection Query Flag Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.query) matches \"(?i)(?:%ad|-)d\\\\s*allow_url_include\") or (url_decode(http.request.uri.query) matches \"(?i)(?:%ad|-)d\\\\s*auto_prepend_file\"))"
+}

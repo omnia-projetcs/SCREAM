@@ -40,7 +40,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--category",
-        choices=["web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"],
+        choices=[
+            "web_owasp",
+            "cve",
+            "api_abuse",
+            "system_correlated",
+            "ai_llm_abuse",
+            "network_exploits",
+        ],
         help="Limiter l'analyse à une seule famille de signatures.",
     )
     parser.add_argument(

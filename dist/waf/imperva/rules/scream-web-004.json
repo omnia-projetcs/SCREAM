@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-004: SSRF Cloud Instance Metadata Target",
   "enabled": true,
-  "priority": 260,
+  "priority": 420,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString contains \"169.254.169.254\" | QueryString contains \"metadata.google.internal\") | (RequestBody contains \"169.254.169.254\" | RequestBody contains \"metadata.google.internal\")",
   "metadata": {

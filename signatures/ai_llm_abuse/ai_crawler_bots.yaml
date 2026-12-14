@@ -1,0 +1,37 @@
+id: SCREAM-LLM-004
+title: AI Crawler & LLM Dataset Scraping Bot Pattern
+category: ai_llm_abuse
+severity: low
+status: stable
+description: Identifies automated AI indexing crawlers and LLM training or retrieval bots scraping web applications and APIs.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Collection
+  owasp: Unbounded Consumption
+detection:
+  logic: any
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "gptbot"
+        - "chatgpt-user"
+        - "oai-searchbot"
+        - "claudebot"
+        - "anthropic-ai"
+        - "perplexitybot"
+        - "ccbot"
+        - "bytespider"
+        - "meta-externalagent"
+        - "diffbot"
+        - "amazonbot"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Switch to challenge or block on routes disallowed by robots.txt; keep count mode if AI search indexing is desired.
+ai_training:
+  intent_label: ai_crawler_bot
+  detection_rationale: AI crawler User-Agent tokens identify automated content harvesting and indexing by LLM platforms.
+  benign_counterexample_note: Public marketing or documentation pages intentionally allowing AI search engine indexing.

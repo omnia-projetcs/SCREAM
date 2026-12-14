@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-API-010",
+  "description": "SCREAM-API-010: Automated Security Reconnaissance Path Sweep Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.method eq \"GET\") or (http.request.method eq \"HEAD\")) and (starts_with(lower(http.request.uri.path), \"/swagger\") or starts_with(lower(http.request.uri.path), \"/openapi\") or starts_with(lower(http.request.uri.path), \"/api-docs\") or starts_with(lower(http.request.uri.path), \"/v2/api-docs\") or starts_with(lower(http.request.uri.path), \"/v3/api-docs\") or starts_with(lower(http.request.uri.path), \"/server-status\") or starts_with(lower(http.request.uri.path), \"/phpinfo\") or starts_with(lower(http.request.uri.path), \"/.well-known/\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 100,
+    "mitigation_timeout": 300
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-002: CGI Environment Function Header Pattern (Shellshock)",
+  "enabled": true,
+  "priority": 240,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(User-Agent contains \"() {\" | User-Agent contains \"(){\") | ((HeaderName == \"Referer\" & HeaderValue contains \"() {\") | (HeaderName == \"Referer\" & HeaderValue contains \"(){\")) | (Cookie contains \"() {\" | Cookie contains \"(){\")",
+  "metadata": {
+    "scream_id": "SCREAM-NET-002",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

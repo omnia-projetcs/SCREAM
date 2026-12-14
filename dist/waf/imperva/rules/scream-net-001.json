@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-001: Apache HTTP Server Path Normalization Traversal",
+  "enabled": true,
+  "priority": 230,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/(?:cgi-bin|icons)/\" & URL matches \"(?i)(?:%2e%2e|\\\\.\\\\.%2f|%2e%2e%2f|%%32%65)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-001",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

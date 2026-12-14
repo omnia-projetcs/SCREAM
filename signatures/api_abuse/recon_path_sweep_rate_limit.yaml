@@ -1,0 +1,43 @@
+id: SCREAM-API-010
+title: Automated Security Reconnaissance Path Sweep Rate Limit
+category: api_abuse
+severity: medium
+status: stable
+description: Detects high-frequency reconnaissance sweeps targeting common API documentation, status, and discovery paths even when User-Agents are rotated.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Discovery
+  owasp: Security Misconfiguration
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+        - "HEAD"
+    - field: uri
+      operator: starts_with
+      values:
+        - "/swagger"
+        - "/openapi"
+        - "/api-docs"
+        - "/v2/api-docs"
+        - "/v3/api-docs"
+        - "/server-status"
+        - "/phpinfo"
+        - "/.well-known/"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 300
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Exclude legitimate ACME certificate validation paths or public developer portal documentation hosts.
+ai_training:
+  intent_label: recon_path_sweep
+  detection_rationale: Rapid GET/HEAD sweeps over metadata and API documentation routes indicate automated attack-surface mapping.
+  benign_counterexample_note: Public API developer portals receiving normal browser traffic on OpenAPI documentation pages.

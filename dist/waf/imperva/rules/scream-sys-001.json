@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
   "enabled": true,
-  "priority": 170,
+  "priority": 330,
   "action": "RULE_ACTION_BLOCK",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(uploads|media|tmp)/.*\\\\.(php|jsp|aspx)$\"",
   "metadata": {

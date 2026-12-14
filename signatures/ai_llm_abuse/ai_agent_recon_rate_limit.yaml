@@ -1,0 +1,37 @@
+id: SCREAM-LLM-006
+title: AI-Assisted Autonomous Recon Endpoint Probing Rate Limit
+category: ai_llm_abuse
+severity: medium
+status: experimental
+description: Detects automated high-frequency discovery bursts targeting AI plugin manifests, MCP endpoints, and OpenAPI schemas often queried by autonomous AI agents.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Discovery
+  owasp: Automated Threats
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/.well-known/ai-plugin.json"
+        - "/llms.txt"
+        - "/llms-full.txt"
+        - "/mcp"
+        - "/.well-known/mcp"
+        - "/openapi.json"
+        - "/swagger.json"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 300
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Tune threshold for public developer platforms expecting frequent legitimate LLM agent discovery requests.
+ai_training:
+  intent_label: ai_autonomous_recon_sweep
+  detection_rationale: Rapid polling of AI manifest, MCP, and API schema endpoints indicates autonomous agent capability enumeration.
+  benign_counterexample_note: Legitimate federated MCP clients periodically refreshing server capabilities within normal intervals.

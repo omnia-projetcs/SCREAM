@@ -1,0 +1,47 @@
+{
+  "name": "SCREAMAPI010",
+  "priority": 100,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "GET",
+        "HEAD"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/swagger",
+        "/openapi",
+        "/api-docs",
+        "/v2/api-docs",
+        "/v3/api-docs",
+        "/server-status",
+        "/phpinfo",
+        "/.well-known/"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 100
+}

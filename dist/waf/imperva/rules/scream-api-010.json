@@ -1,0 +1,15 @@
+{
+  "name": "SCREAM-API-010: Automated Security Reconnaissance Path Sweep Rate Limit",
+  "enabled": true,
+  "priority": 100,
+  "action": "RULE_ACTION_RATE_LIMIT",
+  "filter": "(HTTPMethod == \"GET\" | HTTPMethod == \"HEAD\") & (URL starts-with \"/swagger\" | URL starts-with \"/openapi\" | URL starts-with \"/api-docs\" | URL starts-with \"/v2/api-docs\" | URL starts-with \"/v3/api-docs\" | URL starts-with \"/server-status\" | URL starts-with \"/phpinfo\" | URL starts-with \"/.well-known/\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-010",
+    "category": "api_abuse",
+    "severity": "medium"
+  },
+  "rate_context": "IP",
+  "rate_interval": 300,
+  "rate_threshold": 100
+}

@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET009",
+  "priority": 310,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:%ad|-)d\\s*allow_url_include",
+        "(?i)(?:%ad|-)d\\s*auto_prepend_file"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

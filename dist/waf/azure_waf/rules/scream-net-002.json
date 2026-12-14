@@ -1,0 +1,75 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMNET002Cond1",
+      "priority": 240,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "() {",
+            "(){"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET002Cond2",
+      "priority": 241,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Referer"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "() {",
+            "(){"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET002Cond3",
+      "priority": 242,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "Cookies"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "() {",
+            "(){"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

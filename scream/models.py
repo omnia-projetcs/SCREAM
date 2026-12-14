@@ -44,6 +44,8 @@ class Taxonomy:
     mitre_tactics: list[str]
     owasp: str | None = None
     cve: str | None = None
+    exploitdb_id: str | None = None
+    port: int | None = None
 
 
 @dataclass(frozen=True)
@@ -114,6 +116,10 @@ class Signature:
             data["taxonomy"]["owasp"] = self.taxonomy.owasp
         if self.taxonomy.cve:
             data["taxonomy"]["cve"] = self.taxonomy.cve
+        if self.taxonomy.exploitdb_id:
+            data["taxonomy"]["exploitdb_id"] = self.taxonomy.exploitdb_id
+        if self.taxonomy.port is not None:
+            data["taxonomy"]["port"] = self.taxonomy.port
         if self.detection.rate_limit:
             data["detection"]["rate_limit"] = {
                 "threshold": self.detection.rate_limit.threshold,
@@ -175,6 +181,8 @@ def parse_signature_dict(raw: dict[str, Any], source_path: Path | None = None) -
             mitre_tactics=list(tax["mitre_tactics"]),
             owasp=tax.get("owasp"),
             cve=tax.get("cve"),
+            exploitdb_id=tax.get("exploitdb_id"),
+            port=tax.get("port"),
         ),
         detection=Detection(
             logic=det["logic"],

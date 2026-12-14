@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-009: DAST & Vulnerability Assessment Scanner Pattern",
+  "enabled": true,
+  "priority": 90,
+  "action": "RULE_ACTION_CAPTCHA",
+  "filter": "(User-Agent contains \"zaproxy\" | User-Agent contains \"owasp zap\" | User-Agent contains \"acunetix\" | User-Agent contains \"nessus\" | User-Agent contains \"qualys\" | User-Agent contains \"wpscan\" | User-Agent contains \"arachni\" | User-Agent contains \"w3af\" | User-Agent contains \"appscan\" | User-Agent contains \"skipfish\") | (HeaderName == \"X-Scanner\" & HeaderValue matches \".+\") | (HeaderName == \"Acunetix-Product\" & HeaderValue matches \".+\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-009",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

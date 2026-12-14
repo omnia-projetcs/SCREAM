@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-005",
+  "description": "SCREAM-NET-005: Citrix ADC / NetScaler Gateway Directory Traversal Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.path) matches \"(?i)/vpn/\\\\.\\\\./vpns/\") or (url_decode(http.request.uri.path) matches \"(?i)/vpns/(?:cfg/smb\\\\.conf|portal/scripts/)\"))"
+}
