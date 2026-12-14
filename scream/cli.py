@@ -1,0 +1,180 @@
+"""Command-line interface for SCREAM."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from scream.compilers import get_compiler, list_vendors
+from scream.dataset import export_jsonl
+from scream.models import load_signatures
+from scream.validator import validate_directory
+
+DEFAULT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SIGNATURES_DIR = DEFAULT_ROOT / "signatures"
+DEFAULT_SCHEMA_PATH = DEFAULT_ROOT / "schemas" / "signature.schema.json"
+DEFAULT_DIST_DIR = DEFAULT_ROOT / "dist"
+
+
+def _cmd_validate(args: argparse.Namespace) -> int:
+    errors = validate_directory(Path(args.signatures), Path(args.schema))
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        print(f"Validation failed with {len(errors)} error(s).", file=sys.stderr)
+        return 1
+    sigs = load_signatures(Path(args.signatures))
+    print(f"Validation passed: {len(sigs)} signature(s) valid.")
+    return 0
+
+
+def _cmd_list(args: argparse.Namespace) -> int:
+    sigs = load_signatures(Path(args.signatures))
+    if args.category:
+        sigs = [s for s in sigs if s.category == args.category]
+    print(f"{'ID':<16} {'SEVERITY':<10} {'CATEGORY':<20} {'ACTION':<12} TITLE")
+    print("-" * 92)
+    for sig in sigs:
+        print(
+            f"{sig.id:<16} {sig.severity:<10} {sig.category:<20} "
+            f"{sig.waf_recommendation.default_action:<12} {sig.title}"
+        )
+    return 0
+
+
+def _cmd_show(args: argparse.Namespace) -> int:
+    sigs = load_signatures(Path(args.signatures))
+    match = next((s for s in sigs if s.id == args.signature_id), None)
+    if match is None:
+        print(f"Signature '{args.signature_id}' not found.", file=sys.stderr)
+        return 1
+
+    vendors = list_vendors() if args.waf == "all" else [args.waf]
+    for vendor in vendors:
+        compiler = get_compiler(vendor)
+        print(f"=== {compiler.display_name} ({compiler.vendor}) ===")
+        print(compiler.render(match, priority=10))
+        print()
+    return 0
+
+
+def _cmd_build(args: argparse.Namespace) -> int:
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    out_dir = Path(args.out)
+    vendors = list_vendors() if args.waf == "all" else [args.waf]
+
+    for vendor in vendors:
+        compiler = get_compiler(vendor)
+        vendor_dir = out_dir / vendor
+        per_sig_dir = vendor_dir / "rules"
+        per_sig_dir.mkdir(parents=True, exist_ok=True)
+
+        bundle_path = vendor_dir / f"scream_{vendor}_ruleset{compiler.file_extension}"
+        bundle_path.write_text(compiler.render_bundle(sigs), encoding="utf-8")
+
+        for idx, sig in enumerate(sigs):
+            rule_file = per_sig_dir / f"{sig.id.lower()}{compiler.file_extension}"
+            rule_file.write_text(
+                compiler.render(sig, priority=(idx + 1) * 10) + "\n",
+                encoding="utf-8",
+            )
+        print(f"[BUILT] {compiler.display_name}: {bundle_path} ({len(sigs)} rules)")
+    return 0
+
+
+def _cmd_export_jsonl(args: argparse.Namespace) -> int:
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    vendors = list_vendors() if args.waf == "all" else [args.waf]
+    out_path = Path(args.out)
+    count = export_jsonl(sigs, out_path, vendors=vendors, fmt=args.format)
+    print(f"[EXPORTED] {count} training record(s) written to {out_path} (format={args.format})")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="scream",
+        description="SCREAM — Detection-as-Code signature catalog, multi-WAF compiler, and AI JSONL exporter.",
+    )
+    parser.add_argument(
+        "--signatures",
+        default=str(DEFAULT_SIGNATURES_DIR),
+        help="Path to the YAML signatures directory.",
+    )
+    parser.add_argument(
+        "--schema",
+        default=str(DEFAULT_SCHEMA_PATH),
+        help="Path to the JSON Schema file.",
+    )
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_val = sub.add_parser("validate", help="Validate all YAML signatures against schema and rules.")
+    p_val.set_defaults(func=_cmd_validate)
+
+    p_list = sub.add_parser("list", help="List available detection signatures.")
+    p_list.add_argument(
+        "--category",
+        choices=["web_owasp", "cve", "api_abuse", "system_correlated"],
+        help="Filter signatures by category.",
+    )
+    p_list.set_defaults(func=_cmd_list)
+
+    vendor_choices = ["all", *list_vendors()]
+    p_show = sub.add_parser("show", help="Render WAF rule proposals for a specific signature ID.")
+    p_show.add_argument("signature_id", help="Signature ID (e.g., SCREAM-WEB-001).")
+    p_show.add_argument("--waf", choices=vendor_choices, default="all", help="Target WAF vendor.")
+    p_show.set_defaults(func=_cmd_show)
+
+    p_build = sub.add_parser("build", help="Compile signatures into native WAF rulesets.")
+    p_build.add_argument("--waf", choices=vendor_choices, default="all", help="Target WAF vendor.")
+    p_build.add_argument(
+        "--out",
+        default=str(DEFAULT_DIST_DIR / "waf"),
+        help="Output directory for generated WAF rules.",
+    )
+    p_build.set_defaults(func=_cmd_build)
+
+    p_jsonl = sub.add_parser("export-jsonl", help="Export AI specialization training dataset in JSONL.")
+    p_jsonl.add_argument("--waf", choices=vendor_choices, default="all", help="Target WAF vendor(s).")
+    p_jsonl.add_argument(
+        "--format",
+        choices=["chat", "instruction"],
+        default="chat",
+        help="JSONL training format (chat or instruction).",
+    )
+    p_jsonl.add_argument(
+        "--out",
+        default=str(DEFAULT_DIST_DIR / "scream_training.jsonl"),
+        help="Output JSONL file path.",
+    )
+    p_jsonl.set_defaults(func=_cmd_export_jsonl)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

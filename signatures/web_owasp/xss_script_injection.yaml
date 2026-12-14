@@ -1,0 +1,36 @@
+id: SCREAM-WEB-002
+title: Cross-Site Scripting Script Tag Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects HTML script tags and inline event handler attributes in query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)<\\s*script\\b"
+        - "(?i)\\bon(error|load|mouseover)\\s*="
+      transforms:
+        - url_decode
+        - html_entity_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)<\\s*script\\b"
+      transforms:
+        - url_decode
+        - html_entity_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Scoped exclusions may be required for rich-text HTML authoring endpoints with server-side sanitization.
+ai_training:
+  intent_label: xss
+  detection_rationale: Unescaped script tags or DOM event handlers inside HTTP inputs indicate attempted client-side script execution.
+  benign_counterexample_note: Authorized WYSIWYG CMS admin routes may submit sanitized HTML markup.

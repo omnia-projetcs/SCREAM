@@ -1,0 +1,37 @@
+id: SCREAM-WEB-004
+title: SSRF Cloud Instance Metadata Target
+category: web_owasp
+severity: critical
+status: stable
+description: Detects HTTP query or body values referencing link-local cloud metadata service addresses to mitigate SSRF exposure.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Credential Access
+  owasp: Server-Side Request Forgery
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: contains
+      values:
+        - "169.254.169.254"
+        - "metadata.google.internal"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "169.254.169.254"
+        - "metadata.google.internal"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Validate that internal cloud documentation or monitoring dashboards do not submit metadata hostnames as plain text.
+ai_training:
+  intent_label: ssrf
+  detection_rationale: External requests supplying cloud link-local metadata endpoints frequently aim to coerce server-side credential retrieval.
+  benign_counterexample_note: Infrastructure documentation wikis or support tickets discussing cloud metadata IPs.

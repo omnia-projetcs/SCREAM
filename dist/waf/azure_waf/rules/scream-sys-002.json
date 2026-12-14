@@ -1,0 +1,54 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMSYS002Cond1",
+      "priority": 60,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(;|\\|\\||&&)\\s*(whoami|id|uname)\\b"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMSYS002Cond2",
+      "priority": 61,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(;|\\|\\||&&)\\s*(whoami|id|uname)\\b"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

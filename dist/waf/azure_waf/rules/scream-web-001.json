@@ -1,0 +1,54 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMWEB001Cond1",
+      "priority": 70,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB001Cond2",
+      "priority": 71,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

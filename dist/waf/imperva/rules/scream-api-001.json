@@ -1,0 +1,15 @@
+{
+  "name": "SCREAM-API-001: API Authentication Endpoint Brute-Force Rate Limit",
+  "enabled": true,
+  "priority": 10,
+  "action": "RULE_ACTION_RATE_LIMIT",
+  "filter": "HTTPMethod == \"POST\" & (URL starts-with \"/api/v1/auth/login\" | URL starts-with \"/oauth/token\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-001",
+    "category": "api_abuse",
+    "severity": "medium"
+  },
+  "rate_context": "IP_AND_URL",
+  "rate_interval": 300,
+  "rate_threshold": 100
+}

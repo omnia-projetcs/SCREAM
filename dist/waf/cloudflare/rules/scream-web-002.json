@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-002",
+  "description": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.query) matches \"(?i)<\\\\s*script\\\\b\") or (url_decode(http.request.uri.query) matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\")) or (url_decode(http.request.body.raw) matches \"(?i)<\\\\s*script\\\\b\")"
+}

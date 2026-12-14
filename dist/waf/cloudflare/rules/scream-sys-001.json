@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-001",
+  "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(uploads|media|tmp)/.*\\\\.(php|jsp|aspx)$\")"
+}

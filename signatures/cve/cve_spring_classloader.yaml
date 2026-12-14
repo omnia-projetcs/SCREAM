@@ -1,0 +1,35 @@
+id: SCREAM-CVE-002
+title: Java ClassLoader Property Binding Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects HTTP parameter or body patterns referencing Java classLoader properties linked to framework data-binding exposure.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2022-22965
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: contains
+      values:
+        - "class.module.classloader"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "class.module.classloader"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Very low false-positive rate outside Java diagnostic or developer forum payloads.
+ai_training:
+  intent_label: cve_classloader_binding
+  detection_rationale: Accessing classLoader property chains through HTTP data binding indicates attempted framework property manipulation.
+  benign_counterexample_note: Java engineering documentation or issue trackers containing classLoader property names in prose.

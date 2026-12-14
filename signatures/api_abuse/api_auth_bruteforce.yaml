@@ -1,0 +1,36 @@
+id: SCREAM-API-001
+title: API Authentication Endpoint Brute-Force Rate Limit
+category: api_abuse
+severity: medium
+status: stable
+description: Detects high-frequency POST authentication attempts targeting login or token endpoints from a single client source.
+taxonomy:
+  mitre_tactics:
+    - Credential Access
+    - Initial Access
+  owasp: Broken Authentication
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: starts_with
+      values:
+        - "/api/v1/auth/login"
+        - "/oauth/token"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 300
+    scope: uri_and_ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Allowlist trusted corporate NAT gateways or identity federation proxies to prevent collateral lockouts.
+ai_training:
+  intent_label: api_auth_bruteforce
+  detection_rationale: Concentrated POST spikes on authentication paths from one source indicate automated credential guessing.
+  benign_counterexample_note: Large corporate offices behind a shared NAT IP logging in simultaneously at business opening hours.

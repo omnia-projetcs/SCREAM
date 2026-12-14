@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-001",
+  "description": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.query)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\")"
+}

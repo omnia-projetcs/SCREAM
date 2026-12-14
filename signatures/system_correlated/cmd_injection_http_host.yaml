@@ -1,0 +1,38 @@
+id: SCREAM-SYS-002
+title: OS Command Separator Pattern Correlated With Host Telemetry
+category: system_correlated
+severity: high
+status: experimental
+description: Detects shell command chaining tokens in HTTP parameters when correlated with host-side unexpected command interpreter invocation.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Discovery
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(;|\\|\\||&&)\\s*(whoami|id|uname)\\b"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(;|\\|\\||&&)\\s*(whoami|id|uname)\\b"
+      transforms:
+        - url_decode
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate matching HTTP parameters with host process telemetry showing shell interpreter spawning from the application runtime.
+    correlation_window_seconds: 30
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Start in count mode on endpoints accepting free-form developer notes or code snippets.
+ai_training:
+  intent_label: command_injection_correlated
+  detection_rationale: Shell command separators paired with host-level process spawning telemetry confirm high-confidence command injection attempts.
+  benign_counterexample_note: DevOps documentation portals or ticketing systems discussing Unix command snippets.

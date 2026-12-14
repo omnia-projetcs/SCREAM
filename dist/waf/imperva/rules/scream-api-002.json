@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-002: Automated Security Scanner User-Agent Pattern",
+  "enabled": true,
+  "priority": 20,
+  "action": "RULE_ACTION_CAPTCHA",
+  "filter": "(User-Agent contains \"nikto\" | User-Agent contains \"sqlmap\" | User-Agent contains \"nuclei\" | User-Agent contains \"masscan\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-002",
+    "category": "api_abuse",
+    "severity": "low"
+  }
+}

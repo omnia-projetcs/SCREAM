@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-004",
+  "description": "SCREAM-WEB-004: SSRF Cloud Instance Metadata Target",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.query)) contains \"169.254.169.254\") or (lower(url_decode(http.request.uri.query)) contains \"metadata.google.internal\")) or ((lower(url_decode(http.request.body.raw)) contains \"169.254.169.254\") or (lower(url_decode(http.request.body.raw)) contains \"metadata.google.internal\"))"
+}

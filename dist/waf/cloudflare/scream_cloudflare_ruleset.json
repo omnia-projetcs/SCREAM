@@ -1,0 +1,85 @@
+{
+  "schema": "Cloudflare.Rulesets.WAFCustom",
+  "generatedBy": "SCREAM",
+  "rules": [
+    {
+      "ref": "SCREAM-API-001",
+      "description": "SCREAM-API-001: API Authentication Endpoint Brute-Force Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (starts_with(lower(http.request.uri.path), \"/api/v1/auth/login\") or starts_with(lower(http.request.uri.path), \"/oauth/token\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src",
+          "http.request.uri.path"
+        ],
+        "period": 300,
+        "requests_per_period": 100,
+        "mitigation_timeout": 300
+      }
+    },
+    {
+      "ref": "SCREAM-API-002",
+      "description": "SCREAM-API-002: Automated Security Scanner User-Agent Pattern",
+      "enabled": true,
+      "action": "managed_challenge",
+      "expression": "((lower(http.user_agent) contains \"nikto\") or (lower(http.user_agent) contains \"sqlmap\") or (lower(http.user_agent) contains \"nuclei\") or (lower(http.user_agent) contains \"masscan\"))"
+    },
+    {
+      "ref": "SCREAM-CVE-001",
+      "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.user_agent)) contains \"${jndi:\") or (lower(url_decode(http.request.uri.query)) contains \"${jndi:\") or (lower(url_decode(http.request.headers[\"x-api-version\"][0])) contains \"${jndi:\")"
+    },
+    {
+      "ref": "SCREAM-CVE-002",
+      "description": "SCREAM-CVE-002: Java ClassLoader Property Binding Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.query)) contains \"class.module.classloader\") or (lower(url_decode(http.request.body.raw)) contains \"class.module.classloader\")"
+    },
+    {
+      "ref": "SCREAM-SYS-001",
+      "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(uploads|media|tmp)/.*\\\\.(php|jsp|aspx)$\")"
+    },
+    {
+      "ref": "SCREAM-SYS-002",
+      "description": "SCREAM-SYS-002: OS Command Separator Pattern Correlated With Host Telemetry",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.query)) matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\")"
+    },
+    {
+      "ref": "SCREAM-WEB-001",
+      "description": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.query)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\")"
+    },
+    {
+      "ref": "SCREAM-WEB-002",
+      "description": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.query) matches \"(?i)<\\\\s*script\\\\b\") or (url_decode(http.request.uri.query) matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\")) or (url_decode(http.request.body.raw) matches \"(?i)<\\\\s*script\\\\b\")"
+    },
+    {
+      "ref": "SCREAM-WEB-003",
+      "description": "SCREAM-WEB-003: Path Traversal Directory Escape Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.path) contains \"../\") or (url_decode(http.request.uri.path) contains \"..\\\\\")) or ((url_decode(http.request.uri.query) contains \"../\") or (url_decode(http.request.uri.query) contains \"..\\\\\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-004",
+      "description": "SCREAM-WEB-004: SSRF Cloud Instance Metadata Target",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.query)) contains \"169.254.169.254\") or (lower(url_decode(http.request.uri.query)) contains \"metadata.google.internal\")) or ((lower(url_decode(http.request.body.raw)) contains \"169.254.169.254\") or (lower(url_decode(http.request.body.raw)) contains \"metadata.google.internal\"))"
+    }
+  ]
+}

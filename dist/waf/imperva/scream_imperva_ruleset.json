@@ -1,0 +1,129 @@
+{
+  "schema": "Imperva.CloudWAF.SecurityRules",
+  "generatedBy": "SCREAM",
+  "rules": [
+    {
+      "name": "SCREAM-API-001: API Authentication Endpoint Brute-Force Rate Limit",
+      "enabled": true,
+      "priority": 10,
+      "action": "RULE_ACTION_RATE_LIMIT",
+      "filter": "HTTPMethod == \"POST\" & (URL starts-with \"/api/v1/auth/login\" | URL starts-with \"/oauth/token\")",
+      "metadata": {
+        "scream_id": "SCREAM-API-001",
+        "category": "api_abuse",
+        "severity": "medium"
+      },
+      "rate_context": "IP_AND_URL",
+      "rate_interval": 300,
+      "rate_threshold": 100
+    },
+    {
+      "name": "SCREAM-API-002: Automated Security Scanner User-Agent Pattern",
+      "enabled": true,
+      "priority": 20,
+      "action": "RULE_ACTION_CAPTCHA",
+      "filter": "(User-Agent contains \"nikto\" | User-Agent contains \"sqlmap\" | User-Agent contains \"nuclei\" | User-Agent contains \"masscan\")",
+      "metadata": {
+        "scream_id": "SCREAM-API-002",
+        "category": "api_abuse",
+        "severity": "low"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
+      "enabled": true,
+      "priority": 30,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "User-Agent contains \"${jndi:\" | QueryString contains \"${jndi:\" | (HeaderName == \"X-Api-Version\" & HeaderValue contains \"${jndi:\")",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-001",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-002: Java ClassLoader Property Binding Pattern",
+      "enabled": true,
+      "priority": 40,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "QueryString contains \"class.module.classloader\" | RequestBody contains \"class.module.classloader\"",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-002",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
+      "enabled": true,
+      "priority": 50,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(uploads|media|tmp)/.*\\\\.(php|jsp|aspx)$\"",
+      "metadata": {
+        "scream_id": "SCREAM-SYS-001",
+        "category": "system_correlated",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-SYS-002: OS Command Separator Pattern Correlated With Host Telemetry",
+      "enabled": true,
+      "priority": 60,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "QueryString matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\" | RequestBody matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\"",
+      "metadata": {
+        "scream_id": "SCREAM-SYS-002",
+        "category": "system_correlated",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
+      "enabled": true,
+      "priority": 70,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "QueryString matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\" | RequestBody matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\"",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-001",
+        "category": "web_owasp",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
+      "enabled": true,
+      "priority": 80,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(QueryString matches \"(?i)<\\\\s*script\\\\b\" | QueryString matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\") | RequestBody matches \"(?i)<\\\\s*script\\\\b\"",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-002",
+        "category": "web_owasp",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-003: Path Traversal Directory Escape Pattern",
+      "enabled": true,
+      "priority": 90,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(URL contains \"../\" | URL contains \"..\\\\\") | (QueryString contains \"../\" | QueryString contains \"..\\\\\")",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-003",
+        "category": "web_owasp",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-004: SSRF Cloud Instance Metadata Target",
+      "enabled": true,
+      "priority": 100,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(QueryString contains \"169.254.169.254\" | QueryString contains \"metadata.google.internal\") | (RequestBody contains \"169.254.169.254\" | RequestBody contains \"metadata.google.internal\")",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-004",
+        "category": "web_owasp",
+        "severity": "critical"
+      }
+    }
+  ]
+}

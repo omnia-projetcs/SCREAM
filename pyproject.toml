@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scream-waf"
+version = "0.1.0"
+description = "SCREAM — Detection-as-Code signature catalog, multi-WAF rule compiler, and AI training JSONL exporter"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "jsonschema>=4.0",
+]
+
+[project.scripts]
+scream = "scream.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scream*"]

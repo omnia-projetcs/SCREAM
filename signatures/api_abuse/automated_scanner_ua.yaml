@@ -1,0 +1,30 @@
+id: SCREAM-API-002
+title: Automated Security Scanner User-Agent Pattern
+category: api_abuse
+severity: low
+status: stable
+description: Identifies unauthenticated reconnaissance requests presenting default automated vulnerability scanner User-Agent signatures.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Discovery
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "nikto"
+        - "sqlmap"
+        - "nuclei"
+        - "masscan"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: challenge
+  false_positive_notes: Exempt authorized security assessment source IPs or scheduled external scanning ranges.
+ai_training:
+  intent_label: automated_scanner
+  detection_rationale: Default scanner User-Agent identifiers frequently indicate opportunistic automated reconnaissance against exposed web endpoints.
+  benign_counterexample_note: Scheduled internal or third-party vulnerability scans authorized by the security team.

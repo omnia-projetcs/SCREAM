@@ -1,0 +1,155 @@
+"""Unit tests for SCREAM signature validation, multi-WAF compilers, JSONL export, and CLI."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scream.cli import main
+from scream.compilers import COMPILERS, get_compiler
+from scream.dataset import build_training_records, export_jsonl
+from scream.models import load_signatures
+from scream.validator import validate_directory
+
+ROOT = Path(__file__).resolve().parent.parent
+SIGNATURES_DIR = ROOT / "signatures"
+SCHEMA_PATH = ROOT / "schemas" / "signature.schema.json"
+
+
+class TestScreamValidation(unittest.TestCase):
+    def test_catalog_signatures_are_valid(self) -> None:
+        errors = validate_directory(SIGNATURES_DIR, SCHEMA_PATH)
+        self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
+
+    def test_all_four_categories_present(self) -> None:
+        sigs = load_signatures(SIGNATURES_DIR)
+        categories = {s.category for s in sigs}
+        self.assertEqual(
+            categories,
+            {"web_owasp", "cve", "api_abuse", "system_correlated"},
+        )
+
+    def test_invalid_regex_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.yaml"
+            bad.write_text(
+                """
+id: SCREAM-TEST-999
+title: Broken Regex Signature
+category: web_owasp
+severity: low
+status: draft
+description: Intentionally malformed regex for validator verification.
+taxonomy:
+  mitre_tactics: [Initial Access]
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values: ["[unclosed"]
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Test fixture only.
+ai_training:
+  intent_label: test_invalid
+  detection_rationale: Invalid regex test fixture for schema validation.
+  benign_counterexample_note: Not applicable for test fixture.
+""".strip(),
+                encoding="utf-8",
+            )
+            errors = validate_directory(Path(tmp), SCHEMA_PATH)
+            self.assertTrue(any("invalid regex" in e.message for e in errors))
+
+
+class TestWafCompilers(unittest.TestCase):
+    def setUp(self) -> None:
+        self.signatures = load_signatures(SIGNATURES_DIR)
+
+    def test_all_five_vendors_compile_all_signatures(self) -> None:
+        self.assertEqual(
+            set(COMPILERS.keys()),
+            {"aws_waf", "azure_waf", "imperva", "modsecurity", "cloudflare"},
+        )
+        for vendor, compiler in COMPILERS.items():
+            bundle = compiler.render_bundle(self.signatures)
+            self.assertTrue(len(bundle) > 100, f"Empty bundle for {vendor}")
+            if compiler.file_extension == ".json":
+                parsed = json.loads(bundle)
+                self.assertIsInstance(parsed, dict)
+            else:
+                self.assertIn("SecRule", bundle)
+
+    def test_aws_rate_limit_rule_structure(self) -> None:
+        api_sig = next(s for s in self.signatures if s.id == "SCREAM-API-001")
+        rule = get_compiler("aws_waf").compile(api_sig, priority=10)
+        self.assertIn("RateBasedStatement", rule["Statement"])
+        self.assertEqual(rule["Statement"]["RateBasedStatement"]["Limit"], 100)
+
+    def test_azure_or_semantics_split_rules(self) -> None:
+        sqli = next(s for s in self.signatures if s.id == "SCREAM-WEB-001")
+        rules = get_compiler("azure_waf").compile(sqli, priority=10)
+        self.assertEqual(len(rules), len(sqli.detection.conditions))
+
+    def test_modsecurity_chain_for_all_logic(self) -> None:
+        ws = next(s for s in self.signatures if s.id == "SCREAM-SYS-001")
+        rendered = get_compiler("modsecurity").render(ws, priority=1)
+        self.assertIn("chain", rendered)
+
+    def test_cloudflare_rate_limit_block(self) -> None:
+        api_sig = next(s for s in self.signatures if s.id == "SCREAM-API-001")
+        rule = get_compiler("cloudflare").compile(api_sig, priority=10)
+        self.assertIn("ratelimit", rule)
+        self.assertIn("http.request.method", rule["expression"])
+
+    def test_imperva_filter_contains_header_rule(self) -> None:
+        cve = next(s for s in self.signatures if s.id == "SCREAM-CVE-001")
+        rule = get_compiler("imperva").compile(cve, priority=10)
+        self.assertIn('HeaderName == "X-Api-Version"', rule["filter"])
+
+
+class TestJsonlExporterAndCli(unittest.TestCase):
+    def setUp(self) -> None:
+        self.signatures = load_signatures(SIGNATURES_DIR)
+
+    def test_jsonl_chat_and_instruction_formats(self) -> None:
+        chat_records = build_training_records(self.signatures, fmt="chat")
+        # 1 classification + 5 WAF compilations per signature
+        self.assertEqual(len(chat_records), len(self.signatures) * 6)
+        self.assertIn("messages", chat_records[0])
+        self.assertEqual(len(chat_records[0]["messages"]), 3)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "train.jsonl"
+            written = export_jsonl(self.signatures, out, fmt="instruction")
+            self.assertEqual(written, len(self.signatures) * 6)
+            lines = out.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), written)
+            first = json.loads(lines[0])
+            self.assertIn("instruction", first)
+            self.assertIn("input", first)
+            self.assertIn("output", first)
+
+    def test_cli_build_and_export(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            waf_out = tmp_path / "waf"
+            jsonl_out = tmp_path / "train.jsonl"
+
+            self.assertEqual(main(["validate"]), 0)
+            self.assertEqual(main(["build", "--waf", "all", "--out", str(waf_out)]), 0)
+            self.assertEqual(
+                main(["export-jsonl", "--out", str(jsonl_out), "--format", "chat"]), 0
+            )
+            self.assertTrue((waf_out / "aws_waf" / "scream_aws_waf_ruleset.json").exists())
+            self.assertTrue((waf_out / "azure_waf" / "scream_azure_waf_ruleset.json").exists())
+            self.assertTrue((waf_out / "imperva" / "scream_imperva_ruleset.json").exists())
+            self.assertTrue((waf_out / "modsecurity" / "scream_modsecurity_ruleset.conf").exists())
+            self.assertTrue((waf_out / "cloudflare" / "scream_cloudflare_ruleset.json").exists())
+            self.assertTrue(jsonl_out.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

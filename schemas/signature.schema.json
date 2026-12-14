@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scream.local/schemas/signature.schema.json",
+  "title": "SCREAM Detection Signature",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "category",
+    "severity",
+    "status",
+    "description",
+    "taxonomy",
+    "detection",
+    "waf_recommendation",
+    "ai_training"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SCREAM-[A-Z]+-[0-9]{3,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120
+    },
+    "category": {
+      "type": "string",
+      "enum": ["web_owasp", "cve", "api_abuse", "system_correlated"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "experimental", "stable", "deprecated"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 5
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mitre_tactics"],
+      "properties": {
+        "mitre_tactics": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "owasp": {
+          "type": "string"
+        },
+        "cve": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logic", "conditions"],
+      "properties": {
+        "logic": {
+          "type": "string",
+          "enum": ["all", "any"]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "operator", "values"],
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "uri",
+                  "query",
+                  "body",
+                  "header",
+                  "method",
+                  "user_agent",
+                  "cookie"
+                ]
+              },
+              "header_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operator": {
+                "type": "string",
+                "enum": ["contains", "regex", "equals", "starts_with"]
+              },
+              "values": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "transforms": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["lowercase", "url_decode", "html_entity_decode"]
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": { "field": { "const": "header" } }
+                },
+                "then": {
+                  "required": ["header_name"]
+                }
+              }
+            ]
+          }
+        },
+        "rate_limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["threshold", "window_seconds", "scope"],
+          "properties": {
+            "threshold": { "type": "integer", "minimum": 1 },
+            "window_seconds": { "type": "integer", "minimum": 10 },
+            "scope": { "type": "string", "enum": ["ip", "uri_and_ip"] }
+          }
+        },
+        "system_correlation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["signal_summary", "correlation_window_seconds"],
+          "properties": {
+            "signal_summary": { "type": "string", "minLength": 10, "maxLength": 300 },
+            "correlation_window_seconds": { "type": "integer", "minimum": 10 }
+          }
+        }
+      }
+    },
+    "waf_recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_action", "false_positive_notes"],
+      "properties": {
+        "default_action": {
+          "type": "string",
+          "enum": ["block", "count", "challenge", "rate_limit"]
+        },
+        "false_positive_notes": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        }
+      }
+    },
+    "waf_overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aws_waf": { "type": "object" },
+        "azure_waf": { "type": "object" },
+        "imperva": { "type": "object" },
+        "modsecurity": { "type": "object" },
+        "cloudflare": { "type": "object" }
+      }
+    },
+    "ai_training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent_label", "detection_rationale", "benign_counterexample_note"],
+      "properties": {
+        "intent_label": { "type": "string", "minLength": 2 },
+        "detection_rationale": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "benign_counterexample_note": { "type": "string", "minLength": 10, "maxLength": 300 }
+      }
+    }
+  }
+}

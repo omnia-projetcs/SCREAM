@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-003",
+  "description": "SCREAM-WEB-003: Path Traversal Directory Escape Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.path) contains \"../\") or (url_decode(http.request.uri.path) contains \"..\\\\\")) or ((url_decode(http.request.uri.query) contains \"../\") or (url_decode(http.request.uri.query) contains \"..\\\\\"))"
+}

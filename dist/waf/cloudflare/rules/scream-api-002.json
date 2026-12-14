@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-002",
+  "description": "SCREAM-API-002: Automated Security Scanner User-Agent Pattern",
+  "enabled": true,
+  "action": "managed_challenge",
+  "expression": "((lower(http.user_agent) contains \"nikto\") or (lower(http.user_agent) contains \"sqlmap\") or (lower(http.user_agent) contains \"nuclei\") or (lower(http.user_agent) contains \"masscan\"))"
+}
