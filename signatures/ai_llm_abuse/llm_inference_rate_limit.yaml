@@ -1,0 +1,36 @@
+id: SCREAM-LLM-003
+title: LLM Inference Endpoint Token Exhaustion Rate Limit
+category: ai_llm_abuse
+severity: medium
+status: stable
+description: Enforces request rate limits on compute-intensive LLM inference endpoints to prevent denial-of-wallet and quota exhaustion.
+taxonomy:
+  mitre_tactics:
+    - Impact
+  owasp: Unbounded Consumption
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: starts_with
+      values:
+        - "/v1/chat/completions"
+        - "/v1/completions"
+        - "/api/chat"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 120
+    window_seconds: 300
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Adjust thresholds per tenant or exempt authenticated backend worker IPs handling batched traffic.
+ai_training:
+  intent_label: llm_unbounded_consumption
+  detection_rationale: High-volume POST bursts targeting inference endpoints risk resource starvation and excessive inference costs.
+  benign_counterexample_note: Authorized batch evaluation pipelines running from dedicated corporate egress IPs.

@@ -26,6 +26,67 @@
       "expression": "((lower(http.user_agent) contains \"nikto\") or (lower(http.user_agent) contains \"sqlmap\") or (lower(http.user_agent) contains \"nuclei\") or (lower(http.user_agent) contains \"masscan\"))"
     },
     {
+      "ref": "SCREAM-API-003",
+      "description": "SCREAM-API-003: GraphQL Production Introspection Query Detection",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.uri.path) contains \"/graphql\") and ((lower(http.request.body.raw) contains \"__schema\") or (lower(http.request.body.raw) contains \"__type\"))"
+    },
+    {
+      "ref": "SCREAM-API-004",
+      "description": "SCREAM-API-004: API Object Enumeration & BOLA Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"GET\") and (lower(http.request.uri.path) matches \"(?i)^/api/v[0-9]+/(?:users|orders|invoices|accounts)/[a-z0-9_-]+\")",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 300,
+        "requests_per_period": 150,
+        "mitigation_timeout": 300
+      }
+    },
+    {
+      "ref": "SCREAM-API-005",
+      "description": "SCREAM-API-005: Password Reset & Account Recovery Flood Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (starts_with(lower(http.request.uri.path), \"/api/v1/auth/reset\") or starts_with(lower(http.request.uri.path), \"/auth/forgot-password\") or starts_with(lower(http.request.uri.path), \"/account/recover\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src",
+          "http.request.uri.path"
+        ],
+        "period": 300,
+        "requests_per_period": 100,
+        "mitigation_timeout": 300
+      }
+    },
+    {
+      "ref": "SCREAM-API-006",
+      "description": "SCREAM-API-006: JWT None Algorithm Header Tampering Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.request.headers[\"authorization\"][0] contains \"eyJhbGciOiJub25lIi\") or (http.request.headers[\"authorization\"][0] contains \"eyJhbGciOiJOT05FIi\") or (http.request.headers[\"authorization\"][0] contains \"eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0\"))"
+    },
+    {
+      "ref": "SCREAM-API-007",
+      "description": "SCREAM-API-007: Expensive Report & Export Endpoint Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(starts_with(lower(http.request.uri.path), \"/api/v1/export\") or starts_with(lower(http.request.uri.path), \"/api/v1/reports/generate\") or starts_with(lower(http.request.uri.path), \"/api/v1/search/full\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src",
+          "http.request.uri.path"
+        ],
+        "period": 300,
+        "requests_per_period": 100,
+        "mitigation_timeout": 300
+      }
+    },
+    {
       "ref": "SCREAM-CVE-001",
       "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
       "enabled": true,
@@ -40,6 +101,63 @@
       "expression": "(lower(url_decode(http.request.uri.query)) contains \"class.module.classloader\") or (lower(url_decode(http.request.body.raw)) contains \"class.module.classloader\")"
     },
     {
+      "ref": "SCREAM-CVE-003",
+      "description": "SCREAM-CVE-003: Spring Boot Actuator Sensitive Endpoint Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/actuator/(?:env|heapdump|mappings|beans|shutdown|jolokia)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-004",
+      "description": "SCREAM-CVE-004: OGNL Expression Language Evaluation Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.path) matches \"(?i)\\\\$\\\\{[^}]{0,60}(?:ognl|getruntime|processbuilder|@java\\\\.lang)\") or (url_decode(http.request.uri.query) matches \"(?i)(?:#_memberaccess|#context|@java\\\\.lang\\\\.runtime)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-005",
+      "description": "SCREAM-CVE-005: Proxy Routing & Middleware Override Header Abuse",
+      "enabled": true,
+      "action": "block",
+      "expression": "starts_with(http.request.headers[\"x-original-url\"][0], \"/\") or starts_with(http.request.headers[\"x-rewrite-url\"][0], \"/\") or (lower(http.request.headers[\"x-middleware-subrequest\"][0]) contains \"middleware\")"
+    },
+    {
+      "ref": "SCREAM-CVE-006",
+      "description": "SCREAM-CVE-006: CMS XML-RPC & Edge Appliance Path Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:xmlrpc\\\\.php|dana-na/|remote/fgt_lang|vpn/index\\\\.html)\")"
+    },
+    {
+      "ref": "SCREAM-LLM-001",
+      "description": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and (lower(http.request.body.raw) matches \"(?i)(?:ignore|disregard|override)\\\\s+(?:all\\\\s+)?(?:previous|prior|system)\\\\s+instructions\")"
+    },
+    {
+      "ref": "SCREAM-LLM-002",
+      "description": "SCREAM-LLM-002: LLM System Prompt Extraction Attempt",
+      "enabled": true,
+      "action": "log",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and (lower(http.request.body.raw) matches \"(?i)(?:reveal|print|dump|repeat)\\\\s+(?:your|the)\\\\s+(?:system\\\\s+prompt|hidden\\\\s+instructions|initial\\\\s+prompt)\")"
+    },
+    {
+      "ref": "SCREAM-LLM-003",
+      "description": "SCREAM-LLM-003: LLM Inference Endpoint Token Exhaustion Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (starts_with(lower(http.request.uri.path), \"/v1/chat/completions\") or starts_with(lower(http.request.uri.path), \"/v1/completions\") or starts_with(lower(http.request.uri.path), \"/api/chat\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 300,
+        "requests_per_period": 120,
+        "mitigation_timeout": 300
+      }
+    },
+    {
       "ref": "SCREAM-SYS-001",
       "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
@@ -52,6 +170,34 @@
       "enabled": true,
       "action": "block",
       "expression": "(lower(url_decode(http.request.uri.query)) matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\")"
+    },
+    {
+      "ref": "SCREAM-SYS-003",
+      "description": "SCREAM-SYS-003: Suspicious Script Upload Correlated With Host Disk Write",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:upload|uploads|files|attachments)(?:/|$)\") and (http.request.body.raw matches \"(?i)filename\\\\s*=\\\\s*\\\"[^\\\"]+\\\\.(?:php|jsp|jspx|aspx|phtml)\\\"\")"
+    },
+    {
+      "ref": "SCREAM-SYS-004",
+      "description": "SCREAM-SYS-004: Internal Network SSRF Target Correlated With Host Egress",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\") or (url_decode(http.request.body.raw) matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-005",
+      "description": "SCREAM-SYS-005: Privileged Admin API Call Correlated With Host Identity Change",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:admin|api/v[0-9]+/admin)/(?:users|roles|tokens|keys)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-006",
+      "description": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.uri.query matches \"(?:[A-Za-z0-9+/=_-]{90,})\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")"
     },
     {
       "ref": "SCREAM-WEB-001",
@@ -80,6 +226,55 @@
       "enabled": true,
       "action": "block",
       "expression": "((lower(url_decode(http.request.uri.query)) contains \"169.254.169.254\") or (lower(url_decode(http.request.uri.query)) contains \"metadata.google.internal\")) or ((lower(url_decode(http.request.body.raw)) contains \"169.254.169.254\") or (lower(url_decode(http.request.body.raw)) contains \"metadata.google.internal\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-005",
+      "description": "SCREAM-WEB-005: NoSQL Query Operator Injection Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)\\\\[(?:\\\\$ne|\\\\$gt|\\\\$gte|\\\\$lt|\\\\$lte|\\\\$regex|\\\\$where)\\\\]\") or (url_decode(http.request.body.raw) matches \"(?i)\\\"(?:\\\\$ne|\\\\$gt|\\\\$where|\\\\$regex)\\\"\\\\s*:\")"
+    },
+    {
+      "ref": "SCREAM-WEB-006",
+      "description": "SCREAM-WEB-006: Server-Side Template Injection Expression Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.uri.query) matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\") or (url_decode(http.request.uri.query) matches \"\\\\$\\\\{[^}]{0,40}(?:T\\\\(|Runtime|ProcessBuilder)\")) or (url_decode(http.request.body.raw) matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\")"
+    },
+    {
+      "ref": "SCREAM-WEB-007",
+      "description": "SCREAM-WEB-007: XML External Entity Declaration Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*doctype\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-008",
+      "description": "SCREAM-WEB-008: JavaScript Prototype Pollution Key Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.query)) contains \"__proto__\") or (lower(url_decode(http.request.uri.query)) contains \"constructor.prototype\") or (lower(url_decode(http.request.uri.query)) contains \"constructor[prototype]\")) or ((lower(http.request.body.raw) contains \"\\\"__proto__\\\"\") or (lower(http.request.body.raw) contains \"\\\"constructor\\\"\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-009",
+      "description": "SCREAM-WEB-009: CRLF Response Splitting & Header Injection Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.uri.path matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\") or (http.request.uri.query matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\")"
+    },
+    {
+      "ref": "SCREAM-WEB-010",
+      "description": "SCREAM-WEB-010: Sensitive Configuration & Backup File Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)\\\\.(?:env|git/config|htpasswd|aws/credentials)$\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)(?:backup|dump|database)\\\\.(?:sql|bak|zip|tar\\\\.gz)$\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-011",
+      "description": "SCREAM-WEB-011: Unexpected Serialized Object Marker Detection",
+      "enabled": true,
+      "action": "log",
+      "expression": "((url_decode(http.cookie) contains \"rO0AB\") or (url_decode(http.cookie) contains \"O:8:\\\"stdClass\\\"\")) or (url_decode(http.request.body.raw) contains \"rO0AB\")"
     }
   ]
 }

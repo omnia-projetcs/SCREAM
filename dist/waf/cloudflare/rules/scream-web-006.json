@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-006",
+  "description": "SCREAM-WEB-006: Server-Side Template Injection Expression Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.query) matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\") or (url_decode(http.request.uri.query) matches \"\\\\$\\\\{[^}]{0,40}(?:T\\\\(|Runtime|ProcessBuilder)\")) or (url_decode(http.request.body.raw) matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\")"
+}

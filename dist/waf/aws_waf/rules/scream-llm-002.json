@@ -1,0 +1,48 @@
+{
+  "Name": "SCREAM-LLM-002-llm_system_prompt_extraction",
+  "Priority": 150,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:reveal|print|dump|repeat)\\s+(?:your|the)\\s+(?:system\\s+prompt|hidden\\s+instructions|initial\\s+prompt)",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-002"
+  }
+}

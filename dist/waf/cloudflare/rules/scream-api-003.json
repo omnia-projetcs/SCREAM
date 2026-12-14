@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-003",
+  "description": "SCREAM-API-003: GraphQL Production Introspection Query Detection",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(http.request.uri.path) contains \"/graphql\") and ((lower(http.request.body.raw) contains \"__schema\") or (lower(http.request.body.raw) contains \"__type\"))"
+}

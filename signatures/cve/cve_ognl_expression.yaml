@@ -1,0 +1,33 @@
+id: SCREAM-CVE-004
+title: OGNL Expression Language Evaluation Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects OGNL expression evaluation tokens in HTTP URIs, headers, or query parameters targeting Java web frameworks.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2022-26134
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)\\$\\{[^}]{0,60}(?:ognl|getruntime|processbuilder|@java\\.lang)"
+      transforms:
+        - url_decode
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:#_memberaccess|#context|@java\\.lang\\.runtime)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Minimal false-positive surface outside Java security documentation or test suites.
+ai_training:
+  intent_label: cve_ognl_injection
+  detection_rationale: OGNL member-access or runtime reflection keywords in HTTP paths indicate remote expression injection probing.
+  benign_counterexample_note: Engineering wikis referencing Java Runtime classes inside authenticated editor requests.

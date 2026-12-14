@@ -1,0 +1,15 @@
+{
+  "name": "SCREAM-API-004: API Object Enumeration & BOLA Rate Limit",
+  "enabled": true,
+  "priority": 40,
+  "action": "RULE_ACTION_RATE_LIMIT",
+  "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)^/api/v[0-9]+/(?:users|orders|invoices|accounts)/[a-z0-9_-]+\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-004",
+    "category": "api_abuse",
+    "severity": "high"
+  },
+  "rate_context": "IP",
+  "rate_interval": 300,
+  "rate_threshold": 150
+}

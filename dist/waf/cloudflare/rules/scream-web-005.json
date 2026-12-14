@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-005",
+  "description": "SCREAM-WEB-005: NoSQL Query Operator Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)\\\\[(?:\\\\$ne|\\\\$gt|\\\\$gte|\\\\$lt|\\\\$lte|\\\\$regex|\\\\$where)\\\\]\") or (url_decode(http.request.body.raw) matches \"(?i)\\\"(?:\\\\$ne|\\\\$gt|\\\\$where|\\\\$regex)\\\"\\\\s*:\")"
+}

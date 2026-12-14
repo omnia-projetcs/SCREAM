@@ -1,0 +1,26 @@
+{
+  "name": "SCREAMWEB010",
+  "priority": 320,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|/)\\.(?:env|git/config|htpasswd|aws/credentials)$",
+        "(?i)(?:backup|dump|database)\\.(?:sql|bak|zip|tar\\.gz)$"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

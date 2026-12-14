@@ -1,0 +1,48 @@
+{
+  "Name": "SCREAM-LLM-001-llm_prompt_injection",
+  "Priority": 140,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:ignore|disregard|override)\\s+(?:all\\s+)?(?:previous|prior|system)\\s+instructions",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-001"
+  }
+}

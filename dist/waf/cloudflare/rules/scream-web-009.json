@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-009",
+  "description": "SCREAM-WEB-009: CRLF Response Splitting & Header Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.uri.path matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\") or (http.request.uri.query matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\")"
+}

@@ -1,4 +1,4 @@
-"""Unit tests for SCREAM signature validation, multi-WAF compilers, JSONL export, and CLI."""
+"""Unit tests for SCREAM signature validation, multi-WAF compilers, scanner, HTML report, JSONL export, and CLI."""
 
 from __future__ import annotations
 
@@ -11,11 +11,14 @@ from scream.cli import main
 from scream.compilers import COMPILERS, get_compiler
 from scream.dataset import build_training_records, export_jsonl
 from scream.models import load_signatures
+from scream.report import generate_html_report
+from scream.scanner import parse_log_line, scan_log_file
 from scream.validator import validate_directory
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGNATURES_DIR = ROOT / "signatures"
 SCHEMA_PATH = ROOT / "schemas" / "signature.schema.json"
+DEMO_LOG = ROOT / "samples" / "demo_access.log"
 
 
 class TestScreamValidation(unittest.TestCase):
@@ -23,13 +26,14 @@ class TestScreamValidation(unittest.TestCase):
         errors = validate_directory(SIGNATURES_DIR, SCHEMA_PATH)
         self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
 
-    def test_all_four_categories_present(self) -> None:
+    def test_all_five_categories_present(self) -> None:
         sigs = load_signatures(SIGNATURES_DIR)
         categories = {s.category for s in sigs}
         self.assertEqual(
             categories,
-            {"web_owasp", "cve", "api_abuse", "system_correlated"},
+            {"web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"},
         )
+        self.assertGreaterEqual(len(sigs), 30)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,13 +114,78 @@ class TestWafCompilers(unittest.TestCase):
         self.assertIn('HeaderName == "X-Api-Version"', rule["filter"])
 
 
+class TestScannerAndHtmlReport(unittest.TestCase):
+    def setUp(self) -> None:
+        self.signatures = load_signatures(SIGNATURES_DIR)
+
+    def test_parse_clf_json_and_kv_formats(self) -> None:
+        clf = parse_log_line(
+            '198.51.100.10 - - [14/Dec/2026:19:01:00 +0000] "GET /a?x=1 HTTP/1.1" 200 42 "-" "curl/8.0"',
+            1,
+        )
+        self.assertIsNotNone(clf)
+        assert clf is not None
+        self.assertEqual(clf.log_format, "clf")
+        self.assertEqual(clf.uri, "/a")
+        self.assertEqual(clf.query, "x=1")
+
+        js = parse_log_line(
+            '{"timestamp":"2026-12-14T19:01:00Z","client_ip":"198.51.100.11","method":"POST","uri":"/graphql","body":"__schema"}',
+            2,
+        )
+        self.assertIsNotNone(js)
+        assert js is not None
+        self.assertEqual(js.log_format, "json")
+        self.assertEqual(js.method, "POST")
+
+        kv = parse_log_line(
+            'timestamp=2026-12-14T19:01:00Z ip=198.51.100.12 method=GET uri="/actuator/env" status=403',
+            3,
+        )
+        self.assertIsNotNone(kv)
+        assert kv is not None
+        self.assertEqual(kv.log_format, "kv")
+        self.assertEqual(kv.uri, "/actuator/env")
+
+    def test_scan_demo_log_triggers_all_five_families_and_escapes_html(self) -> None:
+        result = scan_log_file(DEMO_LOG, self.signatures)
+        self.assertEqual(result.unparsed_lines, 0)
+        self.assertGreaterEqual(len(result.findings), 10)
+
+        found_categories = {f.signature.category for f in result.findings}
+        self.assertEqual(
+            found_categories,
+            {"web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"},
+        )
+        # Single login line in demo_access.log must NOT trip 100-req rate limit
+        self.assertNotIn("SCREAM-API-001", result.signature_counts)
+
+        report_html = generate_html_report(result)
+        self.assertIn("<!DOCTYPE html>", report_html)
+        self.assertIn("SCREAM-WEB-001", report_html)
+        self.assertIn("SCREAM-LLM-001", report_html)
+        # Ensure raw XSS-like log content is safely escaped
+        self.assertNotIn("<script>test", report_html)
+
+    def test_rate_limit_rule_triggers_when_threshold_reached(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "burst.log"
+            lines = [
+                f'{{"timestamp": "2026-12-14T19:10:{i:02d}Z", "client_ip": "198.51.100.200", "method": "POST", "uri": "/api/v1/auth/login", "status": 401}}'
+                for i in range(5)
+            ]
+            log.write_text("\n".join(lines), encoding="utf-8")
+            result = scan_log_file(log, self.signatures, rate_threshold_override=3)
+            self.assertIn("SCREAM-API-001", result.signature_counts)
+            self.assertEqual(result.signature_counts["SCREAM-API-001"], 1)
+
+
 class TestJsonlExporterAndCli(unittest.TestCase):
     def setUp(self) -> None:
         self.signatures = load_signatures(SIGNATURES_DIR)
 
     def test_jsonl_chat_and_instruction_formats(self) -> None:
         chat_records = build_training_records(self.signatures, fmt="chat")
-        # 1 classification + 5 WAF compilations per signature
         self.assertEqual(len(chat_records), len(self.signatures) * 6)
         self.assertIn("messages", chat_records[0])
         self.assertEqual(len(chat_records[0]["messages"]), 3)
@@ -132,23 +201,27 @@ class TestJsonlExporterAndCli(unittest.TestCase):
             self.assertIn("input", first)
             self.assertIn("output", first)
 
-    def test_cli_build_and_export(self) -> None:
+    def test_cli_build_export_and_scan(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             waf_out = tmp_path / "waf"
             jsonl_out = tmp_path / "train.jsonl"
+            report_out = tmp_path / "report.html"
 
             self.assertEqual(main(["validate"]), 0)
             self.assertEqual(main(["build", "--waf", "all", "--out", str(waf_out)]), 0)
             self.assertEqual(
                 main(["export-jsonl", "--out", str(jsonl_out), "--format", "chat"]), 0
             )
+            self.assertEqual(main(["scan", str(DEMO_LOG), "--out", str(report_out)]), 0)
+
             self.assertTrue((waf_out / "aws_waf" / "scream_aws_waf_ruleset.json").exists())
             self.assertTrue((waf_out / "azure_waf" / "scream_azure_waf_ruleset.json").exists())
             self.assertTrue((waf_out / "imperva" / "scream_imperva_ruleset.json").exists())
             self.assertTrue((waf_out / "modsecurity" / "scream_modsecurity_ruleset.conf").exists())
             self.assertTrue((waf_out / "cloudflare" / "scream_cloudflare_ruleset.json").exists())
             self.assertTrue(jsonl_out.exists())
+            self.assertTrue(report_out.exists())
 
 
 if __name__ == "__main__":

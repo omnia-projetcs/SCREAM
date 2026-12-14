@@ -1,0 +1,68 @@
+{
+  "Name": "SCREAM-WEB-006-ssti",
+  "Priority": 280,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "\\{\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "\\$\\{[^}]{0,40}(?:T\\(|Runtime|ProcessBuilder)",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "\\{\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-006"
+  }
+}

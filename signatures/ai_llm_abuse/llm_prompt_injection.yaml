@@ -1,0 +1,33 @@
+id: SCREAM-LLM-001
+title: LLM Prompt Injection Instruction Override Pattern
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects explicit instruction-override phrases in JSON request bodies targeting exposed LLM chat or completion endpoints.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Prompt Injection
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:ignore|disregard|override)\\s+(?:all\\s+)?(?:previous|prior|system)\\s+instructions"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Deploy in count or challenge mode first on open developer playgrounds or security training chatbots.
+ai_training:
+  intent_label: llm_prompt_injection
+  detection_rationale: Explicit attempts to override prior system instructions in chat payloads indicate direct prompt injection.
+  benign_counterexample_note: Security researchers or educators discussing prompt injection theory inside a general assistant chat.

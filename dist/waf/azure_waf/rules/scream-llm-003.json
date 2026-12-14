@@ -1,0 +1,41 @@
+{
+  "name": "SCREAMLLM003",
+  "priority": 160,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/v1/chat/completions",
+        "/v1/completions",
+        "/api/chat"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 120
+}

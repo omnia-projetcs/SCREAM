@@ -1,0 +1,50 @@
+{
+  "name": "SCREAMSYS003",
+  "priority": 190,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:upload|uploads|files|attachments)(?:/|$)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)filename\\s*=\\s*\"[^\"]+\\.(?:php|jsp|jspx|aspx|phtml)\""
+      ],
+      "transforms": []
+    }
+  ]
+}

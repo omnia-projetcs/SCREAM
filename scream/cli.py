@@ -9,12 +9,22 @@ from pathlib import Path
 from scream.compilers import get_compiler, list_vendors
 from scream.dataset import export_jsonl
 from scream.models import load_signatures
+from scream.report import write_html_report
+from scream.scanner import scan_log_file
 from scream.validator import validate_directory
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SIGNATURES_DIR = DEFAULT_ROOT / "signatures"
 DEFAULT_SCHEMA_PATH = DEFAULT_ROOT / "schemas" / "signature.schema.json"
 DEFAULT_DIST_DIR = DEFAULT_ROOT / "dist"
+
+CATEGORY_CHOICES = [
+    "web_owasp",
+    "cve",
+    "api_abuse",
+    "system_correlated",
+    "ai_llm_abuse",
+]
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
@@ -108,10 +118,42 @@ def _cmd_export_jsonl(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scan(args: argparse.Namespace) -> int:
+    log_path = Path(args.log_file)
+    if not log_path.is_file():
+        print(f"[ERROR] Log file not found: {log_path}", file=sys.stderr)
+        return 1
+
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    if args.category:
+        sigs = [s for s in sigs if s.category == args.category]
+
+    result = scan_log_file(
+        log_path,
+        sigs,
+        rate_threshold_override=args.rate_threshold,
+    )
+    out_path = write_html_report(result, Path(args.out))
+    print(
+        f"[SCAN] {result.parsed_entries}/{result.total_lines} lines parsed | "
+        f"{len(result.findings)} finding(s) across {len(result.triggered_signatures)} signature(s)"
+    )
+    print(f"[HTML] Report written to {out_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="scream",
-        description="SCREAM — Detection-as-Code signature catalog, multi-WAF compiler, and AI JSONL exporter.",
+        description="SCREAM — Detection-as-Code signature catalog, multi-WAF compiler, log scanner, and AI JSONL exporter.",
     )
     parser.add_argument(
         "--signatures",
@@ -132,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_list = sub.add_parser("list", help="List available detection signatures.")
     p_list.add_argument(
         "--category",
-        choices=["web_owasp", "cve", "api_abuse", "system_correlated"],
+        choices=CATEGORY_CHOICES,
         help="Filter signatures by category.",
     )
     p_list.set_defaults(func=_cmd_list)
@@ -166,6 +208,27 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output JSONL file path.",
     )
     p_jsonl.set_defaults(func=_cmd_export_jsonl)
+
+    p_scan = sub.add_parser("scan", help="Scan a log file against signatures and generate a pro HTML report.")
+    p_scan.add_argument("log_file", help="Path to the log file to analyze (CLF, JSON/NDJSON, or key=value).")
+    p_scan.add_argument(
+        "-o",
+        "--out",
+        default=str(DEFAULT_DIST_DIR / "scream_report.html"),
+        help="Output HTML report path.",
+    )
+    p_scan.add_argument(
+        "--category",
+        choices=CATEGORY_CHOICES,
+        help="Restrict scan to a single signature category.",
+    )
+    p_scan.add_argument(
+        "--rate-threshold",
+        type=int,
+        default=None,
+        help="Override rate-limit rule threshold for short log excerpts.",
+    )
+    p_scan.set_defaults(func=_cmd_scan)
 
     return parser
 

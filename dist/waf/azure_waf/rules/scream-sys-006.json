@@ -1,0 +1,49 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMSYS006Cond1",
+      "priority": 220,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?:[A-Za-z0-9+/=_-]{90,})"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMSYS006Cond2",
+      "priority": 221,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Cookie"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

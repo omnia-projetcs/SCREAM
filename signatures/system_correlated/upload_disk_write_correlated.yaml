@@ -1,0 +1,37 @@
+id: SCREAM-SYS-003
+title: Suspicious Script Upload Correlated With Host Disk Write
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects HTTP upload requests containing double-extension or script filenames correlated with executable file creation on the web host.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:upload|uploads|files|attachments)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)filename\\s*=\\s*\"[^\"]+\\.(?:php|jsp|jspx|aspx|phtml)\""
+  system_correlation:
+    signal_summary: Correlate HTTP multipart upload events with host file-integrity telemetry showing new script files created under web-accessible directories.
+    correlation_window_seconds: 60
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Review developer code-sharing portals where uploading source files is an expected workflow.
+ai_training:
+  intent_label: malicious_upload_correlated
+  detection_rationale: Script filenames in HTTP uploads paired with web-root disk writes signal staged webshell deployment.
+  benign_counterexample_note: Code review or bug-tracker attachments uploading non-executable source samples to object storage.

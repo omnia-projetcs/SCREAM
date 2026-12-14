@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-001",
+  "description": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and (lower(http.request.body.raw) matches \"(?i)(?:ignore|disregard|override)\\\\s+(?:all\\\\s+)?(?:previous|prior|system)\\\\s+instructions\")"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "SCREAMAPI005",
+  "priority": 50,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/api/v1/auth/reset",
+        "/auth/forgot-password",
+        "/account/recover"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 100
+}

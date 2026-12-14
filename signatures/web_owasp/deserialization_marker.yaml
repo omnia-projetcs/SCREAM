@@ -1,0 +1,34 @@
+id: SCREAM-WEB-011
+title: Unexpected Serialized Object Marker Detection
+category: web_owasp
+severity: high
+status: experimental
+description: Detects Java or PHP object serialization stream signatures in HTTP cookies or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Software and Data Integrity Failures
+detection:
+  logic: any
+  conditions:
+    - field: cookie
+      operator: contains
+      values:
+        - "rO0AB"
+        - "O:8:\"stdClass\""
+      transforms:
+        - url_decode
+    - field: body
+      operator: contains
+      values:
+        - "rO0AB"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Audit legacy Java or PHP applications in count mode first to ensure serialized cookies are not required.
+ai_training:
+  intent_label: insecure_deserialization
+  detection_rationale: Base64-encoded Java stream headers or PHP serialized objects in untrusted inputs indicate deserialization probing.
+  benign_counterexample_note: Legacy Java Faces or PHP session plugins that intentionally serialize benign UI state.

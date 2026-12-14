@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-010",
+  "description": "SCREAM-WEB-010: Sensitive Configuration & Backup File Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)\\\\.(?:env|git/config|htpasswd|aws/credentials)$\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)(?:backup|dump|database)\\\\.(?:sql|bak|zip|tar\\\\.gz)$\"))"
+}

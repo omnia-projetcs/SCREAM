@@ -1,0 +1,16 @@
+{
+  "ref": "SCREAM-API-007",
+  "description": "SCREAM-API-007: Expensive Report & Export Endpoint Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(starts_with(lower(http.request.uri.path), \"/api/v1/export\") or starts_with(lower(http.request.uri.path), \"/api/v1/reports/generate\") or starts_with(lower(http.request.uri.path), \"/api/v1/search/full\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src",
+      "http.request.uri.path"
+    ],
+    "period": 300,
+    "requests_per_period": 100,
+    "mitigation_timeout": 300
+  }
+}

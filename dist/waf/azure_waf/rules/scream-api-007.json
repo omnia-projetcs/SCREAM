@@ -1,0 +1,28 @@
+{
+  "name": "SCREAMAPI007",
+  "priority": 70,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/api/v1/export",
+        "/api/v1/reports/generate",
+        "/api/v1/search/full"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 100
+}

@@ -1,0 +1,69 @@
+{
+  "Name": "SCREAM-API-006-jwt_alg_none_tampering",
+  "Priority": 60,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "ByteMatchStatement": {
+            "SearchString": "eyJhbGciOiJub25lIi",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "authorization"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ],
+            "PositionalConstraint": "CONTAINS"
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "eyJhbGciOiJOT05FIi",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "authorization"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ],
+            "PositionalConstraint": "CONTAINS"
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "authorization"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ],
+            "PositionalConstraint": "CONTAINS"
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-006"
+  }
+}

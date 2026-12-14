@@ -1,0 +1,28 @@
+id: SCREAM-CVE-003
+title: Spring Boot Actuator Sensitive Endpoint Probing
+category: cve
+severity: high
+status: stable
+description: Detects external HTTP requests targeting sensitive Spring Boot Actuator diagnostic and memory dump endpoints.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Credential Access
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/actuator/(?:env|heapdump|mappings|beans|shutdown|jolokia)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Restrict Actuator endpoints to internal observability networks rather than public edge listeners.
+ai_training:
+  intent_label: exposed_actuator_endpoint
+  detection_rationale: Public access attempts to Actuator heapdump or env routes seek secrets and runtime internals.
+  benign_counterexample_note: Internal Prometheus or Kubernetes health checks scraping /actuator/health on private networks.

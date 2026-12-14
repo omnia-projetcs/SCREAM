@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-002-xss",
-  "Priority": 80,
+  "Priority": 240,
   "Action": {
     "Block": {}
   },

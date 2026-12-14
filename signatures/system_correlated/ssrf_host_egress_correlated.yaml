@@ -1,0 +1,36 @@
+id: SCREAM-SYS-004
+title: Internal Network SSRF Target Correlated With Host Egress
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects HTTP parameters supplying RFC1918 or loopback URLs when correlated with unexpected internal outbound connections from the web host.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Discovery
+  owasp: Server-Side Request Forgery
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)https?://(?:127\\.0\\.0\\.1|localhost|10\\.[0-9]{1,3}\\.|192\\.168\\.)"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)https?://(?:127\\.0\\.0\\.1|localhost|10\\.[0-9]{1,3}\\.|192\\.168\\.)"
+      transforms:
+        - url_decode
+  system_correlation:
+    signal_summary: Correlate HTTP requests containing private URL targets with unexpected outbound TCP connections from the application worker to internal subnets.
+    correlation_window_seconds: 30
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude webhook configuration pages that are restricted to internal developer testing environments.
+ai_training:
+  intent_label: ssrf_internal_correlated
+  detection_rationale: Private-IP URLs in external HTTP inputs combined with internal host egress confirm active SSRF pivoting.
+  benign_counterexample_note: Local development documentation or support forms pasting localhost troubleshooting links.

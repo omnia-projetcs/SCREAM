@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-005",
+  "description": "SCREAM-SYS-005: Privileged Admin API Call Correlated With Host Identity Change",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:admin|api/v[0-9]+/admin)/(?:users|roles|tokens|keys)\")"
+}

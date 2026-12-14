@@ -1,0 +1,28 @@
+id: SCREAM-API-006
+title: JWT None Algorithm Header Tampering Pattern
+category: api_abuse
+severity: high
+status: stable
+description: Detects Authorization Bearer headers carrying unsigned JWT headers specifying the 'none' signature algorithm.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Broken Authentication
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: Authorization
+      operator: contains
+      values:
+        - "eyJhbGciOiJub25lIi"
+        - "eyJhbGciOiJOT05FIi"
+        - "eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Production services should never accept unsigned JWT tokens; safe to enforce in block mode.
+ai_training:
+  intent_label: jwt_alg_none_tampering
+  detection_rationale: Encoded JWT headers declaring alg=none inside Bearer tokens indicate attempted authentication signature bypass.
+  benign_counterexample_note: Internal OAuth unit tests explicitly exercising rejected unsigned token error handlers.

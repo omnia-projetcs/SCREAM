@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-LLM-003",
+  "description": "SCREAM-LLM-003: LLM Inference Endpoint Token Exhaustion Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (starts_with(lower(http.request.uri.path), \"/v1/chat/completions\") or starts_with(lower(http.request.uri.path), \"/v1/completions\") or starts_with(lower(http.request.uri.path), \"/api/chat\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 120,
+    "mitigation_timeout": 300
+  }
+}

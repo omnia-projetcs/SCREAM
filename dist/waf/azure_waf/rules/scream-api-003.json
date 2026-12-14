@@ -1,0 +1,40 @@
+{
+  "name": "SCREAMAPI003",
+  "priority": 30,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "/graphql"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "__schema",
+        "__type"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ]
+}

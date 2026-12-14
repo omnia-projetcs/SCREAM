@@ -28,7 +28,7 @@
     },
     "category": {
       "type": "string",
-      "enum": ["web_owasp", "cve", "api_abuse", "system_correlated"]
+      "enum": ["web_owasp", "cve", "api_abuse", "system_correlated", "ai_llm_abuse"]
     },
     "severity": {
       "type": "string",

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-003",
+  "description": "SCREAM-SYS-003: Suspicious Script Upload Correlated With Host Disk Write",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:upload|uploads|files|attachments)(?:/|$)\") and (http.request.body.raw matches \"(?i)filename\\\\s*=\\\\s*\\\"[^\\\"]+\\\\.(?:php|jsp|jspx|aspx|phtml)\\\"\")"
+}

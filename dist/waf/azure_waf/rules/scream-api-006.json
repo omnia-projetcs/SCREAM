@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMAPI006",
+  "priority": 60,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "Authorization"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "eyJhbGciOiJub25lIi",
+        "eyJhbGciOiJOT05FIi",
+        "eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0"
+      ],
+      "transforms": []
+    }
+  ]
+}

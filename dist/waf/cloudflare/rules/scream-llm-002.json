@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-002",
+  "description": "SCREAM-LLM-002: LLM System Prompt Extraction Attempt",
+  "enabled": true,
+  "action": "log",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and (lower(http.request.body.raw) matches \"(?i)(?:reveal|print|dump|repeat)\\\\s+(?:your|the)\\\\s+(?:system\\\\s+prompt|hidden\\\\s+instructions|initial\\\\s+prompt)\")"
+}

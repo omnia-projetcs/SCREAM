@@ -1,6 +1,6 @@
 {
   "name": "SCREAMSYS001",
-  "priority": 50,
+  "priority": 170,
   "ruleType": "MatchRule",
   "action": "Block",
   "state": "Enabled",

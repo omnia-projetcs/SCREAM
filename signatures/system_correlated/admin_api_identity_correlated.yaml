@@ -1,0 +1,34 @@
+id: SCREAM-SYS-005
+title: Privileged Admin API Call Correlated With Host Identity Change
+category: system_correlated
+severity: high
+status: experimental
+description: Detects administrative user-creation or role-escalation API POST calls correlated with unexpected local or directory privilege changes.
+taxonomy:
+  mitre_tactics:
+    - Persistence
+    - Privilege Escalation
+  owasp: Broken Access Control
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:admin|api/v[0-9]+/admin)/(?:users|roles|tokens|keys)"
+      transforms:
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate external admin API mutations with host or IAM audit events showing sudden admin group additions or SSH/API key provisioning.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Enforce IP allowlisting or mTLS on administrative APIs and correlate alerts with change-management tickets.
+ai_training:
+  intent_label: admin_api_privilege_correlated
+  detection_rationale: Administrative API mutations paired with out-of-band host identity modifications indicate potential account persistence.
+  benign_counterexample_note: Authorized IT onboarding workflows executed from corporate VPN or SSO-backed admin consoles.

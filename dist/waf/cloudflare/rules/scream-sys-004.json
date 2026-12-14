@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-004",
+  "description": "SCREAM-SYS-004: Internal Network SSRF Target Correlated With Host Egress",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\") or (url_decode(http.request.body.raw) matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\")"
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-006",
+  "description": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.uri.query matches \"(?:[A-Za-z0-9+/=_-]{90,})\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")"
+}

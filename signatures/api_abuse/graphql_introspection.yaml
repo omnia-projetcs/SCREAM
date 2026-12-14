@@ -1,0 +1,34 @@
+id: SCREAM-API-003
+title: GraphQL Production Introspection Query Detection
+category: api_abuse
+severity: medium
+status: stable
+description: Detects GraphQL schema introspection queries targeting production GraphQL endpoints to limit API surface discovery.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Reconnaissance
+  owasp: Security Misconfiguration
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: contains
+      values:
+        - "/graphql"
+      transforms:
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "__schema"
+        - "__type"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Allowlist internal CI/CD schema validation runners or non-production staging environments.
+ai_training:
+  intent_label: graphql_introspection
+  detection_rationale: Introspection queries against production GraphQL APIs expose full object schemas to unauthenticated reconnaissance.
+  benign_counterexample_note: Developer tooling or GraphiQL explorers running against staging or authenticated developer accounts.

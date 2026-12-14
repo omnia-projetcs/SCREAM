@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-003: GraphQL Production Introspection Query Detection",
+  "enabled": true,
+  "priority": 30,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL contains \"/graphql\" & (RequestBody contains \"__schema\" | RequestBody contains \"__type\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-003",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-API-004",
+  "description": "SCREAM-API-004: API Object Enumeration & BOLA Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"GET\") and (lower(http.request.uri.path) matches \"(?i)^/api/v[0-9]+/(?:users|orders|invoices|accounts)/[a-z0-9_-]+\")",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 150,
+    "mitigation_timeout": 300
+  }
+}

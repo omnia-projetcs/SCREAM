@@ -1,0 +1,28 @@
+id: SCREAM-WEB-007
+title: XML External Entity Declaration Pattern
+category: web_owasp
+severity: critical
+status: stable
+description: Detects XML DOCTYPE and external ENTITY declarations inside HTTP request bodies targeting XML parsers.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?i)<!\\s*doctype\\b"
+        - "(?i)<!\\s*entity\\b.{0,40}\\b(?:system|public)\\b"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legacy SOAP integrations requiring static DTD declarations should be scoped by URI and source IP.
+ai_training:
+  intent_label: xxe
+  detection_rationale: External entity declarations inside untrusted XML payloads attempt local file disclosure or SSRF.
+  benign_counterexample_note: Validated SVG or legacy XML document imports that rely on strict DTD whitelisting.

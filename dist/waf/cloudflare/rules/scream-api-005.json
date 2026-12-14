@@ -1,0 +1,16 @@
+{
+  "ref": "SCREAM-API-005",
+  "description": "SCREAM-API-005: Password Reset & Account Recovery Flood Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (starts_with(lower(http.request.uri.path), \"/api/v1/auth/reset\") or starts_with(lower(http.request.uri.path), \"/auth/forgot-password\") or starts_with(lower(http.request.uri.path), \"/account/recover\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src",
+      "http.request.uri.path"
+    ],
+    "period": 300,
+    "requests_per_period": 100,
+    "mitigation_timeout": 300
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "SCREAMLLM002",
+  "priority": 150,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:reveal|print|dump|repeat)\\s+(?:your|the)\\s+(?:system\\s+prompt|hidden\\s+instructions|initial\\s+prompt)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ]
+}

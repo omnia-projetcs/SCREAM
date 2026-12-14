@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-006",
+  "description": "SCREAM-API-006: JWT None Algorithm Header Tampering Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.headers[\"authorization\"][0] contains \"eyJhbGciOiJub25lIi\") or (http.request.headers[\"authorization\"][0] contains \"eyJhbGciOiJOT05FIi\") or (http.request.headers[\"authorization\"][0] contains \"eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0\"))"
+}

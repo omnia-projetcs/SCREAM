@@ -1,0 +1,32 @@
+id: SCREAM-API-007
+title: Expensive Report & Export Endpoint Rate Limit
+category: api_abuse
+severity: medium
+status: stable
+description: Throttles repeated requests to CPU-intensive report generation, export, or heavy search API endpoints.
+taxonomy:
+  mitre_tactics:
+    - Impact
+  owasp: Unrestricted Resource Consumption
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/api/v1/export"
+        - "/api/v1/reports/generate"
+        - "/api/v1/search/full"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 300
+    scope: uri_and_ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Exempt scheduled internal reporting workers or adjust thresholds for enterprise dashboards.
+ai_training:
+  intent_label: api_resource_exhaustion
+  detection_rationale: Repeated bursts against heavy export or full-text search endpoints indicate application-layer denial of service.
+  benign_counterexample_note: Month-end finance batch jobs exporting accounting reports from a known office proxy.

@@ -1,0 +1,35 @@
+id: SCREAM-API-004
+title: API Object Enumeration & BOLA Rate Limit
+category: api_abuse
+severity: high
+status: stable
+description: Detects high-frequency sequential GET requests across parameterized user or order resource endpoints indicative of BOLA enumeration.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Collection
+  owasp: Broken Object Level Authorization
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/api/v[0-9]+/(?:users|orders|invoices|accounts)/[a-z0-9_-]+"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 150
+    window_seconds: 300
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Calibrate thresholds for single-page apps or partner aggregators performing legitimate bulk lookups.
+ai_training:
+  intent_label: api_bola_enumeration
+  detection_rationale: Rapid GET bursts across parameterized entity paths suggest automated object-ID scraping or BOLA probing.
+  benign_counterexample_note: Authorized B2B sync connectors pulling paginated customer order records from allowlisted IPs.

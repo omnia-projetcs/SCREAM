@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-007",
+  "description": "SCREAM-WEB-007: XML External Entity Declaration Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*doctype\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\"))"
+}

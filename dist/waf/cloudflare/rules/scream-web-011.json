@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-011",
+  "description": "SCREAM-WEB-011: Unexpected Serialized Object Marker Detection",
+  "enabled": true,
+  "action": "log",
+  "expression": "((url_decode(http.cookie) contains \"rO0AB\") or (url_decode(http.cookie) contains \"O:8:\\\"stdClass\\\"\")) or (url_decode(http.request.body.raw) contains \"rO0AB\")"
+}

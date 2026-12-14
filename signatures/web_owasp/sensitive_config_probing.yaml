@@ -1,0 +1,29 @@
+id: SCREAM-WEB-010
+title: Sensitive Configuration & Backup File Probing
+category: web_owasp
+severity: high
+status: stable
+description: Detects HTTP requests probing exposed environment files, version control metadata, or database backup artifacts.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Credential Access
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)(?:^|/)\\.(?:env|git/config|htpasswd|aws/credentials)$"
+        - "(?i)(?:backup|dump|database)\\.(?:sql|bak|zip|tar\\.gz)$"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Confirm no authorized backup download portal serves matching filenames under public web roots.
+ai_training:
+  intent_label: sensitive_file_exposure
+  detection_rationale: Direct web requests for hidden configuration files or raw backup archives indicate credential and source harvesting.
+  benign_counterexample_note: Authenticated DevOps artifact repositories serving explicitly authorized archive downloads.

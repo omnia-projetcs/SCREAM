@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
+  "enabled": true,
+  "priority": 140,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\" & RequestBody matches \"(?i)(?:ignore|disregard|override)\\\\s+(?:all\\\\s+)?(?:previous|prior|system)\\\\s+instructions\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-001",
+    "category": "ai_llm_abuse",
+    "severity": "high"
+  }
+}

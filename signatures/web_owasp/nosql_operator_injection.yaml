@@ -1,0 +1,33 @@
+id: SCREAM-WEB-005
+title: NoSQL Query Operator Injection Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects MongoDB and NoSQL query operators supplied inside HTTP query parameters or JSON request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)\\[(?:\\$ne|\\$gt|\\$gte|\\$lt|\\$lte|\\$regex|\\$where)\\]"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"(?:\\$ne|\\$gt|\\$where|\\$regex)\"\\s*:"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude internal analytics APIs that legitimately pass structured NoSQL filter ASTs from trusted services.
+ai_training:
+  intent_label: nosql_injection
+  detection_rationale: Query operator keys in untrusted HTTP inputs indicate attempted NoSQL filter logic bypass.
+  benign_counterexample_note: Internal BI query builders used exclusively by authenticated administrators.

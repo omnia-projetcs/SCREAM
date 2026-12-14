@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-006: JWT None Algorithm Header Tampering Pattern",
+  "enabled": true,
+  "priority": 60,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "((HeaderName == \"Authorization\" & HeaderValue contains \"eyJhbGciOiJub25lIi\") | (HeaderName == \"Authorization\" & HeaderValue contains \"eyJhbGciOiJOT05FIi\") | (HeaderName == \"Authorization\" & HeaderValue contains \"eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0\"))",
+  "metadata": {
+    "scream_id": "SCREAM-API-006",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

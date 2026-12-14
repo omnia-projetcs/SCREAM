@@ -1,0 +1,28 @@
+id: SCREAM-CVE-006
+title: CMS XML-RPC & Edge Appliance Path Probing
+category: cve
+severity: medium
+status: stable
+description: Detects opportunistic probing of legacy CMS XML-RPC interfaces and remote-access VPN appliance endpoints.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Initial Access
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:xmlrpc\\.php|dana-na/|remote/fgt_lang|vpn/index\\.html)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude WordPress installations that explicitly rely on XML-RPC integrations from allowlisted IPs.
+ai_training:
+  intent_label: edge_cms_probing
+  detection_rationale: Automated requests to XML-RPC and appliance management endpoints signal opportunistic vulnerability scanning.
+  benign_counterexample_note: Authorized Jetpack or mobile WordPress clients communicating with an enabled XML-RPC endpoint.

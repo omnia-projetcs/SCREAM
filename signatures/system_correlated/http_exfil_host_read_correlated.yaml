@@ -1,0 +1,32 @@
+id: SCREAM-SYS-006
+title: High-Entropy URI Tunneling Correlated With Sensitive Host Read
+category: system_correlated
+severity: high
+status: experimental
+description: Detects unusually long hex or base64-like URI query segments correlated with anomalous sensitive file access on the host.
+taxonomy:
+  mitre_tactics:
+    - Exfiltration
+    - Command and Control
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?:[A-Za-z0-9+/=_-]{90,})"
+    - field: header
+      header_name: Cookie
+      operator: regex
+      values:
+        - "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}"
+  system_correlation:
+    signal_summary: Correlate repetitive high-entropy HTTP beacons with host file-access telemetry reading configuration secrets or database files.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Exclude OAuth callback routes, SAML assertions, and signed download URLs carrying legitimate long tokens.
+ai_training:
+  intent_label: http_exfiltration_correlated
+  detection_rationale: Repetitive encoded payload bursts in HTTP queries coupled with host secret reads indicate covert data exfiltration.
+  benign_counterexample_note: Legitimate OAuth2 state parameters, JWT query tokens, or pre-signed cloud storage URLs.

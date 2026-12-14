@@ -1,0 +1,15 @@
+{
+  "name": "SCREAM-LLM-003: LLM Inference Endpoint Token Exhaustion Rate Limit",
+  "enabled": true,
+  "priority": 160,
+  "action": "RULE_ACTION_RATE_LIMIT",
+  "filter": "HTTPMethod == \"POST\" & (URL starts-with \"/v1/chat/completions\" | URL starts-with \"/v1/completions\" | URL starts-with \"/api/chat\")",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-003",
+    "category": "ai_llm_abuse",
+    "severity": "medium"
+  },
+  "rate_context": "IP",
+  "rate_interval": 300,
+  "rate_threshold": 120
+}

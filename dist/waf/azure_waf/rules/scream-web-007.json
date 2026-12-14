@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMWEB007",
+  "priority": 290,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)<!\\s*doctype\\b",
+        "(?i)<!\\s*entity\\b.{0,40}\\b(?:system|public)\\b"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}
