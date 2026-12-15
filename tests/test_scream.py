@@ -76,6 +76,38 @@ ai_training:
             errors = validate_directory(Path(tmp), SCHEMA_PATH)
             self.assertTrue(any("invalid regex" in e.message for e in errors))
 
+    def test_re2_backreference_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "backref.yaml"
+            bad.write_text(
+                r"""
+id: SCREAM-TEST-998
+title: Backreference Regex Signature
+category: web_owasp
+severity: low
+status: draft
+description: Uses backreference unsupported by AWS WAF v2 and Cloudflare RE2 engines.
+taxonomy:
+  mitre_tactics: [Initial Access]
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values: ["(foo)=\\1"]
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Test fixture only.
+ai_training:
+  intent_label: test_backref
+  detection_rationale: Backreference linter verification fixture.
+  benign_counterexample_note: Not applicable for test fixture.
+""".strip(),
+                encoding="utf-8",
+            )
+            errors = validate_directory(Path(tmp), SCHEMA_PATH)
+            self.assertTrue(any("backreference" in e.message for e in errors))
+
 
 class TestWafCompilers(unittest.TestCase):
     def setUp(self) -> None:
@@ -255,14 +287,29 @@ class TestJsonlExporterAndCli(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "train.jsonl"
-            written = export_jsonl(self.signatures, out, fmt="instruction")
-            self.assertEqual(written, len(self.signatures) * 6)
+            written = export_jsonl(
+                self.signatures,
+                out,
+                fmt="instruction",
+                benign_jsonl_path=BENIGN_JSONL,
+                eval_ratio=0.15,
+            )
+            self.assertEqual(written, len(self.signatures) * 6 + 75)
             lines = out.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), written)
             first = json.loads(lines[0])
             self.assertIn("instruction", first)
             self.assertIn("input", first)
             self.assertIn("output", first)
+            train_split = Path(tmp) / "train_train.jsonl"
+            eval_split = Path(tmp) / "train_eval.jsonl"
+            self.assertTrue(train_split.exists())
+            self.assertTrue(eval_split.exists())
+            self.assertEqual(
+                len(train_split.read_text(encoding="utf-8").splitlines())
+                + len(eval_split.read_text(encoding="utf-8").splitlines()),
+                written,
+            )
 
     def test_cli_build_export_and_scan(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -272,6 +319,7 @@ class TestJsonlExporterAndCli(unittest.TestCase):
             report_out = tmp_path / "report.html"
 
             self.assertEqual(main(["validate"]), 0)
+            self.assertEqual(main(["benchmark"]), 0)
             self.assertEqual(main(["build", "--waf", "all", "--out", str(waf_out)]), 0)
             self.assertEqual(
                 main(["export-jsonl", "--out", str(jsonl_out), "--format", "chat"]), 0

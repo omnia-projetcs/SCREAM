@@ -17,7 +17,7 @@ detection:
     - field: uri
       operator: regex
       values:
-        - "(?i)/dana-na/.*\\.\\./.*dana/"
+        - "(?i)/dana-na/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}dana/"
         - "(?i)/dana/html5acc/guacamole/"
       transforms:
         - url_decode

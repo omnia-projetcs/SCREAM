@@ -14,7 +14,11 @@
       "operator": "Regex",
       "negationCondition": false,
       "matchValues": [
-        "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1="
+        "(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=",
+        "(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=",
+        "(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=",
+        "(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=",
+        "(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount="
       ],
       "transforms": [
         "UrlDecode"

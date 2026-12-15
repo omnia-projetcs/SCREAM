@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 150,
   "action": "RULE_ACTION_ALERT",
-  "filter": "QueryString matches \"(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\\\1=\"",
+  "filter": "(QueryString matches \"(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=\" | QueryString matches \"(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=\" | QueryString matches \"(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=\" | QueryString matches \"(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=\" | QueryString matches \"(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=\")",
   "metadata": {
     "scream_id": "SCREAM-API-015",
     "category": "api_abuse",

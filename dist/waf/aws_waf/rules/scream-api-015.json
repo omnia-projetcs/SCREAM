@@ -5,15 +5,77 @@
     "Count": {}
   },
   "Statement": {
-    "RegexMatchStatement": {
-      "RegexString": "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1=",
-      "FieldToMatch": {
-        "QueryString": {}
-      },
-      "TextTransformations": [
+    "OrStatement": {
+      "Statements": [
         {
-          "Priority": 0,
-          "Type": "URL_DECODE"
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
         }
       ]
     }

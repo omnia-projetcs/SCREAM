@@ -25,6 +25,10 @@ SCREAM is a **Detection-as-Code** catalog of normalized YAML attack detection si
   - Self-contained HTML report (zero external CDN dependencies, strict HTML escaping, light/dark theme, SVG charts, real-time filtering, copy-ready 5-WAF rule proposals, print/PDF-ready).
 - **AI Training Dataset Export (`JSONL`)**:
   - `chat` format (`messages: system / user / assistant`) or `instruction` format (`instruction / input / output`).
+  - Balances positive attack/WAF synthesis tasks with **benign hard-negative classification records** to minimize AI model false positives, with optional deterministic `train`/`eval` splitting (`--eval-ratio`).
+- **False-Positive & WAF Safety Gates**:
+  - Built-in RE2/WAF regex linter rejecting backreferences, lookarounds, and catastrophic ReDoS patterns (ensuring compatibility across AWS WAF v2, Cloudflare, Azure WAF, Imperva, and ModSecurity).
+  - Automated false-positive regression command (`test-fp`), quality/throughput benchmark (`benchmark`), per-environment `--allowlist` support, and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 
 ## Project Structure
 
@@ -58,16 +62,17 @@ python3 -m scream show SCREAM-WEB-001 --waf all
 # 4. Compile native rulesets for all 5 WAF platforms (into dist/waf/)
 python3 -m scream build --waf all
 
-# 5. Export the AI specialization JSONL dataset (into dist/scream_training.jsonl)
-python3 -m scream export-jsonl --format chat
+# 5. Export the balanced AI specialization JSONL dataset (with benign hard negatives & train/eval split)
+python3 -m scream export-jsonl --format chat --eval-ratio 0.15
 
 # 6. Scan a log file and generate a professional HTML report (optional --allowlist)
 python3 scripts/scan_logs.py /path/to/access.log -o dist/report.html --allowlist samples/allowlist.example.yaml
 # or via the integrated CLI:
 python3 -m scream scan samples/demo_access.log -o dist/scream_report.html
 
-# 7. Run false-positive regression tests against 75 normal/hard-negative transactions (expects 0 FP)
+# 7. Run false-positive regression tests and quality/throughput benchmark
 python3 -m scream test-fp samples/benign_transactions.jsonl
+python3 -m scream benchmark
 
 # 8. Scaffold defensive draft signatures from Exploit-DB files_exploits.csv metadata
 python3 -m scream import-exploitdb --fetch --types remote --verified-only --limit 50

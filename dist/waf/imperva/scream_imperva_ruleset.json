@@ -190,7 +190,7 @@
       "enabled": true,
       "priority": 150,
       "action": "RULE_ACTION_ALERT",
-      "filter": "QueryString matches \"(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\\\1=\"",
+      "filter": "(QueryString matches \"(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=\" | QueryString matches \"(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=\" | QueryString matches \"(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=\" | QueryString matches \"(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=\" | QueryString matches \"(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=\")",
       "metadata": {
         "scream_id": "SCREAM-API-015",
         "category": "api_abuse",
@@ -394,7 +394,7 @@
       "enabled": true,
       "priority": 320,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(URL matches \"(?i)/dana-na/.*\\\\.\\\\./.*dana/\" | URL matches \"(?i)/dana/html5acc/guacamole/\")",
+      "filter": "(URL matches \"(?i)/dana-na/[^?\\\\s]{0,80}\\\\.\\\\./[^?\\\\s]{0,80}dana/\" | URL matches \"(?i)/dana/html5acc/guacamole/\")",
       "metadata": {
         "scream_id": "SCREAM-CVE-017",
         "category": "cve",
@@ -634,7 +634,7 @@
       "enabled": true,
       "priority": 510,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(URL matches \"(?i)^/console/(?:images|css)/.*\\\\.\\\\./.*console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
+      "filter": "(URL matches \"(?i)^/console/(?:images|css)/[^?\\\\s]{0,80}\\\\.\\\\./[^?\\\\s]{0,80}console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
       "metadata": {
         "scream_id": "SCREAM-NET-004",
         "category": "network_exploits",
@@ -940,7 +940,7 @@
       "enabled": true,
       "priority": 760,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | QueryString matches \"(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)\"",
+      "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | (QueryString matches \"(?i)metadata=true&[^\\\\s]{0,120}api-version=2018-02-01\" | QueryString matches \"(?i)api-version=2018-02-01&[^\\\\s]{0,120}metadata=true\")",
       "metadata": {
         "scream_id": "SCREAM-SYS-009",
         "category": "system_correlated",

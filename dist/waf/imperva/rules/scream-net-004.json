@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 510,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(URL matches \"(?i)^/console/(?:images|css)/.*\\\\.\\\\./.*console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
+  "filter": "(URL matches \"(?i)^/console/(?:images|css)/[^?\\\\s]{0,80}\\\\.\\\\./[^?\\\\s]{0,80}console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
   "metadata": {
     "scream_id": "SCREAM-NET-004",
     "category": "network_exploits",

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 from scream.compilers import get_compiler, list_vendors
@@ -115,8 +116,21 @@ def _cmd_export_jsonl(args: argparse.Namespace) -> int:
     sigs = load_signatures(sig_dir)
     vendors = list_vendors() if args.waf == "all" else [args.waf]
     out_path = Path(args.out)
-    count = export_jsonl(sigs, out_path, vendors=vendors, fmt=args.format)
-    print(f"[EXPORTED] {count} training record(s) written to {out_path} (format={args.format})")
+    benign_path = None
+    if not args.no_benign and args.benign:
+        candidate = Path(args.benign)
+        if candidate.is_file():
+            benign_path = candidate
+    count = export_jsonl(
+        sigs,
+        out_path,
+        vendors=vendors,
+        fmt=args.format,
+        benign_jsonl_path=benign_path,
+        eval_ratio=args.eval_ratio,
+    )
+    extra = f" (split eval_ratio={args.eval_ratio})" if 0.0 < args.eval_ratio < 1.0 else ""
+    print(f"[EXPORTED] {count} training record(s) written to {out_path} (format={args.format}){extra}")
     return 0
 
 
@@ -234,6 +248,47 @@ def _cmd_import_exploitdb(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_benchmark(args: argparse.Namespace) -> int:
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    pos_path = Path(args.attack_log)
+    benign_path = Path(args.benign_log)
+    if not pos_path.is_file() or not benign_path.is_file():
+        print("[ERROR] Attack or benign benchmark file not found.", file=sys.stderr)
+        return 1
+
+    t0 = time.perf_counter()
+    pos_res = scan_log_file(pos_path, sigs)
+    benign_res = scan_log_file(benign_path, sigs)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    total_entries = pos_res.parsed_entries + benign_res.parsed_entries
+    throughput = (total_entries / (elapsed_ms / 1000.0)) if elapsed_ms > 0 else 0.0
+    fp_count = len(benign_res.findings)
+    fp_rate = (fp_count / benign_res.parsed_entries * 100.0) if benign_res.parsed_entries else 0.0
+    specificity = 100.0 - fp_rate
+
+    print("=== SCREAM Quality & Performance Benchmark ===")
+    print(f"Signatures validated (RE2/ReDoS-safe): {len(sigs)}")
+    print(
+        f"Attack corpus ({pos_path.name}): {len(pos_res.findings)} finding(s) "
+        f"across {len(pos_res.triggered_signatures)} signature(s) ({pos_res.parsed_entries} entries)"
+    )
+    print(
+        f"Benign corpus ({benign_path.name}): {fp_count} false positive(s) / "
+        f"{benign_res.parsed_entries} entries (FPR: {fp_rate:.2f}%, Specificity: {specificity:.2f}%)"
+    )
+    print(f"Scan latency: {elapsed_ms:.1f} ms ({throughput:.0f} entries/sec across {len(sigs)} rules)")
+    return 0 if fp_count == 0 else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="scream",
@@ -290,6 +345,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--out",
         default=str(DEFAULT_DIST_DIR / "scream_training.jsonl"),
         help="Output JSONL file path.",
+    )
+    p_jsonl.add_argument(
+        "--benign",
+        default=str(DEFAULT_ROOT / "samples" / "benign_transactions.jsonl"),
+        help="Optional benign hard-negative JSONL file to include for FP-aware AI training.",
+    )
+    p_jsonl.add_argument(
+        "--no-benign",
+        action="store_true",
+        help="Exclude benign hard-negative transactions from the exported JSONL dataset.",
+    )
+    p_jsonl.add_argument(
+        "--eval-ratio",
+        type=float,
+        default=0.0,
+        help="Optional deterministic eval split ratio (e.g., 0.15 generates _train.jsonl and _eval.jsonl).",
     )
     p_jsonl.set_defaults(func=_cmd_export_jsonl)
 
@@ -373,6 +444,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output directory for generated draft YAML signatures.",
     )
     p_edb.set_defaults(func=_cmd_import_exploitdb)
+
+    p_bench = sub.add_parser(
+        "benchmark",
+        help="Run schema/RE2 validation, precision/FP audit, and scanner throughput benchmark.",
+    )
+    p_bench.add_argument(
+        "--attack-log",
+        default=str(DEFAULT_ROOT / "samples" / "demo_access.log"),
+        help="Path to the attack sample log.",
+    )
+    p_bench.add_argument(
+        "--benign-log",
+        default=str(DEFAULT_ROOT / "samples" / "benign_transactions.jsonl"),
+        help="Path to the benign hard-negative JSONL log.",
+    )
+    p_bench.set_defaults(func=_cmd_benchmark)
 
     return parser
 

@@ -684,7 +684,11 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1="
+            "(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=",
+            "(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=",
+            "(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=",
+            "(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=",
+            "(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount="
           ],
           "transforms": [
             "UrlDecode"
@@ -1316,7 +1320,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)/dana-na/.*\\.\\./.*dana/",
+            "(?i)/dana-na/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}dana/",
             "(?i)/dana/html5acc/guacamole/"
           ],
           "transforms": [
@@ -2154,7 +2158,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)^/console/(?:images|css)/.*\\.\\./.*console\\.portal",
+            "(?i)^/console/(?:images|css)/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}console\\.portal",
             "(?i)^/wls-wsat/"
           ],
           "transforms": [
@@ -3102,7 +3106,8 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)"
+            "(?i)metadata=true&[^\\s]{0,120}api-version=2018-02-01",
+            "(?i)api-version=2018-02-01&[^\\s]{0,120}metadata=true"
           ],
           "transforms": [
             "UrlDecode",

@@ -3,5 +3,5 @@
   "description": "SCREAM-API-015: HTTP Parameter Pollution Duplicate Sensitive Key Pattern",
   "enabled": true,
   "action": "log",
-  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\\\1=\")"
+  "expression": "((url_decode(http.request.uri.query) matches \"(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=\"))"
 }

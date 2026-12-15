@@ -25,7 +25,8 @@ detection:
     - field: query
       operator: regex
       values:
-        - "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)"
+        - "(?i)metadata=true&[^\\s]{0,120}api-version=2018-02-01"
+        - "(?i)api-version=2018-02-01&[^\\s]{0,120}metadata=true"
       transforms:
         - url_decode
         - lowercase

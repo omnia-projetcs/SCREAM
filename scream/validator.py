@@ -13,6 +13,11 @@ import yaml
 
 from scream.models import discover_signature_files
 
+_BACKREF_RE = re.compile(r"\\[1-9]")
+_LOOKAROUND_RE = re.compile(r"\(\?[=!<]")
+_NESTED_QUANT_RE = re.compile(r"\([^)]*[+*][^)]*\)[+*]")
+_DOUBLE_DOTSTAR_RE = re.compile(r"\.\*.*\.\*")
+
 
 @dataclass(frozen=True)
 class ValidationErrorItem:
@@ -71,7 +76,7 @@ def validate_directory(
         else:
             seen_ids[sig_id] = path
 
-        # Validate regex patterns compile cleanly
+        # Validate regex patterns compile cleanly and remain WAF/RE2-safe
         for idx, cond in enumerate(data["detection"]["conditions"]):
             if cond["operator"] == "regex":
                 for pattern in cond["values"]:
@@ -82,6 +87,28 @@ def validate_directory(
                             ValidationErrorItem(
                                 path,
                                 f"detection.conditions[{idx}]: invalid regex '{pattern}': {exc}",
+                            )
+                        )
+                        continue
+                    if _BACKREF_RE.search(pattern):
+                        errors.append(
+                            ValidationErrorItem(
+                                path,
+                                f"detection.conditions[{idx}]: backreference not supported by RE2/AWS/Cloudflare WAF in '{pattern}'",
+                            )
+                        )
+                    if _LOOKAROUND_RE.search(pattern):
+                        errors.append(
+                            ValidationErrorItem(
+                                path,
+                                f"detection.conditions[{idx}]: lookaround not supported by RE2/AWS/Cloudflare WAF in '{pattern}'",
+                            )
+                        )
+                    if _NESTED_QUANT_RE.search(pattern) or _DOUBLE_DOTSTAR_RE.search(pattern):
+                        errors.append(
+                            ValidationErrorItem(
+                                path,
+                                f"detection.conditions[{idx}]: potential ReDoS/backtracking pattern in '{pattern}'",
                             )
                         )
 

@@ -41,19 +41,43 @@
           }
         },
         {
-          "RegexMatchStatement": {
-            "RegexString": "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)",
-            "FieldToMatch": {
-              "QueryString": {}
-            },
-            "TextTransformations": [
+          "OrStatement": {
+            "Statements": [
               {
-                "Priority": 0,
-                "Type": "URL_DECODE"
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)metadata=true&[^\\s]{0,120}api-version=2018-02-01",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ]
+                }
               },
               {
-                "Priority": 1,
-                "Type": "LOWERCASE"
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)api-version=2018-02-01&[^\\s]{0,120}metadata=true",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ]
+                }
               }
             ]
           }

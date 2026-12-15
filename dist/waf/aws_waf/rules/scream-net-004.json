@@ -9,7 +9,7 @@
       "Statements": [
         {
           "RegexMatchStatement": {
-            "RegexString": "(?i)^/console/(?:images|css)/.*\\.\\./.*console\\.portal",
+            "RegexString": "(?i)^/console/(?:images|css)/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}console\\.portal",
             "FieldToMatch": {
               "UriPath": {}
             },

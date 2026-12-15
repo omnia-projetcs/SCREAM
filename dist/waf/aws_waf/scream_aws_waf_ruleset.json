@@ -1660,15 +1660,77 @@
         "Count": {}
       },
       "Statement": {
-        "RegexMatchStatement": {
-          "RegexString": "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1=",
-          "FieldToMatch": {
-            "QueryString": {}
-          },
-          "TextTransformations": [
+        "OrStatement": {
+          "Statements": [
             {
-              "Priority": 0,
-              "Type": "URL_DECODE"
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -2433,7 +2495,7 @@
           "Statements": [
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)/dana-na/.*\\.\\./.*dana/",
+                "RegexString": "(?i)/dana-na/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}dana/",
                 "FieldToMatch": {
                   "UriPath": {}
                 },
@@ -4518,7 +4580,7 @@
           "Statements": [
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)^/console/(?:images|css)/.*\\.\\./.*console\\.portal",
+                "RegexString": "(?i)^/console/(?:images|css)/[^?\\s]{0,80}\\.\\./[^?\\s]{0,80}console\\.portal",
                 "FieldToMatch": {
                   "UriPath": {}
                 },
@@ -5742,19 +5804,43 @@
               }
             },
             {
-              "RegexMatchStatement": {
-                "RegexString": "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)",
-                "FieldToMatch": {
-                  "QueryString": {}
-                },
-                "TextTransformations": [
+              "OrStatement": {
+                "Statements": [
                   {
-                    "Priority": 0,
-                    "Type": "URL_DECODE"
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)metadata=true&[^\\s]{0,120}api-version=2018-02-01",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ]
+                    }
                   },
                   {
-                    "Priority": 1,
-                    "Type": "LOWERCASE"
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)api-version=2018-02-01&[^\\s]{0,120}metadata=true",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ]
+                    }
                   }
                 ]
               }
