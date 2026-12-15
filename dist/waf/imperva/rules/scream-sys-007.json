@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 740,
   "action": "RULE_ACTION_CAPTCHA",
-  "filter": "(User-Agent contains \"artex\" | User-Agent contains \"go-http-client\" | User-Agent contains \"playwright\" | User-Agent contains \"python-httpx\") & URL matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\"",
+  "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\" & URL matches \"(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\"",
   "metadata": {
     "scream_id": "SCREAM-SYS-007",
     "category": "system_correlated",

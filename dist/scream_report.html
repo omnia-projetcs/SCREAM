@@ -401,7 +401,7 @@
           <div class="report-meta">
             <span>File: <strong class="mono">demo_access.log</strong></span>
             <span class="meta-sep"></span>
-            <span class="mono">2026-12-15 02:58:51 UTC</span>
+            <span class="mono">2026-12-15 03:02:50 UTC</span>
             <span class="meta-sep"></span>
             <span>100 signatures loaded</span>
           </div>
@@ -647,7 +647,7 @@
         <li>
           <span class="mono tag-subtle">query</span>
           <span class="mono op-badge">regex</span>
-          <code class="inline-code">(?i)\bunion\b.{0,20}\bselect\b</code>
+          <code class="inline-code">(?i)\bunion[\s+]+(?:all[\s+]+|distinct[\s+]+)?select\b</code>
           <div class="excerpt-line">Matched value: <code class="inline-code">q=item+union+select+col</code></div>
         </li>
         </ul>
@@ -1591,8 +1591,8 @@
             <ul class="cond-list">
         <li>
           <span class="mono tag-subtle">user_agent</span>
-          <span class="mono op-badge">contains</span>
-          <code class="inline-code">ffuf</code>
+          <span class="mono op-badge">regex</span>
+          <code class="inline-code">(?i)(?:^|[\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\s0-9)-])</code>
           <div class="excerpt-line">Matched value: <code class="inline-code">Fuzz Faster U Fool v2.1.0 ffuf</code></div>
         </li>
         
@@ -1776,8 +1776,8 @@
             <ul class="cond-list">
         <li>
           <span class="mono tag-subtle">user_agent</span>
-          <span class="mono op-badge">contains</span>
-          <code class="inline-code">artex</code>
+          <span class="mono op-badge">regex</span>
+          <code class="inline-code">(?i)(?:^|[\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\s0-9)])</code>
           <div class="excerpt-line">Matched value: <code class="inline-code">ARTEX-Worker/1.2 (Go-http-client/1.1)</code></div>
         </li>
         
@@ -1897,15 +1897,15 @@
             <ul class="cond-list">
         <li>
           <span class="mono tag-subtle">user_agent</span>
-          <span class="mono op-badge">contains</span>
-          <code class="inline-code">artex</code>
+          <span class="mono op-badge">regex</span>
+          <code class="inline-code">(?i)(?:^|[\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\s0-9)])</code>
           <div class="excerpt-line">Matched value: <code class="inline-code">ARTEX-Worker/1.2 (Go-http-client/1.1)</code></div>
         </li>
         
         <li>
           <span class="mono tag-subtle">uri</span>
           <span class="mono op-badge">regex</span>
-          <code class="inline-code">(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)</code>
+          <code class="inline-code">(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)</code>
           <div class="excerpt-line">Matched value: <code class="inline-code">/api/intents</code></div>
         </li>
         </ul>
@@ -2680,7 +2680,7 @@
               },
               {
                 &quot;RegexMatchStatement&quot;: {
-                  &quot;RegexString&quot;: &quot;(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$&quot;,
+                  &quot;RegexString&quot;: &quot;(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$&quot;,
                   &quot;FieldToMatch&quot;: {
                     &quot;UriPath&quot;: {}
                   },
@@ -2781,7 +2781,7 @@
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
             &quot;(?i)^/autodiscover/autodiscover\\.json&quot;,
-            &quot;(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$&quot;
+            &quot;(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$&quot;
           ],
           &quot;transforms&quot;: [
             &quot;UrlDecode&quot;,
@@ -2833,7 +2833,7 @@
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 10,
   &quot;action&quot;: &quot;RULE_ACTION_BLOCK&quot;,
-  &quot;filter&quot;: &quot;(URL matches \&quot;(?i)^/autodiscover/autodiscover\\\\.json\&quot; | URL matches \&quot;(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\&quot;) | (QueryString contains \&quot;powershell/?x-rpscata\&quot; | QueryString contains \&quot;@evil.corp\&quot;)&quot;,
+  &quot;filter&quot;: &quot;(URL matches \&quot;(?i)^/autodiscover/autodiscover\\\\.json\&quot; | URL matches \&quot;(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\\\.js$\&quot;) | (QueryString contains \&quot;powershell/?x-rpscata\&quot; | QueryString contains \&quot;@evil.corp\&quot;)&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-CVE-009&quot;,
     &quot;category&quot;: &quot;cve&quot;,
@@ -2852,7 +2852,7 @@
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-CVE-009-modsecurity-code"># SCREAM-CVE-009 — Exchange Autodiscover &amp; ECP Edge Probing (ProxyShell / ProxyLogon)
 # Category: cve | Severity: critical
-SecRule REQUEST_URI &quot;@rx (?:(?i)^/autodiscover/autodiscover\\.json)|(?:(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$)&quot; &quot;id:990100,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-CVE-009: Exchange Autodiscover &amp; ECP Edge Probing (ProxyShell / ProxyLogon)&#x27;,tag:&#x27;SCREAM/cve&#x27;,severity:&#x27;CRITICAL&#x27;&quot;
+SecRule REQUEST_URI &quot;@rx (?:(?i)^/autodiscover/autodiscover\\.json)|(?:(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$)&quot; &quot;id:990100,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-CVE-009: Exchange Autodiscover &amp; ECP Edge Probing (ProxyShell / ProxyLogon)&#x27;,tag:&#x27;SCREAM/cve&#x27;,severity:&#x27;CRITICAL&#x27;&quot;
 SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; &quot;id:990101,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-CVE-009: Exchange Autodiscover &amp; ECP Edge Probing (ProxyShell / ProxyLogon)&#x27;,tag:&#x27;SCREAM/cve&#x27;,severity:&#x27;CRITICAL&#x27;&quot;</code></pre>
                 </div>
                 
@@ -2869,7 +2869,7 @@ SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; 
   &quot;description&quot;: &quot;SCREAM-CVE-009: Exchange Autodiscover &amp; ECP Edge Probing (ProxyShell / ProxyLogon)&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;block&quot;,
-  &quot;expression&quot;: &quot;((lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/autodiscover/autodiscover\\\\.json\&quot;) or (lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\&quot;)) or ((lower(url_decode(http.request.uri.query)) contains \&quot;powershell/?x-rpscata\&quot;) or (lower(url_decode(http.request.uri.query)) contains \&quot;@evil.corp\&quot;))&quot;
+  &quot;expression&quot;: &quot;((lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/autodiscover/autodiscover\\\\.json\&quot;) or (lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\\\.js$\&quot;)) or ((lower(url_decode(http.request.uri.query)) contains \&quot;powershell/?x-rpscata\&quot;) or (lower(url_decode(http.request.uri.query)) contains \&quot;@evil.corp\&quot;))&quot;
 }</code></pre>
                 </div>
                 
@@ -2916,143 +2916,17 @@ SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; 
     &quot;OrStatement&quot;: {
       &quot;Statements&quot;: [
         {
-          &quot;OrStatement&quot;: {
-            &quot;Statements&quot;: [
+          &quot;RegexMatchStatement&quot;: {
+            &quot;RegexString&quot;: &quot;(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])&quot;,
+            &quot;FieldToMatch&quot;: {
+              &quot;SingleHeader&quot;: {
+                &quot;Name&quot;: &quot;user-agent&quot;
+              }
+            },
+            &quot;TextTransformations&quot;: [
               {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;artex&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;scopeweaver&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;antifox&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;pentagi&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;hexstrike&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;cyberstrikeai&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;cairn&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;pentestgpt&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
+                &quot;Priority&quot;: 0,
+                &quot;Type&quot;: &quot;LOWERCASE&quot;
               }
             ]
           }
@@ -3124,17 +2998,10 @@ SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; 
               &quot;selector&quot;: &quot;User-Agent&quot;
             }
           ],
-          &quot;operator&quot;: &quot;Contains&quot;,
+          &quot;operator&quot;: &quot;Regex&quot;,
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
-            &quot;artex&quot;,
-            &quot;scopeweaver&quot;,
-            &quot;antifox&quot;,
-            &quot;pentagi&quot;,
-            &quot;hexstrike&quot;,
-            &quot;cyberstrikeai&quot;,
-            &quot;cairn&quot;,
-            &quot;pentestgpt&quot;
+            &quot;(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])&quot;
           ],
           &quot;transforms&quot;: [
             &quot;Lowercase&quot;
@@ -3205,7 +3072,7 @@ SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; 
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 20,
   &quot;action&quot;: &quot;RULE_ACTION_BLOCK&quot;,
-  &quot;filter&quot;: &quot;(User-Agent contains \&quot;artex\&quot; | User-Agent contains \&quot;scopeweaver\&quot; | User-Agent contains \&quot;antifox\&quot; | User-Agent contains \&quot;pentagi\&quot; | User-Agent contains \&quot;hexstrike\&quot; | User-Agent contains \&quot;cyberstrikeai\&quot; | User-Agent contains \&quot;cairn\&quot; | User-Agent contains \&quot;pentestgpt\&quot;) | (HeaderName == \&quot;X-Agent-Intent\&quot; &amp; HeaderValue matches \&quot;.+\&quot;) | (HeaderName == \&quot;X-Artex-Task\&quot; &amp; HeaderValue matches \&quot;.+\&quot;)&quot;,
+  &quot;filter&quot;: &quot;User-Agent matches \&quot;(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\&quot; | (HeaderName == \&quot;X-Agent-Intent\&quot; &amp; HeaderValue matches \&quot;.+\&quot;) | (HeaderName == \&quot;X-Artex-Task\&quot; &amp; HeaderValue matches \&quot;.+\&quot;)&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-LLM-007&quot;,
     &quot;category&quot;: &quot;ai_llm_abuse&quot;,
@@ -3224,7 +3091,7 @@ SecRule QUERY_STRING &quot;@rx (?:powershell/\\?x\\-rpscata|@evil\\.corp)&quot; 
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-LLM-007-modsecurity-code"># SCREAM-LLM-007 — Autonomous Offensive AI Framework Fingerprint (ARTEX Class)
 # Category: ai_llm_abuse | Severity: critical
-SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|cairn|pentestgpt)&quot; &quot;id:990200,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)&#x27;,tag:&#x27;SCREAM/ai_llm_abuse&#x27;,severity:&#x27;CRITICAL&#x27;&quot;
+SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])&quot; &quot;id:990200,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)&#x27;,tag:&#x27;SCREAM/ai_llm_abuse&#x27;,severity:&#x27;CRITICAL&#x27;&quot;
 SecRule REQUEST_HEADERS:X-Agent-Intent &quot;@rx .+&quot; &quot;id:990201,phase:2,deny,status:403,log,t:none,msg:&#x27;SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)&#x27;,tag:&#x27;SCREAM/ai_llm_abuse&#x27;,severity:&#x27;CRITICAL&#x27;&quot;
 SecRule REQUEST_HEADERS:X-Artex-Task &quot;@rx .+&quot; &quot;id:990202,phase:2,deny,status:403,log,t:none,msg:&#x27;SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)&#x27;,tag:&#x27;SCREAM/ai_llm_abuse&#x27;,severity:&#x27;CRITICAL&#x27;&quot;</code></pre>
                 </div>
@@ -3242,7 +3109,7 @@ SecRule REQUEST_HEADERS:X-Artex-Task &quot;@rx .+&quot; &quot;id:990202,phase:2,
   &quot;description&quot;: &quot;SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;block&quot;,
-  &quot;expression&quot;: &quot;((lower(http.user_agent) contains \&quot;artex\&quot;) or (lower(http.user_agent) contains \&quot;scopeweaver\&quot;) or (lower(http.user_agent) contains \&quot;antifox\&quot;) or (lower(http.user_agent) contains \&quot;pentagi\&quot;) or (lower(http.user_agent) contains \&quot;hexstrike\&quot;) or (lower(http.user_agent) contains \&quot;cyberstrikeai\&quot;) or (lower(http.user_agent) contains \&quot;cairn\&quot;) or (lower(http.user_agent) contains \&quot;pentestgpt\&quot;)) or (http.request.headers[\&quot;x-agent-intent\&quot;][0] matches \&quot;.+\&quot;) or (http.request.headers[\&quot;x-artex-task\&quot;][0] matches \&quot;.+\&quot;)&quot;
+  &quot;expression&quot;: &quot;(lower(http.user_agent) matches \&quot;(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\&quot;) or (http.request.headers[\&quot;x-agent-intent\&quot;][0] matches \&quot;.+\&quot;) or (http.request.headers[\&quot;x-artex-task\&quot;][0] matches \&quot;.+\&quot;)&quot;
 }</code></pre>
                 </div>
                 
@@ -4282,82 +4149,24 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(uploads|media|tmp)/.*\\.(php|jsp|aspx)$&quo
     &quot;AndStatement&quot;: {
       &quot;Statements&quot;: [
         {
-          &quot;OrStatement&quot;: {
-            &quot;Statements&quot;: [
+          &quot;RegexMatchStatement&quot;: {
+            &quot;RegexString&quot;: &quot;(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])&quot;,
+            &quot;FieldToMatch&quot;: {
+              &quot;SingleHeader&quot;: {
+                &quot;Name&quot;: &quot;user-agent&quot;
+              }
+            },
+            &quot;TextTransformations&quot;: [
               {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;artex&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;go-http-client&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;playwright&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;python-httpx&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
+                &quot;Priority&quot;: 0,
+                &quot;Type&quot;: &quot;LOWERCASE&quot;
               }
             ]
           }
         },
         {
           &quot;RegexMatchStatement&quot;: {
-            &quot;RegexString&quot;: &quot;(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)&quot;,
+            &quot;RegexString&quot;: &quot;(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)&quot;,
             &quot;FieldToMatch&quot;: {
               &quot;UriPath&quot;: {}
             },
@@ -4406,13 +4215,10 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(uploads|media|tmp)/.*\\.(php|jsp|aspx)$&quo
           &quot;selector&quot;: &quot;User-Agent&quot;
         }
       ],
-      &quot;operator&quot;: &quot;Contains&quot;,
+      &quot;operator&quot;: &quot;Regex&quot;,
       &quot;negationCondition&quot;: false,
       &quot;matchValues&quot;: [
-        &quot;artex&quot;,
-        &quot;go-http-client&quot;,
-        &quot;playwright&quot;,
-        &quot;python-httpx&quot;
+        &quot;(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])&quot;
       ],
       &quot;transforms&quot;: [
         &quot;Lowercase&quot;
@@ -4427,7 +4233,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(uploads|media|tmp)/.*\\.(php|jsp|aspx)$&quo
       &quot;operator&quot;: &quot;Regex&quot;,
       &quot;negationCondition&quot;: false,
       &quot;matchValues&quot;: [
-        &quot;(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)&quot;
+        &quot;(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)&quot;
       ],
       &quot;transforms&quot;: [
         &quot;UrlDecode&quot;,
@@ -4451,7 +4257,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(uploads|media|tmp)/.*\\.(php|jsp|aspx)$&quo
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 80,
   &quot;action&quot;: &quot;RULE_ACTION_CAPTCHA&quot;,
-  &quot;filter&quot;: &quot;(User-Agent contains \&quot;artex\&quot; | User-Agent contains \&quot;go-http-client\&quot; | User-Agent contains \&quot;playwright\&quot; | User-Agent contains \&quot;python-httpx\&quot;) &amp; URL matches \&quot;(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\&quot;&quot;,
+  &quot;filter&quot;: &quot;User-Agent matches \&quot;(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\&quot; &amp; URL matches \&quot;(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\&quot;&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-SYS-007&quot;,
     &quot;category&quot;: &quot;system_correlated&quot;,
@@ -4470,8 +4276,8 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(uploads|media|tmp)/.*\\.(php|jsp|aspx)$&quo
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-SYS-007-modsecurity-code"># SCREAM-SYS-007 — Agentic Offensive Tooling Correlated With Outbound LLM API Traffic
 # Category: system_correlated | Severity: critical
-SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?:artex|go\\-http\\-client|playwright|python\\-httpx)&quot; &quot;id:990800,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic&#x27;,tag:&#x27;SCREAM/system_correlated&#x27;,severity:&#x27;CRITICAL&#x27;,chain&quot;
-SecRule REQUEST_URI &quot;@rx (?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)&quot; &quot;t:none,t:urlDecodeUni,t:lowercase&quot;</code></pre>
+SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])&quot; &quot;id:990800,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic&#x27;,tag:&#x27;SCREAM/system_correlated&#x27;,severity:&#x27;CRITICAL&#x27;,chain&quot;
+SecRule REQUEST_URI &quot;@rx (?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)&quot; &quot;t:none,t:urlDecodeUni,t:lowercase&quot;</code></pre>
                 </div>
                 
                 <div class="waf-panel" id="waf-SCREAM-SYS-007-cloudflare" role="tabpanel" hidden>
@@ -4487,7 +4293,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:api/intents|admin|graphql|actuator|consol
   &quot;description&quot;: &quot;SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;managed_challenge&quot;,
-  &quot;expression&quot;: &quot;((lower(http.user_agent) contains \&quot;artex\&quot;) or (lower(http.user_agent) contains \&quot;go-http-client\&quot;) or (lower(http.user_agent) contains \&quot;playwright\&quot;) or (lower(http.user_agent) contains \&quot;python-httpx\&quot;)) and (lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\&quot;)&quot;
+  &quot;expression&quot;: &quot;(lower(http.user_agent) matches \&quot;(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\&quot;) and (lower(url_decode(http.request.uri.path)) matches \&quot;(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\&quot;)&quot;
 }</code></pre>
                 </div>
                 
@@ -7822,7 +7628,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
       &quot;Statements&quot;: [
         {
           &quot;RegexMatchStatement&quot;: {
-            &quot;RegexString&quot;: &quot;(?i)\\bunion\\b.{0,20}\\bselect\\b&quot;,
+            &quot;RegexString&quot;: &quot;(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot;,
             &quot;FieldToMatch&quot;: {
               &quot;QueryString&quot;: {}
             },
@@ -7840,7 +7646,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
         },
         {
           &quot;RegexMatchStatement&quot;: {
-            &quot;RegexString&quot;: &quot;(?i)\\bunion\\b.{0,20}\\bselect\\b&quot;,
+            &quot;RegexString&quot;: &quot;(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot;,
             &quot;FieldToMatch&quot;: {
               &quot;Body&quot;: {
                 &quot;OversizeHandling&quot;: &quot;CONTINUE&quot;
@@ -7895,7 +7701,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
           &quot;operator&quot;: &quot;Regex&quot;,
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
-            &quot;(?i)\\bunion\\b.{0,20}\\bselect\\b&quot;
+            &quot;(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot;
           ],
           &quot;transforms&quot;: [
             &quot;UrlDecode&quot;,
@@ -7920,7 +7726,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
           &quot;operator&quot;: &quot;Regex&quot;,
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
-            &quot;(?i)\\bunion\\b.{0,20}\\bselect\\b&quot;
+            &quot;(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot;
           ],
           &quot;transforms&quot;: [
             &quot;UrlDecode&quot;,
@@ -7946,7 +7752,7 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 230,
   &quot;action&quot;: &quot;RULE_ACTION_BLOCK&quot;,
-  &quot;filter&quot;: &quot;QueryString matches \&quot;(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\&quot; | RequestBody matches \&quot;(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\&quot;&quot;,
+  &quot;filter&quot;: &quot;QueryString matches \&quot;(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\&quot; | RequestBody matches \&quot;(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\&quot;&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-WEB-001&quot;,
     &quot;category&quot;: &quot;web_owasp&quot;,
@@ -7965,8 +7771,8 @@ SecRule REQUEST_URI &quot;@rx (?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setu
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-WEB-001-modsecurity-code"># SCREAM-WEB-001 — SQL Injection UNION Query Pattern
 # Category: web_owasp | Severity: high
-SecRule QUERY_STRING &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id:992300,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-WEB-001: SQL Injection UNION Query Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;
-SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id:992301,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-WEB-001: SQL Injection UNION Query Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;</code></pre>
+SecRule QUERY_STRING &quot;@rx (?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot; &quot;id:992300,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-WEB-001: SQL Injection UNION Query Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;
+SecRule REQUEST_BODY &quot;@rx (?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b&quot; &quot;id:992301,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:lowercase,msg:&#x27;SCREAM-WEB-001: SQL Injection UNION Query Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;</code></pre>
                 </div>
                 
                 <div class="waf-panel" id="waf-SCREAM-WEB-001-cloudflare" role="tabpanel" hidden>
@@ -7982,7 +7788,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id
   &quot;description&quot;: &quot;SCREAM-WEB-001: SQL Injection UNION Query Pattern&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;block&quot;,
-  &quot;expression&quot;: &quot;(lower(url_decode(http.request.uri.query)) matches \&quot;(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\&quot;) or (lower(url_decode(http.request.body.raw)) matches \&quot;(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\&quot;)&quot;
+  &quot;expression&quot;: &quot;(lower(url_decode(http.request.uri.query)) matches \&quot;(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\&quot;) or (lower(url_decode(http.request.body.raw)) matches \&quot;(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\&quot;)&quot;
 }</code></pre>
                 </div>
                 
@@ -8051,7 +7857,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id
               },
               {
                 &quot;RegexMatchStatement&quot;: {
-                  &quot;RegexString&quot;: &quot;(?i)\\bon(error|load|mouseover)\\s*=&quot;,
+                  &quot;RegexString&quot;: &quot;(?i)(?:&lt;[^&gt;]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*[&#x27;\&quot;]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.))&quot;,
                   &quot;FieldToMatch&quot;: {
                     &quot;QueryString&quot;: {}
                   },
@@ -8128,7 +7934,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
             &quot;(?i)&lt;\\s*script\\b&quot;,
-            &quot;(?i)\\bon(error|load|mouseover)\\s*=&quot;
+            &quot;(?i)(?:&lt;[^&gt;]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*[&#x27;\&quot;]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.))&quot;
           ],
           &quot;transforms&quot;: [
             &quot;UrlDecode&quot;,
@@ -8179,7 +7985,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 240,
   &quot;action&quot;: &quot;RULE_ACTION_BLOCK&quot;,
-  &quot;filter&quot;: &quot;(QueryString matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot; | QueryString matches \&quot;(?i)\\\\bon(error|load|mouseover)\\\\s*=\&quot;) | RequestBody matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;&quot;,
+  &quot;filter&quot;: &quot;(QueryString matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot; | QueryString matches \&quot;(?i)(?:&lt;[^&gt;]{0,80}\\\\bon(?:error|load|mouseover)\\\\s*=|\\\\bon(?:error|load|mouseover)\\\\s*=\\\\s*[&#x27;\\\&quot;]?\\\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\\\.))\&quot;) | RequestBody matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-WEB-002&quot;,
     &quot;category&quot;: &quot;web_owasp&quot;,
@@ -8198,7 +8004,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)\\bunion\\b.{0,20}\\bselect\\b&quot; &quot;id
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-WEB-002-modsecurity-code"># SCREAM-WEB-002 — Cross-Site Scripting Script Tag Pattern
 # Category: web_owasp | Severity: high
-SecRule QUERY_STRING &quot;@rx (?:(?i)&lt;\\s*script\\b)|(?:(?i)\\bon(error|load|mouseover)\\s*=)&quot; &quot;id:992400,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:htmlEntityDecode,msg:&#x27;SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;
+SecRule QUERY_STRING &quot;@rx (?:(?i)&lt;\\s*script\\b)|(?:(?i)(?:&lt;[^&gt;]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*[&#x27;\&quot;]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.)))&quot; &quot;id:992400,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:htmlEntityDecode,msg:&#x27;SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;
 SecRule REQUEST_BODY &quot;@rx (?i)&lt;\\s*script\\b&quot; &quot;id:992401,phase:2,deny,status:403,log,t:none,t:urlDecodeUni,t:htmlEntityDecode,msg:&#x27;SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern&#x27;,tag:&#x27;SCREAM/web_owasp&#x27;,severity:&#x27;ERROR&#x27;&quot;</code></pre>
                 </div>
                 
@@ -8215,7 +8021,7 @@ SecRule REQUEST_BODY &quot;@rx (?i)&lt;\\s*script\\b&quot; &quot;id:992401,phase
   &quot;description&quot;: &quot;SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;block&quot;,
-  &quot;expression&quot;: &quot;((url_decode(http.request.uri.query) matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;) or (url_decode(http.request.uri.query) matches \&quot;(?i)\\\\bon(error|load|mouseover)\\\\s*=\&quot;)) or (url_decode(http.request.body.raw) matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;)&quot;
+  &quot;expression&quot;: &quot;((url_decode(http.request.uri.query) matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;) or (url_decode(http.request.uri.query) matches \&quot;(?i)(?:&lt;[^&gt;]{0,80}\\\\bon(?:error|load|mouseover)\\\\s*=|\\\\bon(?:error|load|mouseover)\\\\s*=\\\\s*[&#x27;\\\&quot;]?\\\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\\\.))\&quot;)) or (url_decode(http.request.body.raw) matches \&quot;(?i)&lt;\\\\s*script\\\\b\&quot;)&quot;
 }</code></pre>
                 </div>
                 
@@ -8650,143 +8456,17 @@ SecRule REQUEST_BODY &quot;@rx (?:__schema|__type)&quot; &quot;t:none,t:lowercas
     &quot;OrStatement&quot;: {
       &quot;Statements&quot;: [
         {
-          &quot;OrStatement&quot;: {
-            &quot;Statements&quot;: [
+          &quot;RegexMatchStatement&quot;: {
+            &quot;RegexString&quot;: &quot;(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])&quot;,
+            &quot;FieldToMatch&quot;: {
+              &quot;SingleHeader&quot;: {
+                &quot;Name&quot;: &quot;user-agent&quot;
+              }
+            },
+            &quot;TextTransformations&quot;: [
               {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;ffuf&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;gobuster&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;feroxbuster&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;dirsearch&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;dirbuster&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;wfuzz&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;katana&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
-              },
-              {
-                &quot;ByteMatchStatement&quot;: {
-                  &quot;SearchString&quot;: &quot;projectdiscovery&quot;,
-                  &quot;FieldToMatch&quot;: {
-                    &quot;SingleHeader&quot;: {
-                      &quot;Name&quot;: &quot;user-agent&quot;
-                    }
-                  },
-                  &quot;TextTransformations&quot;: [
-                    {
-                      &quot;Priority&quot;: 0,
-                      &quot;Type&quot;: &quot;LOWERCASE&quot;
-                    }
-                  ],
-                  &quot;PositionalConstraint&quot;: &quot;CONTAINS&quot;
-                }
+                &quot;Priority&quot;: 0,
+                &quot;Type&quot;: &quot;LOWERCASE&quot;
               }
             ]
           }
@@ -8862,17 +8542,10 @@ SecRule REQUEST_BODY &quot;@rx (?:__schema|__type)&quot; &quot;t:none,t:lowercas
               &quot;selector&quot;: &quot;User-Agent&quot;
             }
           ],
-          &quot;operator&quot;: &quot;Contains&quot;,
+          &quot;operator&quot;: &quot;Regex&quot;,
           &quot;negationCondition&quot;: false,
           &quot;matchValues&quot;: [
-            &quot;ffuf&quot;,
-            &quot;gobuster&quot;,
-            &quot;feroxbuster&quot;,
-            &quot;dirsearch&quot;,
-            &quot;dirbuster&quot;,
-            &quot;wfuzz&quot;,
-            &quot;katana&quot;,
-            &quot;projectdiscovery&quot;
+            &quot;(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])&quot;
           ],
           &quot;transforms&quot;: [
             &quot;Lowercase&quot;
@@ -8920,7 +8593,7 @@ SecRule REQUEST_BODY &quot;@rx (?:__schema|__type)&quot; &quot;t:none,t:lowercas
   &quot;enabled&quot;: true,
   &quot;priority&quot;: 270,
   &quot;action&quot;: &quot;RULE_ACTION_BLOCK&quot;,
-  &quot;filter&quot;: &quot;(User-Agent contains \&quot;ffuf\&quot; | User-Agent contains \&quot;gobuster\&quot; | User-Agent contains \&quot;feroxbuster\&quot; | User-Agent contains \&quot;dirsearch\&quot; | User-Agent contains \&quot;dirbuster\&quot; | User-Agent contains \&quot;wfuzz\&quot; | User-Agent contains \&quot;katana\&quot; | User-Agent contains \&quot;projectdiscovery\&quot;) | (URL contains \&quot;/FUZZ\&quot; | URL contains \&quot;/WFUZZ\&quot;)&quot;,
+  &quot;filter&quot;: &quot;User-Agent matches \&quot;(?i)(?:^|[\\\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\\\s0-9)-])\&quot; | (URL contains \&quot;/FUZZ\&quot; | URL contains \&quot;/WFUZZ\&quot;)&quot;,
   &quot;metadata&quot;: {
     &quot;scream_id&quot;: &quot;SCREAM-API-008&quot;,
     &quot;category&quot;: &quot;api_abuse&quot;,
@@ -8939,7 +8612,7 @@ SecRule REQUEST_BODY &quot;@rx (?:__schema|__type)&quot; &quot;t:none,t:lowercas
                   </div>
                   <pre class="code-box"><code id="waf-SCREAM-API-008-modsecurity-code"># SCREAM-API-008 — Directory &amp; Content Fuzzing Security Tool Pattern
 # Category: api_abuse | Severity: medium
-SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|katana|projectdiscovery)&quot; &quot;id:992700,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-API-008: Directory &amp; Content Fuzzing Security Tool Pattern&#x27;,tag:&#x27;SCREAM/api_abuse&#x27;,severity:&#x27;WARNING&#x27;&quot;
+SecRule REQUEST_HEADERS:User-Agent &quot;@rx (?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])&quot; &quot;id:992700,phase:2,deny,status:403,log,t:none,t:lowercase,msg:&#x27;SCREAM-API-008: Directory &amp; Content Fuzzing Security Tool Pattern&#x27;,tag:&#x27;SCREAM/api_abuse&#x27;,severity:&#x27;WARNING&#x27;&quot;
 SecRule REQUEST_URI &quot;@rx (?:/FUZZ|/WFUZZ)&quot; &quot;id:992701,phase:2,deny,status:403,log,t:none,msg:&#x27;SCREAM-API-008: Directory &amp; Content Fuzzing Security Tool Pattern&#x27;,tag:&#x27;SCREAM/api_abuse&#x27;,severity:&#x27;WARNING&#x27;&quot;</code></pre>
                 </div>
                 
@@ -8956,7 +8629,7 @@ SecRule REQUEST_URI &quot;@rx (?:/FUZZ|/WFUZZ)&quot; &quot;id:992701,phase:2,den
   &quot;description&quot;: &quot;SCREAM-API-008: Directory &amp; Content Fuzzing Security Tool Pattern&quot;,
   &quot;enabled&quot;: true,
   &quot;action&quot;: &quot;block&quot;,
-  &quot;expression&quot;: &quot;((lower(http.user_agent) contains \&quot;ffuf\&quot;) or (lower(http.user_agent) contains \&quot;gobuster\&quot;) or (lower(http.user_agent) contains \&quot;feroxbuster\&quot;) or (lower(http.user_agent) contains \&quot;dirsearch\&quot;) or (lower(http.user_agent) contains \&quot;dirbuster\&quot;) or (lower(http.user_agent) contains \&quot;wfuzz\&quot;) or (lower(http.user_agent) contains \&quot;katana\&quot;) or (lower(http.user_agent) contains \&quot;projectdiscovery\&quot;)) or ((http.request.uri.path contains \&quot;/FUZZ\&quot;) or (http.request.uri.path contains \&quot;/WFUZZ\&quot;))&quot;
+  &quot;expression&quot;: &quot;(lower(http.user_agent) matches \&quot;(?i)(?:^|[\\\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\\\s0-9)-])\&quot;) or ((http.request.uri.path contains \&quot;/FUZZ\&quot;) or (http.request.uri.path contains \&quot;/WFUZZ\&quot;))&quot;
 }</code></pre>
                 </div>
                 

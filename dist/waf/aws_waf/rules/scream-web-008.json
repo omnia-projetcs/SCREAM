@@ -74,8 +74,8 @@
           "OrStatement": {
             "Statements": [
               {
-                "ByteMatchStatement": {
-                  "SearchString": "\"__proto__\"",
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)\"__proto__\"\\s*:",
                   "FieldToMatch": {
                     "Body": {
                       "OversizeHandling": "CONTINUE"
@@ -84,15 +84,14 @@
                   "TextTransformations": [
                     {
                       "Priority": 0,
-                      "Type": "LOWERCASE"
+                      "Type": "NONE"
                     }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
+                  ]
                 }
               },
               {
-                "ByteMatchStatement": {
-                  "SearchString": "\"constructor\"",
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)\"constructor\"\\s*:\\s*\\{\\s*\"prototype\"",
                   "FieldToMatch": {
                     "Body": {
                       "OversizeHandling": "CONTINUE"
@@ -101,10 +100,9 @@
                   "TextTransformations": [
                     {
                       "Priority": 0,
-                      "Type": "LOWERCASE"
+                      "Type": "NONE"
                     }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
+                  ]
                 }
               }
             ]

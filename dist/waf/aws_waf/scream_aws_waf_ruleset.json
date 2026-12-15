@@ -531,143 +531,17 @@
         "OrStatement": {
           "Statements": [
             {
-              "OrStatement": {
-                "Statements": [
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "user-agent"
+                  }
+                },
+                "TextTransformations": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "ffuf",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "gobuster",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "feroxbuster",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "dirsearch",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "dirbuster",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "wfuzz",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "katana",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "projectdiscovery",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
                   }
                 ]
               }
@@ -2207,7 +2081,7 @@
                   },
                   {
                     "RegexMatchStatement": {
-                      "RegexString": "(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$",
+                      "RegexString": "(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$",
                       "FieldToMatch": {
                         "UriPath": {}
                       },
@@ -2393,7 +2267,7 @@
       },
       "Statement": {
         "RegexMatchStatement": {
-          "RegexString": "(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)",
+          "RegexString": "(?i)^/(?:runningpods|run/[^/]+/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)",
           "FieldToMatch": {
             "UriPath": {}
           },
@@ -3576,143 +3450,17 @@
         "OrStatement": {
           "Statements": [
             {
-              "OrStatement": {
-                "Statements": [
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "user-agent"
+                  }
+                },
+                "TextTransformations": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "artex",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "scopeweaver",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "antifox",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "pentagi",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "hexstrike",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "cyberstrikeai",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "cairn",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "pentestgpt",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
                   }
                 ]
               }
@@ -5331,109 +5079,17 @@
         "OrStatement": {
           "Statements": [
             {
-              "OrStatement": {
-                "Statements": [
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|[\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\s0-9)])",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "user-agent"
+                  }
+                },
+                "TextTransformations": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "meterpreter",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "cobaltstrike",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "sliver",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "empire",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "havoc",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "mythic",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
                   }
                 ]
               }
@@ -5906,39 +5562,46 @@
         "Count": {}
       },
       "Statement": {
-        "OrStatement": {
-          "Statements": [
-            {
-              "RegexMatchStatement": {
-                "RegexString": "(?:[A-Za-z0-9+/=_-]{90,})",
-                "FieldToMatch": {
-                  "QueryString": {}
-                },
-                "TextTransformations": [
-                  {
-                    "Priority": 0,
-                    "Type": "NONE"
-                  }
-                ]
-              }
-            },
-            {
-              "RegexMatchStatement": {
-                "RegexString": "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}",
-                "FieldToMatch": {
-                  "SingleHeader": {
-                    "Name": "cookie"
+        "RateBasedStatement": {
+          "Limit": 100,
+          "EvaluationWindowSec": 120,
+          "AggregateKeyType": "IP",
+          "ScopeDownStatement": {
+            "OrStatement": {
+              "Statements": [
+                {
+                  "RegexMatchStatement": {
+                    "RegexString": "(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}",
+                    "FieldToMatch": {
+                      "QueryString": {}
+                    },
+                    "TextTransformations": [
+                      {
+                        "Priority": 0,
+                        "Type": "NONE"
+                      }
+                    ]
                   }
                 },
-                "TextTransformations": [
-                  {
-                    "Priority": 0,
-                    "Type": "NONE"
+                {
+                  "RegexMatchStatement": {
+                    "RegexString": "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}",
+                    "FieldToMatch": {
+                      "SingleHeader": {
+                        "Name": "cookie"
+                      }
+                    },
+                    "TextTransformations": [
+                      {
+                        "Priority": 0,
+                        "Type": "NONE"
+                      }
+                    ]
                   }
-                ]
-              }
+                }
+              ]
             }
-          ]
+          }
         }
       },
       "VisibilityConfig": {
@@ -5957,82 +5620,24 @@
         "AndStatement": {
           "Statements": [
             {
-              "OrStatement": {
-                "Statements": [
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "user-agent"
+                  }
+                },
+                "TextTransformations": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "artex",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "go-http-client",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "playwright",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
-                  },
-                  {
-                    "ByteMatchStatement": {
-                      "SearchString": "python-httpx",
-                      "FieldToMatch": {
-                        "SingleHeader": {
-                          "Name": "user-agent"
-                        }
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
                   }
                 ]
               }
             },
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)",
+                "RegexString": "(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)",
                 "FieldToMatch": {
                   "UriPath": {}
                 },
@@ -6137,45 +5742,19 @@
               }
             },
             {
-              "OrStatement": {
-                "Statements": [
+              "RegexMatchStatement": {
+                "RegexString": "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "metadata=true",
-                      "FieldToMatch": {
-                        "QueryString": {}
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "URL_DECODE"
-                        },
-                        {
-                          "Priority": 1,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
                   },
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "api-version=2018-02-01",
-                      "FieldToMatch": {
-                        "QueryString": {}
-                      },
-                      "TextTransformations": [
-                        {
-                          "Priority": 0,
-                          "Type": "URL_DECODE"
-                        },
-                        {
-                          "Priority": 1,
-                          "Type": "LOWERCASE"
-                        }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
-                    }
+                    "Priority": 1,
+                    "Type": "LOWERCASE"
                   }
                 ]
               }
@@ -6266,7 +5845,7 @@
             },
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$",
+                "RegexString": "(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\.(?:sql|sql\\.gz|dump|bak)$",
                 "FieldToMatch": {
                   "UriPath": {}
                 },
@@ -6302,7 +5881,7 @@
           "Statements": [
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)\\bunion\\b.{0,20}\\bselect\\b",
+                "RegexString": "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b",
                 "FieldToMatch": {
                   "QueryString": {}
                 },
@@ -6320,7 +5899,7 @@
             },
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)\\bunion\\b.{0,20}\\bselect\\b",
+                "RegexString": "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b",
                 "FieldToMatch": {
                   "Body": {
                     "OversizeHandling": "CONTINUE"
@@ -6379,7 +5958,7 @@
                   },
                   {
                     "RegexMatchStatement": {
-                      "RegexString": "(?i)\\bon(error|load|mouseover)\\s*=",
+                      "RegexString": "(?i)(?:<[^>]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*['\"]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.))",
                       "FieldToMatch": {
                         "QueryString": {}
                       },
@@ -6754,7 +6333,7 @@
           "Statements": [
             {
               "RegexMatchStatement": {
-                "RegexString": "(?i)<!\\s*doctype\\b",
+                "RegexString": "(?i)<!\\s*doctype\\b[^>]{0,120}(?:\\[|\\bsystem\\b|\\bpublic\\b)",
                 "FieldToMatch": {
                   "Body": {
                     "OversizeHandling": "CONTINUE"
@@ -6869,8 +6448,8 @@
               "OrStatement": {
                 "Statements": [
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "\"__proto__\"",
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)\"__proto__\"\\s*:",
                       "FieldToMatch": {
                         "Body": {
                           "OversizeHandling": "CONTINUE"
@@ -6879,15 +6458,14 @@
                       "TextTransformations": [
                         {
                           "Priority": 0,
-                          "Type": "LOWERCASE"
+                          "Type": "NONE"
                         }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
+                      ]
                     }
                   },
                   {
-                    "ByteMatchStatement": {
-                      "SearchString": "\"constructor\"",
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)\"constructor\"\\s*:\\s*\\{\\s*\"prototype\"",
                       "FieldToMatch": {
                         "Body": {
                           "OversizeHandling": "CONTINUE"
@@ -6896,10 +6474,9 @@
                       "TextTransformations": [
                         {
                           "Priority": 0,
-                          "Type": "LOWERCASE"
+                          "Type": "NONE"
                         }
-                      ],
-                      "PositionalConstraint": "CONTAINS"
+                      ]
                     }
                   }
                 ]
@@ -7177,7 +6754,7 @@
       },
       "Statement": {
         "RegexMatchStatement": {
-          "RegexString": "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)",
+          "RegexString": "(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)",
           "FieldToMatch": {
             "QueryString": {}
           },

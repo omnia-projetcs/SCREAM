@@ -9,7 +9,7 @@
       "Statements": [
         {
           "RegexMatchStatement": {
-            "RegexString": "(?i)\\bunion\\b.{0,20}\\bselect\\b",
+            "RegexString": "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b",
             "FieldToMatch": {
               "QueryString": {}
             },
@@ -27,7 +27,7 @@
         },
         {
           "RegexMatchStatement": {
-            "RegexString": "(?i)\\bunion\\b.{0,20}\\bselect\\b",
+            "RegexString": "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b",
             "FieldToMatch": {
               "Body": {
                 "OversizeHandling": "CONTINUE"

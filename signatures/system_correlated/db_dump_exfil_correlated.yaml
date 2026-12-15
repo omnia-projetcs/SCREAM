@@ -18,7 +18,7 @@ detection:
     - field: uri
       operator: regex
       values:
-        - "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$"
+        - "(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\.(?:sql|sql\\.gz|dump|bak)$"
       transforms:
         - url_decode
         - lowercase

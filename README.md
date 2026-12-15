@@ -36,7 +36,8 @@ SCREAM/
 ├── scripts/scan_logs.py            # Standalone log scan -> HTML report script
 ├── samples/
 │   ├── demo_access.log             # Mixed CLF + JSON sample log file
-│   └── benign_transactions.jsonl   # 50 normal web/network transactions for false-positive testing
+│   ├── benign_transactions.jsonl   # 75 normal web/network hard-negative transactions for FP testing
+│   └── allowlist.example.yaml      # Example per-environment allowlist for FP suppression
 ├── tests/                          # Unit test suite
 └── dist/                           # Generated outputs (WAF rulesets, AI JSONL dataset, HTML report)
 ```
@@ -60,12 +61,12 @@ python3 -m scream build --waf all
 # 5. Export the AI specialization JSONL dataset (into dist/scream_training.jsonl)
 python3 -m scream export-jsonl --format chat
 
-# 6. Scan a log file and generate a professional HTML report
-python3 scripts/scan_logs.py /path/to/access.log -o dist/report.html
+# 6. Scan a log file and generate a professional HTML report (optional --allowlist)
+python3 scripts/scan_logs.py /path/to/access.log -o dist/report.html --allowlist samples/allowlist.example.yaml
 # or via the integrated CLI:
 python3 -m scream scan samples/demo_access.log -o dist/scream_report.html
 
-# 7. Run false-positive regression tests against normal traffic JSONL (expects 0 FP)
+# 7. Run false-positive regression tests against 75 normal/hard-negative transactions (expects 0 FP)
 python3 -m scream test-fp samples/benign_transactions.jsonl
 
 # 8. Scaffold defensive draft signatures from Exploit-DB files_exploits.csv metadata

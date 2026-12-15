@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 850,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
+  "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b[^>]{0,120}(?:\\\\[|\\\\bsystem\\\\b|\\\\bpublic\\\\b)\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
   "metadata": {
     "scream_id": "SCREAM-WEB-007",
     "category": "web_owasp",

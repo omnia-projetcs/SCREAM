@@ -11,7 +11,7 @@ from scream.dataset import export_jsonl
 from scream.exploitdb import fetch_exploitdb_csv, import_exploitdb_signatures
 from scream.models import load_signatures
 from scream.report import write_html_report
-from scream.scanner import scan_log_file
+from scream.scanner import load_allowlist, scan_log_file
 from scream.validator import validate_directory
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
@@ -138,10 +138,12 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     if args.category:
         sigs = [s for s in sigs if s.category == args.category]
 
+    allowlist = load_allowlist(Path(args.allowlist)) if args.allowlist else None
     result = scan_log_file(
         log_path,
         sigs,
         rate_threshold_override=args.rate_threshold,
+        allowlist=allowlist,
     )
     out_path = write_html_report(result, Path(args.out))
     print(
@@ -170,7 +172,8 @@ def _cmd_test_fp(args: argparse.Namespace) -> int:
     if args.category:
         sigs = [s for s in sigs if s.category == args.category]
 
-    result = scan_log_file(log_path, sigs)
+    allowlist = load_allowlist(Path(args.allowlist)) if args.allowlist else None
+    result = scan_log_file(log_path, sigs, allowlist=allowlist)
     fp_count = len(result.findings)
     fp_rate = (fp_count / result.parsed_entries * 100.0) if result.parsed_entries else 0.0
 
@@ -309,6 +312,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Override rate-limit rule threshold for short log excerpts.",
     )
+    p_scan.add_argument(
+        "--allowlist",
+        default=None,
+        help="Optional YAML/JSON allowlist file to exempt trusted IPs, URI prefixes, or rule IDs.",
+    )
     p_scan.set_defaults(func=_cmd_scan)
 
     p_fp = sub.add_parser(
@@ -331,6 +339,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--out",
         default=None,
         help="Optional output HTML report path for inspecting false positives.",
+    )
+    p_fp.add_argument(
+        "--allowlist",
+        default=None,
+        help="Optional YAML/JSON allowlist file for environment-specific exclusions.",
     )
     p_fp.set_defaults(func=_cmd_test_fp)
 

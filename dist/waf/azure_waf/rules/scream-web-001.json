@@ -16,7 +16,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+            "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
           ],
           "transforms": [
             "UrlDecode",
@@ -41,7 +41,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+            "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
           ],
           "transforms": [
             "UrlDecode",

@@ -15,7 +15,7 @@ detection:
     - field: body
       operator: regex
       values:
-        - "(?i)<!\\s*doctype\\b"
+        - "(?i)<!\\s*doctype\\b[^>]{0,120}(?:\\[|\\bsystem\\b|\\bpublic\\b)"
         - "(?i)<!\\s*entity\\b.{0,40}\\b(?:system|public)\\b"
       transforms:
         - url_decode

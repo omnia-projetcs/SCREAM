@@ -3,5 +3,5 @@
   "description": "SCREAM-WEB-008: JavaScript Prototype Pollution Key Pattern",
   "enabled": true,
   "action": "block",
-  "expression": "((lower(url_decode(http.request.uri.query)) contains \"__proto__\") or (lower(url_decode(http.request.uri.query)) contains \"constructor.prototype\") or (lower(url_decode(http.request.uri.query)) contains \"constructor[prototype]\")) or ((lower(http.request.body.raw) contains \"\\\"__proto__\\\"\") or (lower(http.request.body.raw) contains \"\\\"constructor\\\"\"))"
+  "expression": "((lower(url_decode(http.request.uri.query)) contains \"__proto__\") or (lower(url_decode(http.request.uri.query)) contains \"constructor.prototype\") or (lower(url_decode(http.request.uri.query)) contains \"constructor[prototype]\")) or ((http.request.body.raw matches \"(?i)\\\"__proto__\\\"\\\\s*:\") or (http.request.body.raw matches \"(?i)\\\"constructor\\\"\\\\s*:\\\\s*\\\\{\\\\s*\\\"prototype\\\"\"))"
 }

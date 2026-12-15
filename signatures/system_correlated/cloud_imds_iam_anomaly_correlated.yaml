@@ -23,10 +23,9 @@ detection:
       values:
         - "^[0-9]+$"
     - field: query
-      operator: contains
+      operator: regex
       values:
-        - "metadata=true"
-        - "api-version=2018-02-01"
+        - "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)"
       transforms:
         - url_decode
         - lowercase

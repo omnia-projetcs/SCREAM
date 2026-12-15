@@ -15,7 +15,7 @@ detection:
     - field: uri
       operator: regex
       values:
-        - "(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
+        - "(?i)^/(?:runningpods|run/[^/]+/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
       transforms:
         - url_decode
         - lowercase

@@ -12,18 +12,15 @@ detection:
   logic: all
   conditions:
     - field: user_agent
-      operator: contains
+      operator: regex
       values:
-        - "artex"
-        - "go-http-client"
-        - "playwright"
-        - "python-httpx"
+        - "(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])"
       transforms:
         - lowercase
     - field: uri
       operator: regex
       values:
-        - "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)"
+        - "(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)"
       transforms:
         - url_decode
         - lowercase

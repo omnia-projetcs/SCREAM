@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 910,
   "action": "RULE_ACTION_ALERT",
-  "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\"",
+  "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)\"",
   "metadata": {
     "scream_id": "SCREAM-WEB-013",
     "category": "web_owasp",

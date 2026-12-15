@@ -91,7 +91,7 @@
       "description": "SCREAM-API-008: Directory & Content Fuzzing Security Tool Pattern",
       "enabled": true,
       "action": "block",
-      "expression": "((lower(http.user_agent) contains \"ffuf\") or (lower(http.user_agent) contains \"gobuster\") or (lower(http.user_agent) contains \"feroxbuster\") or (lower(http.user_agent) contains \"dirsearch\") or (lower(http.user_agent) contains \"dirbuster\") or (lower(http.user_agent) contains \"wfuzz\") or (lower(http.user_agent) contains \"katana\") or (lower(http.user_agent) contains \"projectdiscovery\")) or ((http.request.uri.path contains \"/FUZZ\") or (http.request.uri.path contains \"/WFUZZ\"))"
+      "expression": "(lower(http.user_agent) matches \"(?i)(?:^|[\\\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\\\s0-9)-])\") or ((http.request.uri.path contains \"/FUZZ\") or (http.request.uri.path contains \"/WFUZZ\"))"
     },
     {
       "ref": "SCREAM-API-009",
@@ -211,7 +211,7 @@
       "description": "SCREAM-CVE-009: Exchange Autodiscover & ECP Edge Probing (ProxyShell / ProxyLogon)",
       "enabled": true,
       "action": "block",
-      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/autodiscover/autodiscover\\\\.json\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\")) or ((lower(url_decode(http.request.uri.query)) contains \"powershell/?x-rpscata\") or (lower(url_decode(http.request.uri.query)) contains \"@evil.corp\"))"
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/autodiscover/autodiscover\\\\.json\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\\\.js$\")) or ((lower(url_decode(http.request.uri.query)) contains \"powershell/?x-rpscata\") or (lower(url_decode(http.request.uri.query)) contains \"@evil.corp\"))"
     },
     {
       "ref": "SCREAM-CVE-010",
@@ -232,7 +232,7 @@
       "description": "SCREAM-CVE-012: Kubernetes Kubelet & etcd Control Plane External Probing",
       "enabled": true,
       "action": "block",
-      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)\")"
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:runningpods|run/[^/]+/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)\")"
     },
     {
       "ref": "SCREAM-CVE-013",
@@ -353,7 +353,7 @@
       "description": "SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)",
       "enabled": true,
       "action": "block",
-      "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"scopeweaver\") or (lower(http.user_agent) contains \"antifox\") or (lower(http.user_agent) contains \"pentagi\") or (lower(http.user_agent) contains \"hexstrike\") or (lower(http.user_agent) contains \"cyberstrikeai\") or (lower(http.user_agent) contains \"cairn\") or (lower(http.user_agent) contains \"pentestgpt\")) or (http.request.headers[\"x-agent-intent\"][0] matches \".+\") or (http.request.headers[\"x-artex-task\"][0] matches \".+\")"
+      "expression": "(lower(http.user_agent) matches \"(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\") or (http.request.headers[\"x-agent-intent\"][0] matches \".+\") or (http.request.headers[\"x-artex-task\"][0] matches \".+\")"
     },
     {
       "ref": "SCREAM-LLM-008",
@@ -523,7 +523,7 @@
       "description": "SCREAM-NET-017: Post-Exploitation C2 & Offensive Framework HTTP Fingerprint",
       "enabled": true,
       "action": "block",
-      "expression": "((lower(http.user_agent) contains \"meterpreter\") or (lower(http.user_agent) contains \"cobaltstrike\") or (lower(http.user_agent) contains \"sliver\") or (lower(http.user_agent) contains \"empire\") or (lower(http.user_agent) contains \"havoc\") or (lower(http.user_agent) contains \"mythic\")) or (lower(http.request.headers[\"sec-websocket-protocol\"][0]) contains \"chisel\")"
+      "expression": "(lower(http.user_agent) matches \"(?i)(?:^|[\\\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\\\s0-9)])\") or (lower(http.request.headers[\"sec-websocket-protocol\"][0]) contains \"chisel\")"
     },
     {
       "ref": "SCREAM-NET-018",
@@ -586,14 +586,22 @@
       "description": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
       "enabled": true,
       "action": "log",
-      "expression": "(http.request.uri.query matches \"(?:[A-Za-z0-9+/=_-]{90,})\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")"
+      "expression": "(http.request.uri.query matches \"(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 120,
+        "requests_per_period": 60,
+        "mitigation_timeout": 120
+      }
     },
     {
       "ref": "SCREAM-SYS-007",
       "description": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
       "enabled": true,
       "action": "managed_challenge",
-      "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"playwright\") or (lower(http.user_agent) contains \"python-httpx\")) and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\")"
+      "expression": "(lower(http.user_agent) matches \"(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\")"
     },
     {
       "ref": "SCREAM-SYS-008",
@@ -615,7 +623,7 @@
       "description": "SCREAM-SYS-009: Cloud IMDS Metadata Token Header Correlated With IAM Anomaly",
       "enabled": true,
       "action": "block",
-      "expression": "(http.request.headers[\"metadata-flavor\"][0] eq \"Google\") or (http.request.headers[\"x-aws-ec2-metadata-token-ttl-seconds\"][0] matches \"^[0-9]+$\") or ((lower(url_decode(http.request.uri.query)) contains \"metadata=true\") or (lower(url_decode(http.request.uri.query)) contains \"api-version=2018-02-01\"))"
+      "expression": "(http.request.headers[\"metadata-flavor\"][0] eq \"Google\") or (http.request.headers[\"x-aws-ec2-metadata-token-ttl-seconds\"][0] matches \"^[0-9]+$\") or (lower(url_decode(http.request.uri.query)) matches \"(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)\")"
     },
     {
       "ref": "SCREAM-SYS-010",
@@ -629,21 +637,21 @@
       "description": "SCREAM-SYS-011: Sensitive Archive Download Correlated With Host Database Dump",
       "enabled": true,
       "action": "block",
-      "expression": "(http.request.method eq \"GET\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\\\.(?:sql\\\\.gz|dump|bak|tar\\\\.gz|7z)$\")"
+      "expression": "(http.request.method eq \"GET\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\\\.(?:sql|sql\\\\.gz|dump|bak)$\")"
     },
     {
       "ref": "SCREAM-WEB-001",
       "description": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
       "enabled": true,
       "action": "block",
-      "expression": "(lower(url_decode(http.request.uri.query)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\")"
+      "expression": "(lower(url_decode(http.request.uri.query)) matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\") or (lower(url_decode(http.request.body.raw)) matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\")"
     },
     {
       "ref": "SCREAM-WEB-002",
       "description": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
       "enabled": true,
       "action": "block",
-      "expression": "((url_decode(http.request.uri.query) matches \"(?i)<\\\\s*script\\\\b\") or (url_decode(http.request.uri.query) matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\")) or (url_decode(http.request.body.raw) matches \"(?i)<\\\\s*script\\\\b\")"
+      "expression": "((url_decode(http.request.uri.query) matches \"(?i)<\\\\s*script\\\\b\") or (url_decode(http.request.uri.query) matches \"(?i)(?:<[^>]{0,80}\\\\bon(?:error|load|mouseover)\\\\s*=|\\\\bon(?:error|load|mouseover)\\\\s*=\\\\s*['\\\"]?\\\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\\\.))\")) or (url_decode(http.request.body.raw) matches \"(?i)<\\\\s*script\\\\b\")"
     },
     {
       "ref": "SCREAM-WEB-003",
@@ -678,14 +686,14 @@
       "description": "SCREAM-WEB-007: XML External Entity Declaration Pattern",
       "enabled": true,
       "action": "block",
-      "expression": "((url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*doctype\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\"))"
+      "expression": "((url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*doctype\\\\b[^>]{0,120}(?:\\\\[|\\\\bsystem\\\\b|\\\\bpublic\\\\b)\") or (url_decode(http.request.body.raw) matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\"))"
     },
     {
       "ref": "SCREAM-WEB-008",
       "description": "SCREAM-WEB-008: JavaScript Prototype Pollution Key Pattern",
       "enabled": true,
       "action": "block",
-      "expression": "((lower(url_decode(http.request.uri.query)) contains \"__proto__\") or (lower(url_decode(http.request.uri.query)) contains \"constructor.prototype\") or (lower(url_decode(http.request.uri.query)) contains \"constructor[prototype]\")) or ((lower(http.request.body.raw) contains \"\\\"__proto__\\\"\") or (lower(http.request.body.raw) contains \"\\\"constructor\\\"\"))"
+      "expression": "((lower(url_decode(http.request.uri.query)) contains \"__proto__\") or (lower(url_decode(http.request.uri.query)) contains \"constructor.prototype\") or (lower(url_decode(http.request.uri.query)) contains \"constructor[prototype]\")) or ((http.request.body.raw matches \"(?i)\\\"__proto__\\\"\\\\s*:\") or (http.request.body.raw matches \"(?i)\\\"constructor\\\"\\\\s*:\\\\s*\\\\{\\\\s*\\\"prototype\\\"\"))"
     },
     {
       "ref": "SCREAM-WEB-009",
@@ -720,7 +728,7 @@
       "description": "SCREAM-WEB-013: Open Redirect External URL Parameter Pattern",
       "enabled": true,
       "action": "log",
-      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\")"
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)\")"
     },
     {
       "ref": "SCREAM-WEB-014",

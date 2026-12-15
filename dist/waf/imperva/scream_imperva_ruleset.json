@@ -103,7 +103,7 @@
       "enabled": true,
       "priority": 80,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(User-Agent contains \"ffuf\" | User-Agent contains \"gobuster\" | User-Agent contains \"feroxbuster\" | User-Agent contains \"dirsearch\" | User-Agent contains \"dirbuster\" | User-Agent contains \"wfuzz\" | User-Agent contains \"katana\" | User-Agent contains \"projectdiscovery\") | (URL contains \"/FUZZ\" | URL contains \"/WFUZZ\")",
+      "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\\\s0-9)-])\" | (URL contains \"/FUZZ\" | URL contains \"/WFUZZ\")",
       "metadata": {
         "scream_id": "SCREAM-API-008",
         "category": "api_abuse",
@@ -298,7 +298,7 @@
       "enabled": true,
       "priority": 240,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(URL matches \"(?i)^/autodiscover/autodiscover\\\\.json\" | URL matches \"(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\") | (QueryString contains \"powershell/?x-rpscata\" | QueryString contains \"@evil.corp\")",
+      "filter": "(URL matches \"(?i)^/autodiscover/autodiscover\\\\.json\" | URL matches \"(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\\\.js$\") | (QueryString contains \"powershell/?x-rpscata\" | QueryString contains \"@evil.corp\")",
       "metadata": {
         "scream_id": "SCREAM-CVE-009",
         "category": "cve",
@@ -334,7 +334,7 @@
       "enabled": true,
       "priority": 270,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "URL matches \"(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)\"",
+      "filter": "URL matches \"(?i)^/(?:runningpods|run/[^/]+/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)\"",
       "metadata": {
         "scream_id": "SCREAM-CVE-012",
         "category": "cve",
@@ -520,7 +520,7 @@
       "enabled": true,
       "priority": 420,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(User-Agent contains \"artex\" | User-Agent contains \"scopeweaver\" | User-Agent contains \"antifox\" | User-Agent contains \"pentagi\" | User-Agent contains \"hexstrike\" | User-Agent contains \"cyberstrikeai\" | User-Agent contains \"cairn\" | User-Agent contains \"pentestgpt\") | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
+      "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
       "metadata": {
         "scream_id": "SCREAM-LLM-007",
         "category": "ai_llm_abuse",
@@ -790,7 +790,7 @@
       "enabled": true,
       "priority": 640,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(User-Agent contains \"meterpreter\" | User-Agent contains \"cobaltstrike\" | User-Agent contains \"sliver\" | User-Agent contains \"empire\" | User-Agent contains \"havoc\" | User-Agent contains \"mythic\") | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
+      "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
       "metadata": {
         "scream_id": "SCREAM-NET-017",
         "category": "network_exploits",
@@ -898,19 +898,22 @@
       "enabled": true,
       "priority": 730,
       "action": "RULE_ACTION_ALERT",
-      "filter": "QueryString matches \"(?:[A-Za-z0-9+/=_-]{90,})\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
+      "filter": "QueryString matches \"(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
       "metadata": {
         "scream_id": "SCREAM-SYS-006",
         "category": "system_correlated",
         "severity": "high"
-      }
+      },
+      "rate_context": "IP",
+      "rate_interval": 120,
+      "rate_threshold": 60
     },
     {
       "name": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
       "enabled": true,
       "priority": 740,
       "action": "RULE_ACTION_CAPTCHA",
-      "filter": "(User-Agent contains \"artex\" | User-Agent contains \"go-http-client\" | User-Agent contains \"playwright\" | User-Agent contains \"python-httpx\") & URL matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\"",
+      "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\" & URL matches \"(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\"",
       "metadata": {
         "scream_id": "SCREAM-SYS-007",
         "category": "system_correlated",
@@ -937,7 +940,7 @@
       "enabled": true,
       "priority": 760,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | (QueryString contains \"metadata=true\" | QueryString contains \"api-version=2018-02-01\")",
+      "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | QueryString matches \"(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)\"",
       "metadata": {
         "scream_id": "SCREAM-SYS-009",
         "category": "system_correlated",
@@ -961,7 +964,7 @@
       "enabled": true,
       "priority": 780,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\\\.(?:sql\\\\.gz|dump|bak|tar\\\\.gz|7z)$\"",
+      "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\\\.(?:sql|sql\\\\.gz|dump|bak)$\"",
       "metadata": {
         "scream_id": "SCREAM-SYS-011",
         "category": "system_correlated",
@@ -973,7 +976,7 @@
       "enabled": true,
       "priority": 790,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "QueryString matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\" | RequestBody matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\"",
+      "filter": "QueryString matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\" | RequestBody matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\"",
       "metadata": {
         "scream_id": "SCREAM-WEB-001",
         "category": "web_owasp",
@@ -985,7 +988,7 @@
       "enabled": true,
       "priority": 800,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(QueryString matches \"(?i)<\\\\s*script\\\\b\" | QueryString matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\") | RequestBody matches \"(?i)<\\\\s*script\\\\b\"",
+      "filter": "(QueryString matches \"(?i)<\\\\s*script\\\\b\" | QueryString matches \"(?i)(?:<[^>]{0,80}\\\\bon(?:error|load|mouseover)\\\\s*=|\\\\bon(?:error|load|mouseover)\\\\s*=\\\\s*['\\\"]?\\\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\\\.))\") | RequestBody matches \"(?i)<\\\\s*script\\\\b\"",
       "metadata": {
         "scream_id": "SCREAM-WEB-002",
         "category": "web_owasp",
@@ -1045,7 +1048,7 @@
       "enabled": true,
       "priority": 850,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
+      "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b[^>]{0,120}(?:\\\\[|\\\\bsystem\\\\b|\\\\bpublic\\\\b)\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
       "metadata": {
         "scream_id": "SCREAM-WEB-007",
         "category": "web_owasp",
@@ -1057,7 +1060,7 @@
       "enabled": true,
       "priority": 860,
       "action": "RULE_ACTION_BLOCK",
-      "filter": "(QueryString contains \"__proto__\" | QueryString contains \"constructor.prototype\" | QueryString contains \"constructor[prototype]\") | (RequestBody contains \"\\\"__proto__\\\"\" | RequestBody contains \"\\\"constructor\\\"\")",
+      "filter": "(QueryString contains \"__proto__\" | QueryString contains \"constructor.prototype\" | QueryString contains \"constructor[prototype]\") | (RequestBody matches \"(?i)\\\"__proto__\\\"\\\\s*:\" | RequestBody matches \"(?i)\\\"constructor\\\"\\\\s*:\\\\s*\\\\{\\\\s*\\\"prototype\\\"\")",
       "metadata": {
         "scream_id": "SCREAM-WEB-008",
         "category": "web_owasp",
@@ -1117,7 +1120,7 @@
       "enabled": true,
       "priority": 910,
       "action": "RULE_ACTION_ALERT",
-      "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\"",
+      "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)\"",
       "metadata": {
         "scream_id": "SCREAM-WEB-013",
         "category": "web_owasp",

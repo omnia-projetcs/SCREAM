@@ -8,143 +8,17 @@
     "OrStatement": {
       "Statements": [
         {
-          "OrStatement": {
-            "Statements": [
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "user-agent"
+              }
+            },
+            "TextTransformations": [
               {
-                "ByteMatchStatement": {
-                  "SearchString": "artex",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "scopeweaver",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "antifox",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "pentagi",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "hexstrike",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "cyberstrikeai",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "cairn",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "pentestgpt",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
+                "Priority": 0,
+                "Type": "LOWERCASE"
               }
             ]
           }

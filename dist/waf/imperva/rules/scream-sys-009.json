@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 760,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | (QueryString contains \"metadata=true\" | QueryString contains \"api-version=2018-02-01\")",
+  "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | QueryString matches \"(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)\"",
   "metadata": {
     "scream_id": "SCREAM-SYS-009",
     "category": "system_correlated",

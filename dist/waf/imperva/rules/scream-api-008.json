@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 80,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(User-Agent contains \"ffuf\" | User-Agent contains \"gobuster\" | User-Agent contains \"feroxbuster\" | User-Agent contains \"dirsearch\" | User-Agent contains \"dirbuster\" | User-Agent contains \"wfuzz\" | User-Agent contains \"katana\" | User-Agent contains \"projectdiscovery\") | (URL contains \"/FUZZ\" | URL contains \"/WFUZZ\")",
+  "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\\\s0-9)-])\" | (URL contains \"/FUZZ\" | URL contains \"/WFUZZ\")",
   "metadata": {
     "scream_id": "SCREAM-API-008",
     "category": "api_abuse",

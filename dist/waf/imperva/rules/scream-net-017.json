@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 640,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(User-Agent contains \"meterpreter\" | User-Agent contains \"cobaltstrike\" | User-Agent contains \"sliver\" | User-Agent contains \"empire\" | User-Agent contains \"havoc\" | User-Agent contains \"mythic\") | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
+  "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
   "metadata": {
     "scream_id": "SCREAM-NET-017",
     "category": "network_exploits",

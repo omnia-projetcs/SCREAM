@@ -15,14 +15,14 @@ detection:
     - field: query
       operator: regex
       values:
-        - "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+        - "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
       transforms:
         - url_decode
         - lowercase
     - field: body
       operator: regex
       values:
-        - "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+        - "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
       transforms:
         - url_decode
         - lowercase

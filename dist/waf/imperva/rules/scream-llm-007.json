@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 420,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "(User-Agent contains \"artex\" | User-Agent contains \"scopeweaver\" | User-Agent contains \"antifox\" | User-Agent contains \"pentagi\" | User-Agent contains \"hexstrike\" | User-Agent contains \"cyberstrikeai\" | User-Agent contains \"cairn\" | User-Agent contains \"pentestgpt\") | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
+  "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
   "metadata": {
     "scream_id": "SCREAM-LLM-007",
     "category": "ai_llm_abuse",

@@ -5,39 +5,46 @@
     "Count": {}
   },
   "Statement": {
-    "OrStatement": {
-      "Statements": [
-        {
-          "RegexMatchStatement": {
-            "RegexString": "(?:[A-Za-z0-9+/=_-]{90,})",
-            "FieldToMatch": {
-              "QueryString": {}
-            },
-            "TextTransformations": [
-              {
-                "Priority": 0,
-                "Type": "NONE"
-              }
-            ]
-          }
-        },
-        {
-          "RegexMatchStatement": {
-            "RegexString": "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}",
-            "FieldToMatch": {
-              "SingleHeader": {
-                "Name": "cookie"
+    "RateBasedStatement": {
+      "Limit": 100,
+      "EvaluationWindowSec": 120,
+      "AggregateKeyType": "IP",
+      "ScopeDownStatement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}",
+                "FieldToMatch": {
+                  "QueryString": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
               }
             },
-            "TextTransformations": [
-              {
-                "Priority": 0,
-                "Type": "NONE"
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "cookie"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
               }
-            ]
-          }
+            }
+          ]
         }
-      ]
+      }
     }
   },
   "VisibilityConfig": {

@@ -3,5 +3,5 @@
   "description": "SCREAM-WEB-013: Open Redirect External URL Parameter Pattern",
   "enabled": true,
   "action": "log",
-  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\")"
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)\")"
 }

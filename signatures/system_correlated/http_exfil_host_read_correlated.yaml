@@ -14,12 +14,16 @@ detection:
     - field: query
       operator: regex
       values:
-        - "(?:[A-Za-z0-9+/=_-]{90,})"
+        - "(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}"
     - field: header
       header_name: Cookie
       operator: regex
       values:
         - "(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}"
+  rate_limit:
+    threshold: 60
+    window_seconds: 120
+    scope: ip
   system_correlation:
     signal_summary: Correlate repetitive high-entropy HTTP beacons with host file-access telemetry reading configuration secrets or database files.
     correlation_window_seconds: 120

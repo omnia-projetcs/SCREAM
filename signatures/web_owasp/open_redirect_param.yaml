@@ -15,7 +15,7 @@ detection:
     - field: query
       operator: regex
       values:
-        - "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)"
+        - "(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)"
       transforms:
         - url_decode
 waf_recommendation:

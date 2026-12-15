@@ -14,17 +14,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "ffuf",
-            "gobuster",
-            "feroxbuster",
-            "dirsearch",
-            "dirbuster",
-            "wfuzz",
-            "katana",
-            "projectdiscovery"
+            "(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])"
           ],
           "transforms": [
             "Lowercase"

@@ -14,15 +14,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "meterpreter",
-            "cobaltstrike",
-            "sliver",
-            "empire",
-            "havoc",
-            "mythic"
+            "(?i)(?:^|[\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\s0-9)])"
           ],
           "transforms": [
             "Lowercase"

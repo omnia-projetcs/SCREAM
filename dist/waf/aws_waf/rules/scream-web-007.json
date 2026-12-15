@@ -9,7 +9,7 @@
       "Statements": [
         {
           "RegexMatchStatement": {
-            "RegexString": "(?i)<!\\s*doctype\\b",
+            "RegexString": "(?i)<!\\s*doctype\\b[^>]{0,120}(?:\\[|\\bsystem\\b|\\bpublic\\b)",
             "FieldToMatch": {
               "Body": {
                 "OversizeHandling": "CONTINUE"

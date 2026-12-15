@@ -8,143 +8,17 @@
     "OrStatement": {
       "Statements": [
         {
-          "OrStatement": {
-            "Statements": [
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "user-agent"
+              }
+            },
+            "TextTransformations": [
               {
-                "ByteMatchStatement": {
-                  "SearchString": "ffuf",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "gobuster",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "feroxbuster",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "dirsearch",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "dirbuster",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "wfuzz",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "katana",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "projectdiscovery",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
+                "Priority": 0,
+                "Type": "LOWERCASE"
               }
             ]
           }

@@ -3,7 +3,7 @@
     {
       "name": "SCREAMSYS006Cond1",
       "priority": 730,
-      "ruleType": "MatchRule",
+      "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",
       "matchConditions": [
@@ -16,16 +16,18 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?:[A-Za-z0-9+/=_-]{90,})"
+            "(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}"
           ],
           "transforms": []
         }
-      ]
+      ],
+      "rateLimitDurationInMinutes": 2,
+      "rateLimitThreshold": 60
     },
     {
       "name": "SCREAMSYS006Cond2",
       "priority": 731,
-      "ruleType": "MatchRule",
+      "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",
       "matchConditions": [
@@ -43,7 +45,9 @@
           ],
           "transforms": []
         }
-      ]
+      ],
+      "rateLimitDurationInMinutes": 2,
+      "rateLimitThreshold": 60
     }
   ]
 }

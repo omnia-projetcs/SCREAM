@@ -1,0 +1,14 @@
+# Example SCREAM allowlist for environment-specific false-positive tuning.
+# Use with: python3 -m scream scan access.log --allowlist samples/allowlist.example.yaml
+
+allowlist_ips:
+  # Trusted internal vulnerability scanner or corporate NAT egress IP
+  - "192.0.2.250"
+
+exclude_uri_prefixes:
+  # Internal rich-text CMS editor or observability paths
+  - "/internal/cms/preview"
+
+disable_signatures:
+  # Optional signature IDs to suppress for a specific environment
+  # - "SCREAM-WEB-021"

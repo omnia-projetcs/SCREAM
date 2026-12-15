@@ -40,15 +40,13 @@
               "variableName": "RequestBody"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "\"__proto__\"",
-            "\"constructor\""
+            "(?i)\"__proto__\"\\s*:",
+            "(?i)\"constructor\"\\s*:\\s*\\{\\s*\"prototype\""
           ],
-          "transforms": [
-            "Lowercase"
-          ]
+          "transforms": []
         }
       ]
     }

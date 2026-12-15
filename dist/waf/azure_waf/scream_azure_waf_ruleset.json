@@ -257,17 +257,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "ffuf",
-            "gobuster",
-            "feroxbuster",
-            "dirsearch",
-            "dirbuster",
-            "wfuzz",
-            "katana",
-            "projectdiscovery"
+            "(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])"
           ],
           "transforms": [
             "Lowercase"
@@ -1060,7 +1053,7 @@
           "negationCondition": false,
           "matchValues": [
             "(?i)^/autodiscover/autodiscover\\.json",
-            "(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$"
+            "(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$"
           ],
           "transforms": [
             "UrlDecode",
@@ -1185,7 +1178,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
+            "(?i)^/(?:runningpods|run/[^/]+/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
           ],
           "transforms": [
             "UrlDecode",
@@ -1718,17 +1711,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "artex",
-            "scopeweaver",
-            "antifox",
-            "pentagi",
-            "hexstrike",
-            "cyberstrikeai",
-            "cairn",
-            "pentestgpt"
+            "(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])"
           ],
           "transforms": [
             "Lowercase"
@@ -2577,15 +2563,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "meterpreter",
-            "cobaltstrike",
-            "sliver",
-            "empire",
-            "havoc",
-            "mythic"
+            "(?i)(?:^|[\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\s0-9)])"
           ],
           "transforms": [
             "Lowercase"
@@ -2945,7 +2926,7 @@
     {
       "name": "SCREAMSYS006Cond1",
       "priority": 765,
-      "ruleType": "MatchRule",
+      "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",
       "matchConditions": [
@@ -2958,16 +2939,18 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?:[A-Za-z0-9+/=_-]{90,})"
+            "(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}"
           ],
           "transforms": []
         }
-      ]
+      ],
+      "rateLimitDurationInMinutes": 2,
+      "rateLimitThreshold": 60
     },
     {
       "name": "SCREAMSYS006Cond2",
       "priority": 766,
-      "ruleType": "MatchRule",
+      "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",
       "matchConditions": [
@@ -2985,7 +2968,9 @@
           ],
           "transforms": []
         }
-      ]
+      ],
+      "rateLimitDurationInMinutes": 2,
+      "rateLimitThreshold": 60
     },
     {
       "name": "SCREAMSYS007",
@@ -3001,13 +2986,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "artex",
-            "go-http-client",
-            "playwright",
-            "python-httpx"
+            "(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])"
           ],
           "transforms": [
             "Lowercase"
@@ -3022,7 +3004,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)"
+            "(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)"
           ],
           "transforms": [
             "UrlDecode",
@@ -3117,11 +3099,10 @@
               "variableName": "QueryString"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "metadata=true",
-            "api-version=2018-02-01"
+            "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)"
           ],
           "transforms": [
             "UrlDecode",
@@ -3205,7 +3186,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$"
+            "(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\.(?:sql|sql\\.gz|dump|bak)$"
           ],
           "transforms": [
             "UrlDecode",
@@ -3230,7 +3211,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+            "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
           ],
           "transforms": [
             "UrlDecode",
@@ -3255,7 +3236,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)\\bunion\\b.{0,20}\\bselect\\b"
+            "(?i)\\bunion[\\s+]+(?:all[\\s+]+|distinct[\\s+]+)?select\\b"
           ],
           "transforms": [
             "UrlDecode",
@@ -3281,7 +3262,7 @@
           "negationCondition": false,
           "matchValues": [
             "(?i)<\\s*script\\b",
-            "(?i)\\bon(error|load|mouseover)\\s*="
+            "(?i)(?:<[^>]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*['\"]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.))"
           ],
           "transforms": [
             "UrlDecode",
@@ -3530,7 +3511,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)<!\\s*doctype\\b",
+            "(?i)<!\\s*doctype\\b[^>]{0,120}(?:\\[|\\bsystem\\b|\\bpublic\\b)",
             "(?i)<!\\s*entity\\b.{0,40}\\b(?:system|public)\\b"
           ],
           "transforms": [
@@ -3579,15 +3560,13 @@
               "variableName": "RequestBody"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "\"__proto__\"",
-            "\"constructor\""
+            "(?i)\"__proto__\"\\s*:",
+            "(?i)\"constructor\"\\s*:\\s*\\{\\s*\"prototype\""
           ],
-          "transforms": [
-            "Lowercase"
-          ]
+          "transforms": []
         }
       ]
     },
@@ -3777,7 +3756,7 @@
           "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)"
+            "(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)"
           ],
           "transforms": [
             "UrlDecode"

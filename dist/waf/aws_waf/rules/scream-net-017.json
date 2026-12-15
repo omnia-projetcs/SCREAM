@@ -8,109 +8,17 @@
     "OrStatement": {
       "Statements": [
         {
-          "OrStatement": {
-            "Statements": [
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|[\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\s0-9)])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "user-agent"
+              }
+            },
+            "TextTransformations": [
               {
-                "ByteMatchStatement": {
-                  "SearchString": "meterpreter",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "cobaltstrike",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "sliver",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "empire",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "havoc",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "mythic",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
+                "Priority": 0,
+                "Type": "LOWERCASE"
               }
             ]
           }

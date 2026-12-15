@@ -12,13 +12,10 @@
           "selector": "User-Agent"
         }
       ],
-      "operator": "Contains",
+      "operator": "Regex",
       "negationCondition": false,
       "matchValues": [
-        "artex",
-        "go-http-client",
-        "playwright",
-        "python-httpx"
+        "(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])"
       ],
       "transforms": [
         "Lowercase"
@@ -33,7 +30,7 @@
       "operator": "Regex",
       "negationCondition": false,
       "matchValues": [
-        "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)"
+        "(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)"
       ],
       "transforms": [
         "UrlDecode",

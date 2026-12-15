@@ -14,17 +14,10 @@
               "selector": "User-Agent"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "artex",
-            "scopeweaver",
-            "antifox",
-            "pentagi",
-            "hexstrike",
-            "cyberstrikeai",
-            "cairn",
-            "pentestgpt"
+            "(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])"
           ],
           "transforms": [
             "Lowercase"

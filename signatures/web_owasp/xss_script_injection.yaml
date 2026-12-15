@@ -16,7 +16,7 @@ detection:
       operator: regex
       values:
         - "(?i)<\\s*script\\b"
-        - "(?i)\\bon(error|load|mouseover)\\s*="
+        - "(?i)(?:<[^>]{0,80}\\bon(?:error|load|mouseover)\\s*=|\\bon(?:error|load|mouseover)\\s*=\\s*['\"]?\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\.))"
       transforms:
         - url_decode
         - html_entity_decode

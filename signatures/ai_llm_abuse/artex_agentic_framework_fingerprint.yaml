@@ -13,16 +13,9 @@ detection:
   logic: any
   conditions:
     - field: user_agent
-      operator: contains
+      operator: regex
       values:
-        - "artex"
-        - "scopeweaver"
-        - "antifox"
-        - "pentagi"
-        - "hexstrike"
-        - "cyberstrikeai"
-        - "cairn"
-        - "pentestgpt"
+        - "(?i)(?:^|[\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\s0-9)])"
       transforms:
         - lowercase
     - field: header

@@ -18,7 +18,7 @@ detection:
       operator: regex
       values:
         - "(?i)^/autodiscover/autodiscover\\.json"
-        - "(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$"
+        - "(?i)^/(?:ecp|owa/auth)/(?:y|x|d|a)\\.js$"
       transforms:
         - url_decode
         - lowercase

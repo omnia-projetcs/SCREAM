@@ -3,5 +3,13 @@
   "description": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
   "enabled": true,
   "action": "log",
-  "expression": "(http.request.uri.query matches \"(?:[A-Za-z0-9+/=_-]{90,})\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")"
+  "expression": "(http.request.uri.query matches \"(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 120,
+    "requests_per_period": 60,
+    "mitigation_timeout": 120
+  }
 }

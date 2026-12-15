@@ -13,7 +13,7 @@ from scream.dataset import build_training_records, export_jsonl
 from scream.exploitdb import import_exploitdb_signatures
 from scream.models import load_signatures
 from scream.report import generate_html_report
-from scream.scanner import parse_log_line, scan_log_file
+from scream.scanner import ScanAllowlist, parse_log_line, scan_log_file
 from scream.validator import validate_directory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -206,8 +206,8 @@ class TestScannerAndHtmlReport(unittest.TestCase):
 
     def test_benign_jsonl_triggers_zero_false_positives(self) -> None:
         result = scan_log_file(BENIGN_JSONL, self.signatures)
-        self.assertEqual(result.total_lines, 50)
-        self.assertEqual(result.parsed_entries, 50)
+        self.assertEqual(result.total_lines, 75)
+        self.assertEqual(result.parsed_entries, 75)
         self.assertEqual(result.unparsed_lines, 0)
         self.assertEqual(
             result.findings,
@@ -216,6 +216,19 @@ class TestScannerAndHtmlReport(unittest.TestCase):
             f"{[(f.line_number, f.signature.id, f.uri) for f in result.findings]}",
         )
         self.assertEqual(main(["test-fp", str(BENIGN_JSONL)]), 0)
+
+    def test_allowlist_suppresses_exempted_ips_uris_and_signatures(self) -> None:
+        allowlist = ScanAllowlist(
+            allowlist_ips=frozenset({"198.51.100.24"}),
+            exclude_uri_prefixes=("/graphql",),
+            disable_signatures=frozenset({"SCREAM-LLM-004"}),
+        )
+        result = scan_log_file(DEMO_LOG, self.signatures, allowlist=allowlist)
+        self.assertNotIn("SCREAM-WEB-001", result.signature_counts)
+        self.assertNotIn("SCREAM-API-003", result.signature_counts)
+        self.assertNotIn("SCREAM-LLM-004", result.signature_counts)
+        # Non-exempted detections still fire normally
+        self.assertIn("SCREAM-LLM-007", result.signature_counts)
 
     def test_rate_limit_rule_triggers_when_threshold_reached(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

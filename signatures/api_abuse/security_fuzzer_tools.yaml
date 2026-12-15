@@ -13,16 +13,9 @@ detection:
   logic: any
   conditions:
     - field: user_agent
-      operator: contains
+      operator: regex
       values:
-        - "ffuf"
-        - "gobuster"
-        - "feroxbuster"
-        - "dirsearch"
-        - "dirbuster"
-        - "wfuzz"
-        - "katana"
-        - "projectdiscovery"
+        - "(?i)(?:^|[\\s/(])(?:ffuf|gobuster|feroxbuster|dirsearch|dirbuster|wfuzz|projectdiscovery|katana)(?:$|[/\\s0-9)-])"
       transforms:
         - lowercase
     - field: uri

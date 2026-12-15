@@ -6,7 +6,7 @@
   },
   "Statement": {
     "RegexMatchStatement": {
-      "RegexString": "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)",
+      "RegexString": "(?i)(?:^|&)(?:redirect|return_url|next|goto|dest)=(?:https?://|//)",
       "FieldToMatch": {
         "QueryString": {}
       },

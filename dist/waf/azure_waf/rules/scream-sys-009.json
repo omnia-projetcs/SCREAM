@@ -59,11 +59,10 @@
               "variableName": "QueryString"
             }
           ],
-          "operator": "Contains",
+          "operator": "Regex",
           "negationCondition": false,
           "matchValues": [
-            "metadata=true",
-            "api-version=2018-02-01"
+            "(?i)(?:metadata=true.*api-version=2018-02-01|api-version=2018-02-01.*metadata=true)"
           ],
           "transforms": [
             "UrlDecode",

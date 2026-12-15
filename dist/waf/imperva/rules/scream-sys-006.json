@@ -3,10 +3,13 @@
   "enabled": true,
   "priority": 730,
   "action": "RULE_ACTION_ALERT",
-  "filter": "QueryString matches \"(?:[A-Za-z0-9+/=_-]{90,})\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
+  "filter": "QueryString matches \"(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
   "metadata": {
     "scream_id": "SCREAM-SYS-006",
     "category": "system_correlated",
     "severity": "high"
-  }
+  },
+  "rate_context": "IP",
+  "rate_interval": 120,
+  "rate_threshold": 60
 }

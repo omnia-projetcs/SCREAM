@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
+import yaml
+
 from scream.models import Condition, Signature
 
 # Apache / Nginx Combined & Common Log Format regex
@@ -350,19 +352,51 @@ def _match_signature_conditions(entry: LogEntry, sig: Signature) -> list[Matched
     return matches if matches else None
 
 
+@dataclass(frozen=True)
+class ScanAllowlist:
+    """Environment-specific exclusions to suppress known benign traffic without weakening core signatures."""
+
+    allowlist_ips: frozenset[str] = frozenset()
+    exclude_uri_prefixes: tuple[str, ...] = ()
+    disable_signatures: frozenset[str] = frozenset()
+
+
+def load_allowlist(path: Path) -> ScanAllowlist:
+    """Load an optional YAML/JSON allowlist configuration for false-positive suppression."""
+    with path.open("r", encoding="utf-8") as handle:
+        raw = yaml.safe_load(handle) or {}
+    return ScanAllowlist(
+        allowlist_ips=frozenset(str(ip).strip() for ip in raw.get("allowlist_ips", []) if ip),
+        exclude_uri_prefixes=tuple(
+            str(prefix).strip().lower()
+            for prefix in raw.get("exclude_uri_prefixes", [])
+            if prefix
+        ),
+        disable_signatures=frozenset(
+            str(sig).strip() for sig in raw.get("disable_signatures", []) if sig
+        ),
+    )
+
+
 def scan_log_file(
     log_path: Path,
     signatures: list[Signature],
     *,
     rate_threshold_override: int | None = None,
+    allowlist: ScanAllowlist | None = None,
 ) -> ScanResult:
     """Scan a log file against SCREAM signatures and return structured findings."""
+    active_signatures = (
+        [s for s in signatures if s.id not in allowlist.disable_signatures]
+        if allowlist
+        else signatures
+    )
     findings: list[Finding] = []
     total_lines = 0
     parsed_entries = 0
     unparsed_lines = 0
 
-    # Sliding windows for rate-limit rules: (sig_id, scope_key) -> deque[float | int]
+    # Sliding windows for rate-limit rules: (sig_id, scope_key) -> deque[float | None]
     rate_windows: dict[tuple[str, str], deque[float | None]] = defaultdict(deque)
     # Track already alerted windows to avoid spamming one finding per burst line after threshold
     rate_alerted_at: dict[tuple[str, str], int] = {}
@@ -378,7 +412,14 @@ def scan_log_file(
                 continue
             parsed_entries += 1
 
-            for sig in signatures:
+            if allowlist:
+                if entry.client_ip in allowlist.allowlist_ips:
+                    continue
+                low_uri = entry.uri.lower()
+                if any(low_uri.startswith(p) for p in allowlist.exclude_uri_prefixes):
+                    continue
+
+            for sig in active_signatures:
                 matched = _match_signature_conditions(entry, sig)
                 if not matched:
                     continue
@@ -460,7 +501,7 @@ def scan_log_file(
     return ScanResult(
         source_path=log_path,
         scanned_at=datetime.now(timezone.utc),
-        signatures_loaded=len(signatures),
+        signatures_loaded=len(active_signatures),
         total_lines=total_lines,
         parsed_entries=parsed_entries,
         unparsed_lines=unparsed_lines,

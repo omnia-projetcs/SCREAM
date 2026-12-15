@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 
 from scream.models import load_signatures
 from scream.report import write_html_report
-from scream.scanner import scan_log_file
+from scream.scanner import load_allowlist, scan_log_file
 from scream.validator import validate_directory
 
 
@@ -59,6 +59,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Override rate-limit rule threshold (useful for short log excerpts).",
     )
+    parser.add_argument(
+        "--allowlist",
+        default=None,
+        help="Optional YAML/JSON allowlist file to exempt trusted IPs, URI prefixes, or rule IDs.",
+    )
     args = parser.parse_args(argv)
 
     log_path = Path(args.log_file)
@@ -78,10 +83,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.category:
         signatures = [s for s in signatures if s.category == args.category]
 
+    allowlist = load_allowlist(Path(args.allowlist)) if args.allowlist else None
     result = scan_log_file(
         log_path,
         signatures,
         rate_threshold_override=args.rate_threshold,
+        allowlist=allowlist,
     )
     out_path = write_html_report(result, Path(args.out))
 

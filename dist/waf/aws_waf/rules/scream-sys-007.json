@@ -8,82 +8,24 @@
     "AndStatement": {
       "Statements": [
         {
-          "OrStatement": {
-            "Statements": [
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|[\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\s0-9)])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "user-agent"
+              }
+            },
+            "TextTransformations": [
               {
-                "ByteMatchStatement": {
-                  "SearchString": "artex",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "go-http-client",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "playwright",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
-              },
-              {
-                "ByteMatchStatement": {
-                  "SearchString": "python-httpx",
-                  "FieldToMatch": {
-                    "SingleHeader": {
-                      "Name": "user-agent"
-                    }
-                  },
-                  "TextTransformations": [
-                    {
-                      "Priority": 0,
-                      "Type": "LOWERCASE"
-                    }
-                  ],
-                  "PositionalConstraint": "CONTAINS"
-                }
+                "Priority": 0,
+                "Type": "LOWERCASE"
               }
             ]
           }
         },
         {
           "RegexMatchStatement": {
-            "RegexString": "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)",
+            "RegexString": "(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)",
             "FieldToMatch": {
               "UriPath": {}
             },

@@ -3,7 +3,7 @@
   "enabled": true,
   "priority": 790,
   "action": "RULE_ACTION_BLOCK",
-  "filter": "QueryString matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\" | RequestBody matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\"",
+  "filter": "QueryString matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\" | RequestBody matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\"",
   "metadata": {
     "scream_id": "SCREAM-WEB-001",
     "category": "web_owasp",

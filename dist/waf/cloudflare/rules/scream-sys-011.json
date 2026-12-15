@@ -3,5 +3,5 @@
   "description": "SCREAM-SYS-011: Sensitive Archive Download Correlated With Host Database Dump",
   "enabled": true,
   "action": "block",
-  "expression": "(http.request.method eq \"GET\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\\\.(?:sql\\\\.gz|dump|bak|tar\\\\.gz|7z)$\")"
+  "expression": "(http.request.method eq \"GET\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\\\.(?:sql|sql\\\\.gz|dump|bak)$\")"
 }
