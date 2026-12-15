@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-020",
+  "description": "SCREAM-WEB-020: Dangerous HTTP & WebDAV Method Probing Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.method eq \"TRACE\") or (http.request.method eq \"TRACK\") or (http.request.method eq \"PROPFIND\") or (http.request.method eq \"MKCOL\") or (http.request.method eq \"COPY\") or (http.request.method eq \"MOVE\"))"
+}

@@ -1,0 +1,107 @@
+{
+  "Name": "SCREAM-API-014-api_mass_assignment",
+  "Priority": 140,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "POST",
+                  "FieldToMatch": {
+                    "Method": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "PUT",
+                  "FieldToMatch": {
+                    "Method": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "PATCH",
+                  "FieldToMatch": {
+                    "Method": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)\"(?:is_admin|isadmin|superuser)\"\\s*:\\s*true",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ]
+                }
+              },
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)\"role\"\\s*:\\s*\"(?:superadmin|root|system_admin)\"",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-014"
+  }
+}

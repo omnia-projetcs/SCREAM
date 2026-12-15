@@ -1,0 +1,50 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMSYS010Cond1",
+      "priority": 770,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-CMD"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "CONNECT"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMSYS010Cond2",
+      "priority": 771,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-TARGET"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

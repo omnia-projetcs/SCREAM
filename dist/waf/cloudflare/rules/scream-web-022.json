@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-022",
+  "description": "SCREAM-WEB-022: CSV & Spreadsheet Formula Injection Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.body.raw matches \"(?i)[\\\"']\\\\s*[=+@-](?:cmd\\\\||hyperlink\\\\(|importxml\\\\(|webservice\\\\()\")"
+}

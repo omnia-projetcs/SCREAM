@@ -1,0 +1,34 @@
+id: SCREAM-WEB-018
+title: SQL Injection Time-Based & Stacked Query Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects blind time-delay SQL functions and error-based XML extraction calls inside HTTP query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\("
+        - "(?i)(?:and|or|;)\\s*sleep\\s*\\(\\s*[0-9]+"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\("
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude authenticated database administration consoles or SQL tutorial endpoints where users legitimately write SQL syntax.
+ai_training:
+  intent_label: sqli_blind_time_based
+  detection_rationale: Database sleep, waitfor, or error-extraction functions in user inputs signal blind SQL injection probing.
+  benign_counterexample_note: Developer learning platforms or SQL notebook interfaces restricted to authenticated users.

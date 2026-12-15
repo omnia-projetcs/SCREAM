@@ -1,0 +1,30 @@
+id: SCREAM-WEB-020
+title: Dangerous HTTP & WebDAV Method Probing Pattern
+category: web_owasp
+severity: medium
+status: stable
+description: Detects HTTP requests using legacy diagnostic or WebDAV methods (TRACE, TRACK, PROPFIND, MKCOL, COPY, MOVE) on standard web applications.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Initial Access
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "TRACE"
+        - "TRACK"
+        - "PROPFIND"
+        - "MKCOL"
+        - "COPY"
+        - "MOVE"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude dedicated WebDAV or CalDAV/CardDAV endpoints that explicitly require PROPFIND or MKCOL methods.
+ai_training:
+  intent_label: dangerous_http_webdav_method
+  detection_rationale: Non-standard WebDAV or TRACE methods sent to standard web servers indicate XST or file-manipulation reconnaissance.
+  benign_counterexample_note: Authorized Nextcloud, SharePoint, or CalDAV clients communicating with dedicated WebDAV endpoints.

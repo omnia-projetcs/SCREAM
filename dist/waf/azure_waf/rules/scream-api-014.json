@@ -1,0 +1,38 @@
+{
+  "name": "SCREAMAPI014",
+  "priority": 140,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST",
+        "PUT",
+        "PATCH"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"(?:is_admin|isadmin|superuser)\"\\s*:\\s*true",
+        "(?i)\"role\"\\s*:\\s*\"(?:superadmin|root|system_admin)\""
+      ],
+      "transforms": []
+    }
+  ]
+}

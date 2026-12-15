@@ -1,0 +1,51 @@
+{
+  "Name": "SCREAM-SYS-011-db_dump_exfiltration_correlated",
+  "Priority": 780,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "ByteMatchStatement": {
+            "SearchString": "GET",
+            "FieldToMatch": {
+              "Method": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ],
+            "PositionalConstraint": "EXACTLY"
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-SYS-011"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-013: Open Redirect External URL Parameter Pattern",
   "enabled": true,
-  "priority": 760,
+  "priority": 910,
   "action": "RULE_ACTION_ALERT",
   "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\"",
   "metadata": {

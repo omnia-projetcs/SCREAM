@@ -1,0 +1,41 @@
+id: SCREAM-API-013
+title: Spoofed Loopback IP Forwarding Header Evasion Pattern
+category: api_abuse
+severity: high
+status: stable
+description: Detects untrusted edge requests injecting loopback or unspecified IP addresses inside client-forwarding headers to bypass allowlists or rate limits.
+taxonomy:
+  mitre_tactics:
+    - Defense Evasion
+    - Initial Access
+  owasp: Broken Access Control
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: X-Forwarded-For
+      operator: contains
+      values:
+        - "127.0.0.1"
+        - "0.0.0.0"
+        - "localhost"
+      transforms:
+        - lowercase
+    - field: header
+      header_name: X-Real-IP
+      operator: equals
+      values:
+        - "127.0.0.1"
+        - "0.0.0.0"
+    - field: header
+      header_name: X-Client-IP
+      operator: equals
+      values:
+        - "127.0.0.1"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Ensure edge proxies overwrite X-Forwarded-For with the true socket IP and exclude local loopback development testing.
+ai_training:
+  intent_label: ip_spoofing_header_evasion
+  detection_rationale: External clients injecting 127.0.0.1 or 0.0.0.0 into forwarding headers attempt IP-based access-control or rate-limit bypass.
+  benign_counterexample_note: Local developer containers running reverse proxies on localhost during offline testing.

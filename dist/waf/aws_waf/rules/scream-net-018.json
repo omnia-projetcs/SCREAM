@@ -1,0 +1,110 @@
+{
+  "Name": "SCREAM-NET-018-http_reverse_tunnel_proxy",
+  "Priority": 650,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "CONNECT",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "x-cmd"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "DISCONNECT",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "x-cmd"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "READ",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "x-cmd"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "FORWARD",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "x-cmd"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "NONE"
+                    }
+                  ],
+                  "PositionalConstraint": "EXACTLY"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)/(?:tunnel|regeorg|neoregeorg)\\.(?:php|jsp|jspx|aspx|ashx)$",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-018"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-014",
+  "description": "SCREAM-API-014: API Mass Assignment Privileged Attribute Tampering Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "((http.request.method eq \"POST\") or (http.request.method eq \"PUT\") or (http.request.method eq \"PATCH\")) and ((http.request.body.raw matches \"(?i)\\\"(?:is_admin|isadmin|superuser)\\\"\\\\s*:\\\\s*true\") or (http.request.body.raw matches \"(?i)\\\"role\\\"\\\\s*:\\\\s*\\\"(?:superadmin|root|system_admin)\\\"\"))"
+}

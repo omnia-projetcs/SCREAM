@@ -1,0 +1,68 @@
+{
+  "Name": "SCREAM-WEB-018-sqli_blind_time_based",
+  "Priority": 960,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\(",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "RegexMatchStatement": {
+                  "RegexString": "(?i)(?:and|or|;)\\s*sleep\\s*\\(\\s*[0-9]+",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\(",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-018"
+  }
+}

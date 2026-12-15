@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-013",
+  "description": "SCREAM-API-013: Spoofed Loopback IP Forwarding Header Evasion Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(http.request.headers[\"x-forwarded-for\"][0]) contains \"127.0.0.1\") or (lower(http.request.headers[\"x-forwarded-for\"][0]) contains \"0.0.0.0\") or (lower(http.request.headers[\"x-forwarded-for\"][0]) contains \"localhost\")) or ((http.request.headers[\"x-real-ip\"][0] eq \"127.0.0.1\") or (http.request.headers[\"x-real-ip\"][0] eq \"0.0.0.0\")) or (http.request.headers[\"x-client-ip\"][0] eq \"127.0.0.1\")"
+}

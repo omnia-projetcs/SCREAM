@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-020: Dangerous HTTP & WebDAV Method Probing Pattern",
+  "enabled": true,
+  "priority": 980,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(HTTPMethod == \"TRACE\" | HTTPMethod == \"TRACK\" | HTTPMethod == \"PROPFIND\" | HTTPMethod == \"MKCOL\" | HTTPMethod == \"COPY\" | HTTPMethod == \"MOVE\")",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-020",
+    "category": "web_owasp",
+    "severity": "medium"
+  }
+}

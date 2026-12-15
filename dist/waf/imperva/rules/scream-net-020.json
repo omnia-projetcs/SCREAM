@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-020: Enterprise ERP & SAP NetWeaver Web Endpoint Probing",
+  "enabled": true,
+  "priority": 670,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/(?:ctc/servlet/com\\\\.sap\\\\.ctc\\\\.util\\\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\\\.com/|sap/bc/webdynpro/)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-020",
+    "category": "network_exploits",
+    "severity": "high"
+  }
+}

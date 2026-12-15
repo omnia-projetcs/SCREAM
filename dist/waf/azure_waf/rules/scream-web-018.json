@@ -1,0 +1,53 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMWEB018Cond1",
+      "priority": 960,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\(",
+            "(?i)(?:and|or|;)\\s*sleep\\s*\\(\\s*[0-9]+"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB018Cond2",
+      "priority": 961,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\("
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    }
+  ]
+}

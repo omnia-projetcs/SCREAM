@@ -1,0 +1,25 @@
+id: SCREAM-WEB-022
+title: CSV & Spreadsheet Formula Injection Pattern
+category: web_owasp
+severity: medium
+status: experimental
+description: Detects spreadsheet command or hyperlink formula prefixes submitted inside HTTP request bodies targeting back-office CSV exports.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?i)[\"']\\s*[=+@-](?:cmd\\||hyperlink\\(|importxml\\(|webservice\\()"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Pair WAF visibility with server-side CSV export escaping to avoid blocking benign spreadsheet documentation text.
+ai_training:
+  intent_label: csv_formula_injection
+  detection_rationale: Formula prefixes invoking cmd or remote fetch functions in form fields attempt client-side execution when admins open CSV exports.
+  benign_counterexample_note: Spreadsheet training forums or finance helpdesks discussing Excel formulas in plain text.

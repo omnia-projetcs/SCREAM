@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-019",
+  "description": "SCREAM-NET-019: Exposed Web Remote Desktop, VNC & Web-SSH Gateway Probing",
+  "enabled": true,
+  "action": "managed_challenge",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:guacamole/api/tokens|rdweb/pages/|novnc/vnc\\\\.html|wetty/|shellinabox/)\")"
+}

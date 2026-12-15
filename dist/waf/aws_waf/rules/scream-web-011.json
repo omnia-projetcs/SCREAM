@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-011-insecure_deserialization",
-  "Priority": 740,
+  "Priority": 890,
   "Action": {
     "Count": {}
   },

@@ -1,0 +1,42 @@
+id: SCREAM-CVE-018
+title: CMS Form Render Array Property Injection Pattern (Drupalgeddon Class)
+category: cve
+severity: critical
+status: stable
+description: Detects Drupal form API render-array callback keys injected via HTTP query parameters or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2018-7600
+  exploitdb_id: EDB-44449
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: contains
+      values:
+        - "#post_render"
+        - "#lazy_builder"
+        - "#pre_render"
+        - "#access_callback"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "#post_render"
+        - "#lazy_builder"
+        - "#pre_render"
+        - "#access_callback"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Safe to enforce in block mode; browser form submissions never supply internal Drupal render-array hash keys.
+ai_training:
+  intent_label: cve_drupal_render_array_injection
+  detection_rationale: Internal render-array callback properties in untrusted inputs indicate remote form-API code execution probing.
+  benign_counterexample_note: Drupal developer documentation portals discussing form API internals inside editorial content.

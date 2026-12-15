@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-010: Autonomous Multi-Vector API Mutation Probing Rate Limit",
   "enabled": true,
-  "priority": 370,
+  "priority": 450,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "(HTTPMethod == \"POST\" | HTTPMethod == \"PUT\" | HTTPMethod == \"PATCH\") & (URL starts-with \"/api/\" | URL starts-with \"/v1/\" | URL starts-with \"/v2/\") & (User-Agent contains \"go-http-client\" | User-Agent contains \"python-\" | User-Agent contains \"curl/\" | User-Agent contains \"headlesschrome\" | User-Agent contains \"playwright\")",
   "metadata": {

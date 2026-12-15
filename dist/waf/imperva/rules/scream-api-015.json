@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-015: HTTP Parameter Pollution Duplicate Sensitive Key Pattern",
+  "enabled": true,
+  "priority": 150,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "QueryString matches \"(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\\\1=\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-015",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "Name": "SCREAM-API-015-http_parameter_pollution",
+  "Priority": 150,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1=",
+      "FieldToMatch": {
+        "QueryString": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-015"
+  }
+}

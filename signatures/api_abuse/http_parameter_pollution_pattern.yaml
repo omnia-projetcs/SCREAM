@@ -1,0 +1,27 @@
+id: SCREAM-API-015
+title: HTTP Parameter Pollution Duplicate Sensitive Key Pattern
+category: api_abuse
+severity: medium
+status: experimental
+description: Detects duplicate security-sensitive parameter names within a single HTTP query string aimed at exploiting proxy-vs-backend parser differentials.
+taxonomy:
+  mitre_tactics:
+    - Defense Evasion
+    - Initial Access
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1="
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Audit endpoints that intentionally accept repeated filter keys like ?id=1&id=2 for multi-select search before blocking.
+ai_training:
+  intent_label: http_parameter_pollution
+  detection_rationale: Repeating sensitive parameters such as amount, account, or role in one query string probes for parser-precedence bypasses.
+  benign_counterexample_note: Multi-select catalog search APIs accepting repeated id parameters for bulk item comparison.

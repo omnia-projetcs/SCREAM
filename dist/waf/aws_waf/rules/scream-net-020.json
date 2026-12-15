@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-020-edb_sap_erp_probing",
+  "Priority": 670,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)^/(?:ctc/servlet/com\\.sap\\.ctc\\.util\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\.com/|sap/bc/webdynpro/)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-020"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET020",
+  "priority": 670,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:ctc/servlet/com\\.sap\\.ctc\\.util\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\.com/|sap/bc/webdynpro/)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

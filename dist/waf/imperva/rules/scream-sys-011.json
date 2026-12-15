@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-SYS-011: Sensitive Archive Download Correlated With Host Database Dump",
+  "enabled": true,
+  "priority": 780,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\\\.(?:sql\\\\.gz|dump|bak|tar\\\\.gz|7z)$\"",
+  "metadata": {
+    "scream_id": "SCREAM-SYS-011",
+    "category": "system_correlated",
+    "severity": "critical"
+  }
+}

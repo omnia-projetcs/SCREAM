@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-014-exposed_db_admin_probe",
-  "Priority": 520,
+  "Priority": 610,
   "Action": {
     "Block": {}
   },

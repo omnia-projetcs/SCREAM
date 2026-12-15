@@ -1,0 +1,28 @@
+{
+  "Name": "SCREAM-WEB-022-csv_formula_injection",
+  "Priority": 1000,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)[\"']\\s*[=+@-](?:cmd\\||hyperlink\\(|importxml\\(|webservice\\()",
+      "FieldToMatch": {
+        "Body": {
+          "OversizeHandling": "CONTINUE"
+        }
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "NONE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-022"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-010: GitLab & DevOps Unauthenticated Upload & Runner Probing",
   "enabled": true,
-  "priority": 480,
+  "priority": 570,
   "action": "RULE_ACTION_ALERT",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:uploads/user|api/v4/runners)(?:/|$)\"",
   "metadata": {

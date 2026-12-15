@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-014: API Mass Assignment Privileged Attribute Tampering Pattern",
+  "enabled": true,
+  "priority": 140,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "(HTTPMethod == \"POST\" | HTTPMethod == \"PUT\" | HTTPMethod == \"PATCH\") & (RequestBody matches \"(?i)\\\"(?:is_admin|isadmin|superuser)\\\"\\\\s*:\\\\s*true\" | RequestBody matches \"(?i)\\\"role\\\"\\\\s*:\\\\s*\\\"(?:superadmin|root|system_admin)\\\"\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-014",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

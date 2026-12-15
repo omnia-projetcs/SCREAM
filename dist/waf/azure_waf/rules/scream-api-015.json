@@ -1,0 +1,24 @@
+{
+  "name": "SCREAMAPI015",
+  "priority": 150,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1="
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

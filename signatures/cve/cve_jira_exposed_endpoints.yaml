@@ -1,0 +1,30 @@
+id: SCREAM-CVE-016
+title: Issue Tracker Exposed Admin & User Enumeration Probing (Jira Class)
+category: cve
+severity: high
+status: stable
+description: Detects external HTTP requests targeting Jira ContactAdministrators template routes and unauthenticated user enumeration endpoints.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Discovery
+  cve: CVE-2019-11581
+  exploitdb_id: EDB-47163
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:secure/contactadministrators!default\\.jspa|secure/viewuserhover\\.jspa|rest/api/2/user/picker)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Restrict self-hosted Jira administration and user-picker APIs to authenticated corporate sessions.
+ai_training:
+  intent_label: cve_jira_endpoint_probing
+  detection_rationale: External requests to ContactAdministrators or user/picker endpoints indicate template injection or account harvesting probes.
+  benign_counterexample_note: Authenticated enterprise employees using internal Jira autocomplete mentions over corporate VPN.

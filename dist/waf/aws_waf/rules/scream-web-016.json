@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-016-xpath_injection",
-  "Priority": 790,
+  "Priority": 940,
   "Action": {
     "Block": {}
   },

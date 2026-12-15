@@ -42,7 +42,7 @@ class TestScreamValidation(unittest.TestCase):
                 "network_exploits",
             },
         )
-        self.assertGreaterEqual(len(sigs), 80)
+        self.assertGreaterEqual(len(sigs), 100)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -191,6 +191,11 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         self.assertIn("SCREAM-CVE-015", result.signature_counts)
         self.assertIn("SCREAM-API-012", result.signature_counts)
         self.assertIn("SCREAM-LLM-011", result.signature_counts)
+        # Wave 6 detections (MCP tool probe, HTTP tunnel pivot, API mass assignment)
+        self.assertIn("SCREAM-LLM-012", result.signature_counts)
+        self.assertIn("SCREAM-NET-018", result.signature_counts)
+        self.assertIn("SCREAM-SYS-010", result.signature_counts)
+        self.assertIn("SCREAM-API-014", result.signature_counts)
 
         report_html = generate_html_report(result)
         self.assertIn("<!DOCTYPE html>", report_html)

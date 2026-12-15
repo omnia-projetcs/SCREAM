@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-021",
+  "description": "SCREAM-WEB-021: Suspicious CORS Origin Header Probing Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.headers[\"origin\"][0] eq \"null\") or (http.request.headers[\"origin\"][0] matches \"(?i)^(?:file://|https?://[^/]*@)\")"
+}

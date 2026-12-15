@@ -1,0 +1,33 @@
+id: SCREAM-SYS-010
+title: Web-Proxy Tunnel Upgrade Correlated With Internal Pivot Traffic
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects suspicious web-tunneling HTTP headers or upgrade requests correlated with anomalous outbound host connections to internal administration ports.
+taxonomy:
+  mitre_tactics:
+    - Lateral Movement
+    - Command and Control
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: X-CMD
+      operator: equals
+      values:
+        - "CONNECT"
+    - field: header
+      header_name: X-TARGET
+      operator: regex
+      values:
+        - "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"
+  system_correlation:
+    signal_summary: Correlate HTTP proxy-tunnel directives with host network telemetry showing unexpected outbound TCP sessions from web workers to internal SSH, RDP, or SMB ports.
+    correlation_window_seconds: 60
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Block tunneling control headers at the edge and restrict east-west egress from DMZ web servers.
+ai_training:
+  intent_label: reverse_tunnel_pivot_correlated
+  detection_rationale: Pairing HTTP proxy-tunnel control headers with internal administrative port connections confirms active DMZ-to-internal pivoting.
+  benign_counterexample_note: Dedicated enterprise bastion proxies explicitly authorized to broker administrative sessions.

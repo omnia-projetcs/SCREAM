@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-016-exposed_vault_registry_probe",
-  "Priority": 540,
+  "Priority": 630,
   "Action": {
     "Block": {}
   },

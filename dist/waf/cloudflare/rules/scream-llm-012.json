@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-012",
+  "description": "SCREAM-LLM-012: Exposed MCP Server Unauthenticated Tool Execution Probing",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:mcp|sse|api/mcp)(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"method\\\"\\\\s*:\\\\s*\\\"(?:tools/call|tools/list|resources/read)\\\"\")"
+}

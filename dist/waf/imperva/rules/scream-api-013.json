@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-013: Spoofed Loopback IP Forwarding Header Evasion Pattern",
+  "enabled": true,
+  "priority": 130,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "((HeaderName == \"X-Forwarded-For\" & HeaderValue contains \"127.0.0.1\") | (HeaderName == \"X-Forwarded-For\" & HeaderValue contains \"0.0.0.0\") | (HeaderName == \"X-Forwarded-For\" & HeaderValue contains \"localhost\")) | ((HeaderName == \"X-Real-IP\" & HeaderValue == \"127.0.0.1\") | (HeaderName == \"X-Real-IP\" & HeaderValue == \"0.0.0.0\")) | (HeaderName == \"X-Client-IP\" & HeaderValue == \"127.0.0.1\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-013",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

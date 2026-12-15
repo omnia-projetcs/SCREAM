@@ -1,0 +1,31 @@
+id: SCREAM-WEB-021
+title: Suspicious CORS Origin Header Probing Pattern
+category: web_owasp
+severity: medium
+status: stable
+description: Detects HTTP requests presenting null, file-scheme, or credential-bearing Origin headers used to probe permissive CORS configurations.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Collection
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: Origin
+      operator: equals
+      values:
+        - "null"
+    - field: header
+      header_name: Origin
+      operator: regex
+      values:
+        - "(?i)^(?:file://|https?://[^/]*@)"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Deploy in count mode first because sandboxed iframes or local redirect flows occasionally emit Origin null legitimately.
+ai_training:
+  intent_label: cors_origin_probing
+  detection_rationale: Supplying Origin null or authority-manipulated origins tests whether APIs reflect untrusted origins with credentials enabled.
+  benign_counterexample_note: Sandboxed HTML iframes or privacy-preserving redirects sending Origin null on public non-sensitive resources.

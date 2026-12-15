@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-017: Post-Exploitation C2 & Offensive Framework HTTP Fingerprint",
+  "enabled": true,
+  "priority": 640,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(User-Agent contains \"meterpreter\" | User-Agent contains \"cobaltstrike\" | User-Agent contains \"sliver\" | User-Agent contains \"empire\" | User-Agent contains \"havoc\" | User-Agent contains \"mythic\") | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
+  "metadata": {
+    "scream_id": "SCREAM-NET-017",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-012: Cloud & Container Worm Exposed Orchestrator API Probing",
   "enabled": true,
-  "priority": 500,
+  "priority": 590,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL matches \"(?i)^/(?:v1\\\\.[0-9]+/)?containers/(?:create|json)(?:/|$)\" | URL matches \"(?i)^/ws/v1/cluster/apps/new-application(?:/|$)\" | URL matches \"(?i)^/api/v1/namespaces/default/pods(?:/|$)\")",
   "metadata": {

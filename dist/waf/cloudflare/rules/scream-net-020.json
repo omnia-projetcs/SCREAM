@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-020",
+  "description": "SCREAM-NET-020: Enterprise ERP & SAP NetWeaver Web Endpoint Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ctc/servlet/com\\\\.sap\\\\.ctc\\\\.util\\\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\\\.com/|sap/bc/webdynpro/)\")"
+}

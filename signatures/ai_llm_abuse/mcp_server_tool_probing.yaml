@@ -1,0 +1,35 @@
+id: SCREAM-LLM-012
+title: Exposed MCP Server Unauthenticated Tool Execution Probing
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects external HTTP POST requests invoking Model Context Protocol (MCP) JSON-RPC tool-execution or resource-read methods on exposed agent endpoints.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Discovery
+  owasp: Excessive Agency
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:mcp|sse|api/mcp)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"method\"\\s*:\\s*\"(?:tools/call|tools/list|resources/read)\""
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Enforce OAuth/mTLS authentication on public MCP endpoints and allowlist authorized enterprise AI agent orchestrators.
+ai_training:
+  intent_label: mcp_unauthenticated_tool_probe
+  detection_rationale: Direct JSON-RPC tools/call or resources/read probes on exposed MCP endpoints target unauthorized server-side tool execution.
+  benign_counterexample_note: Authenticated enterprise IDE or agent clients invoking authorized MCP servers with valid bearer tokens.

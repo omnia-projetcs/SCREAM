@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-009-cloud_imds_iam_correlated",
-  "Priority": 630,
+  "Priority": 760,
   "Action": {
     "Block": {}
   },

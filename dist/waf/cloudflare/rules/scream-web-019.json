@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-019",
+  "description": "SCREAM-WEB-019: Server-Side Includes (SSI) & Edge Side Includes (ESI) Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.query) matches \"(?i)<!--\\\\s*#(?:exec|include|echo|config)\\\\b\") or (url_decode(http.request.uri.query) matches \"(?i)<esi:(?:include|assign|vars)\\\\b\")) or ((url_decode(http.request.body.raw) matches \"(?i)<!--\\\\s*#(?:exec|include)\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)<esi:include\\\\b\"))"
+}

@@ -1541,8 +1541,273 @@
       }
     },
     {
-      "Name": "SCREAM-CVE-001-cve_jndi_lookup",
+      "Name": "SCREAM-API-013-ip_spoofing_header_evasion",
       "Priority": 130,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "127.0.0.1",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-forwarded-for"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "0.0.0.0",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-forwarded-for"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "localhost",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-forwarded-for"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "127.0.0.1",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-real-ip"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "0.0.0.0",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-real-ip"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "127.0.0.1",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "x-client-ip"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-API-013"
+      }
+    },
+    {
+      "Name": "SCREAM-API-014-api_mass_assignment",
+      "Priority": 140,
+      "Action": {
+        "Count": {}
+      },
+      "Statement": {
+        "AndStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "POST",
+                      "FieldToMatch": {
+                        "Method": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "PUT",
+                      "FieldToMatch": {
+                        "Method": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "PATCH",
+                      "FieldToMatch": {
+                        "Method": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)\"(?:is_admin|isadmin|superuser)\"\\s*:\\s*true",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)\"role\"\\s*:\\s*\"(?:superadmin|root|system_admin)\"",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-API-014"
+      }
+    },
+    {
+      "Name": "SCREAM-API-015-http_parameter_pollution",
+      "Priority": 150,
+      "Action": {
+        "Count": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)(?:^|&)(id|role|user|account|amount)=[^&]*&.*(?:^|&)\\1=",
+          "FieldToMatch": {
+            "QueryString": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-API-015"
+      }
+    },
+    {
+      "Name": "SCREAM-CVE-001-cve_jndi_lookup",
+      "Priority": 160,
       "Action": {
         "Block": {}
       },
@@ -1621,7 +1886,7 @@
     },
     {
       "Name": "SCREAM-CVE-002-cve_classloader_binding",
-      "Priority": 140,
+      "Priority": 170,
       "Action": {
         "Block": {}
       },
@@ -1679,7 +1944,7 @@
     },
     {
       "Name": "SCREAM-CVE-003-exposed_actuator_endpoint",
-      "Priority": 150,
+      "Priority": 180,
       "Action": {
         "Block": {}
       },
@@ -1709,7 +1974,7 @@
     },
     {
       "Name": "SCREAM-CVE-004-cve_ognl_injection",
-      "Priority": 160,
+      "Priority": 190,
       "Action": {
         "Block": {}
       },
@@ -1755,7 +2020,7 @@
     },
     {
       "Name": "SCREAM-CVE-005-middleware_routing_bypass",
-      "Priority": 170,
+      "Priority": 200,
       "Action": {
         "Block": {}
       },
@@ -1824,7 +2089,7 @@
     },
     {
       "Name": "SCREAM-CVE-006-edge_cms_probing",
-      "Priority": 180,
+      "Priority": 210,
       "Action": {
         "Block": {}
       },
@@ -1854,7 +2119,7 @@
     },
     {
       "Name": "SCREAM-CVE-007-cve_mft_isapi_probing",
-      "Priority": 190,
+      "Priority": 220,
       "Action": {
         "Block": {}
       },
@@ -1884,7 +2149,7 @@
     },
     {
       "Name": "SCREAM-CVE-008-cve_struts_content_type_ognl",
-      "Priority": 200,
+      "Priority": 230,
       "Action": {
         "Block": {}
       },
@@ -1912,7 +2177,7 @@
     },
     {
       "Name": "SCREAM-CVE-009-cve_exchange_proxyshell_probe",
-      "Priority": 210,
+      "Priority": 240,
       "Action": {
         "Block": {}
       },
@@ -2016,7 +2281,7 @@
     },
     {
       "Name": "SCREAM-CVE-010-cve_f5_icontrol_bypass",
-      "Priority": 220,
+      "Priority": 250,
       "Action": {
         "Block": {}
       },
@@ -2092,7 +2357,7 @@
     },
     {
       "Name": "SCREAM-CVE-011-cve_confluence_setup_bypass",
-      "Priority": 230,
+      "Priority": 260,
       "Action": {
         "Block": {}
       },
@@ -2122,7 +2387,7 @@
     },
     {
       "Name": "SCREAM-CVE-012-k8s_etcd_control_plane_probe",
-      "Priority": 240,
+      "Priority": 270,
       "Action": {
         "Block": {}
       },
@@ -2152,7 +2417,7 @@
     },
     {
       "Name": "SCREAM-CVE-013-cve_cisco_ios_xe_probe",
-      "Priority": 250,
+      "Priority": 280,
       "Action": {
         "Block": {}
       },
@@ -2178,7 +2443,7 @@
     },
     {
       "Name": "SCREAM-CVE-014-cve_vcenter_upload_probe",
-      "Priority": 260,
+      "Priority": 290,
       "Action": {
         "Block": {}
       },
@@ -2208,7 +2473,7 @@
     },
     {
       "Name": "SCREAM-CVE-015-cve_grafana_plugin_traversal",
-      "Priority": 270,
+      "Priority": 300,
       "Action": {
         "Block": {}
       },
@@ -2254,8 +2519,357 @@
       }
     },
     {
+      "Name": "SCREAM-CVE-016-cve_jira_endpoint_probing",
+      "Priority": 310,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)^/(?:secure/contactadministrators!default\\.jspa|secure/viewuserhover\\.jspa|rest/api/2/user/picker)(?:/|$)",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            },
+            {
+              "Priority": 1,
+              "Type": "LOWERCASE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-CVE-016"
+      }
+    },
+    {
+      "Name": "SCREAM-CVE-017-cve_pulse_vpn_file_read",
+      "Priority": 320,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)/dana-na/.*\\.\\./.*dana/",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)/dana/html5acc/guacamole/",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-CVE-017"
+      }
+    },
+    {
+      "Name": "SCREAM-CVE-018-cve_drupal_render_array_injection",
+      "Priority": 330,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#post_render",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#lazy_builder",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#pre_render",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#access_callback",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#post_render",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#lazy_builder",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#pre_render",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "#access_callback",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-CVE-018"
+      }
+    },
+    {
+      "Name": "SCREAM-CVE-019-cve_activemq_jolokia_probe",
+      "Priority": 340,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)^/(?:api/jolokia|admin/xml/queues\\.jsp|fileserver)(?:/|$)",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            },
+            {
+              "Priority": 1,
+              "Type": "LOWERCASE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-CVE-019"
+      }
+    },
+    {
+      "Name": "SCREAM-CVE-020-cve_fortios_admin_bypass",
+      "Priority": 350,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)^/api/v2/cmdb/system/admin(?:/|$)",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  },
+                  {
+                    "Priority": 1,
+                    "Type": "LOWERCASE"
+                  }
+                ]
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "Report Runner",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "user-agent"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-CVE-020"
+      }
+    },
+    {
       "Name": "SCREAM-LLM-001-llm_prompt_injection",
-      "Priority": 280,
+      "Priority": 360,
       "Action": {
         "Count": {}
       },
@@ -2303,7 +2917,7 @@
     },
     {
       "Name": "SCREAM-LLM-002-llm_system_prompt_extraction",
-      "Priority": 290,
+      "Priority": 370,
       "Action": {
         "Count": {}
       },
@@ -2351,7 +2965,7 @@
     },
     {
       "Name": "SCREAM-LLM-003-llm_unbounded_consumption",
-      "Priority": 300,
+      "Priority": 380,
       "Action": {
         "Block": {}
       },
@@ -2442,7 +3056,7 @@
     },
     {
       "Name": "SCREAM-LLM-004-ai_crawler_bot",
-      "Priority": 310,
+      "Priority": 390,
       "Action": {
         "Count": {}
       },
@@ -2647,7 +3261,7 @@
     },
     {
       "Name": "SCREAM-LLM-005-ai_agent_headless_scan",
-      "Priority": 320,
+      "Priority": 400,
       "Action": {
         "Challenge": {}
       },
@@ -2824,7 +3438,7 @@
     },
     {
       "Name": "SCREAM-LLM-006-ai_autonomous_recon_sweep",
-      "Priority": 330,
+      "Priority": 410,
       "Action": {
         "Block": {}
       },
@@ -2954,7 +3568,7 @@
     },
     {
       "Name": "SCREAM-LLM-007-agentic_offensive_ai_framework",
-      "Priority": 340,
+      "Priority": 420,
       "Action": {
         "Block": {}
       },
@@ -3146,7 +3760,7 @@
     },
     {
       "Name": "SCREAM-LLM-008-agentic_worker_recon_burst",
-      "Priority": 350,
+      "Priority": 430,
       "Action": {
         "Block": {}
       },
@@ -3390,7 +4004,7 @@
     },
     {
       "Name": "SCREAM-LLM-009-agentic_console_exposure",
-      "Priority": 360,
+      "Priority": 440,
       "Action": {
         "Block": {}
       },
@@ -3484,7 +4098,7 @@
     },
     {
       "Name": "SCREAM-LLM-010-agentic_api_mutation_loop",
-      "Priority": 370,
+      "Priority": 450,
       "Action": {
         "Block": {}
       },
@@ -3702,7 +4316,7 @@
     },
     {
       "Name": "SCREAM-LLM-011-llm_delimiter_tool_hijack",
-      "Priority": 380,
+      "Priority": 460,
       "Action": {
         "Count": {}
       },
@@ -3824,8 +4438,71 @@
       }
     },
     {
+      "Name": "SCREAM-LLM-012-mcp_unauthenticated_tool_probe",
+      "Priority": 470,
+      "Action": {
+        "Count": {}
+      },
+      "Statement": {
+        "AndStatement": {
+          "Statements": [
+            {
+              "ByteMatchStatement": {
+                "SearchString": "POST",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)^/(?:mcp|sse|api/mcp)(?:/|$)",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)\"method\"\\s*:\\s*\"(?:tools/call|tools/list|resources/read)\"",
+                "FieldToMatch": {
+                  "Body": {
+                    "OversizeHandling": "CONTINUE"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-LLM-012"
+      }
+    },
+    {
       "Name": "SCREAM-NET-001-edb_apache_path_traversal",
-      "Priority": 390,
+      "Priority": 480,
       "Action": {
         "Block": {}
       },
@@ -3871,7 +4548,7 @@
     },
     {
       "Name": "SCREAM-NET-002-edb_shellshock_cgi",
-      "Priority": 400,
+      "Priority": 490,
       "Action": {
         "Block": {}
       },
@@ -4009,7 +4686,7 @@
     },
     {
       "Name": "SCREAM-NET-003-edb_tomcat_manager_probing",
-      "Priority": 410,
+      "Priority": 500,
       "Action": {
         "Block": {}
       },
@@ -4084,7 +4761,7 @@
     },
     {
       "Name": "SCREAM-NET-004-edb_weblogic_console_bypass",
-      "Priority": 420,
+      "Priority": 510,
       "Action": {
         "Block": {}
       },
@@ -4130,7 +4807,7 @@
     },
     {
       "Name": "SCREAM-NET-005-edb_citrix_netscaler_traversal",
-      "Priority": 430,
+      "Priority": 520,
       "Action": {
         "Block": {}
       },
@@ -4176,7 +4853,7 @@
     },
     {
       "Name": "SCREAM-NET-006-edb_iot_router_remote_probe",
-      "Priority": 440,
+      "Priority": 530,
       "Action": {
         "Block": {}
       },
@@ -4206,7 +4883,7 @@
     },
     {
       "Name": "SCREAM-NET-007-edb_jenkins_cli_probing",
-      "Priority": 450,
+      "Priority": 540,
       "Action": {
         "Block": {}
       },
@@ -4257,7 +4934,7 @@
     },
     {
       "Name": "SCREAM-NET-008-edb_edge_vpn_gateway_probe",
-      "Priority": 460,
+      "Priority": 550,
       "Action": {
         "Block": {}
       },
@@ -4309,7 +4986,7 @@
     },
     {
       "Name": "SCREAM-NET-009-edb_php_cgi_arg_injection",
-      "Priority": 470,
+      "Priority": 560,
       "Action": {
         "Block": {}
       },
@@ -4355,7 +5032,7 @@
     },
     {
       "Name": "SCREAM-NET-010-edb_devops_remote_api_probe",
-      "Priority": 480,
+      "Priority": 570,
       "Action": {
         "Count": {}
       },
@@ -4406,7 +5083,7 @@
     },
     {
       "Name": "SCREAM-NET-011-iot_worm_propagation_probe",
-      "Priority": 490,
+      "Priority": 580,
       "Action": {
         "Block": {}
       },
@@ -4436,7 +5113,7 @@
     },
     {
       "Name": "SCREAM-NET-012-cloud_container_worm_probe",
-      "Priority": 500,
+      "Priority": 590,
       "Action": {
         "Block": {}
       },
@@ -4508,7 +5185,7 @@
     },
     {
       "Name": "SCREAM-NET-013-legacy_web_worm_probe",
-      "Priority": 510,
+      "Priority": 600,
       "Action": {
         "Block": {}
       },
@@ -4538,7 +5215,7 @@
     },
     {
       "Name": "SCREAM-NET-014-exposed_db_admin_probe",
-      "Priority": 520,
+      "Priority": 610,
       "Action": {
         "Block": {}
       },
@@ -4568,7 +5245,7 @@
     },
     {
       "Name": "SCREAM-NET-015-http_remote_stager_command",
-      "Priority": 530,
+      "Priority": 620,
       "Action": {
         "Block": {}
       },
@@ -4616,7 +5293,7 @@
     },
     {
       "Name": "SCREAM-NET-016-exposed_vault_registry_probe",
-      "Priority": 540,
+      "Priority": 630,
       "Action": {
         "Block": {}
       },
@@ -4645,8 +5322,321 @@
       }
     },
     {
+      "Name": "SCREAM-NET-017-c2_framework_http_fingerprint",
+      "Priority": 640,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "meterpreter",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "cobaltstrike",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "sliver",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "empire",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "havoc",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "mythic",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "user-agent"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "LOWERCASE"
+                        }
+                      ],
+                      "PositionalConstraint": "CONTAINS"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "chisel",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "sec-websocket-protocol"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "LOWERCASE"
+                  }
+                ],
+                "PositionalConstraint": "CONTAINS"
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-NET-017"
+      }
+    },
+    {
+      "Name": "SCREAM-NET-018-http_reverse_tunnel_proxy",
+      "Priority": 650,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "CONNECT",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-cmd"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "DISCONNECT",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-cmd"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "READ",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-cmd"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  },
+                  {
+                    "ByteMatchStatement": {
+                      "SearchString": "FORWARD",
+                      "FieldToMatch": {
+                        "SingleHeader": {
+                          "Name": "x-cmd"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "NONE"
+                        }
+                      ],
+                      "PositionalConstraint": "EXACTLY"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)/(?:tunnel|regeorg|neoregeorg)\\.(?:php|jsp|jspx|aspx|ashx)$",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  },
+                  {
+                    "Priority": 1,
+                    "Type": "LOWERCASE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-NET-018"
+      }
+    },
+    {
+      "Name": "SCREAM-NET-019-exposed_web_remote_access_probe",
+      "Priority": 660,
+      "Action": {
+        "Challenge": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)^/(?:guacamole/api/tokens|rdweb/pages/|novnc/vnc\\.html|wetty/|shellinabox/)",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            },
+            {
+              "Priority": 1,
+              "Type": "LOWERCASE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-NET-019"
+      }
+    },
+    {
+      "Name": "SCREAM-NET-020-edb_sap_erp_probing",
+      "Priority": 670,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)^/(?:ctc/servlet/com\\.sap\\.ctc\\.util\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\.com/|sap/bc/webdynpro/)",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            },
+            {
+              "Priority": 1,
+              "Type": "LOWERCASE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-NET-020"
+      }
+    },
+    {
       "Name": "SCREAM-SYS-001-system_webshell_activity",
-      "Priority": 550,
+      "Priority": 680,
       "Action": {
         "Block": {}
       },
@@ -4697,7 +5687,7 @@
     },
     {
       "Name": "SCREAM-SYS-002-command_injection_correlated",
-      "Priority": 560,
+      "Priority": 690,
       "Action": {
         "Block": {}
       },
@@ -4753,7 +5743,7 @@
     },
     {
       "Name": "SCREAM-SYS-003-malicious_upload_correlated",
-      "Priority": 570,
+      "Priority": 700,
       "Action": {
         "Block": {}
       },
@@ -4816,7 +5806,7 @@
     },
     {
       "Name": "SCREAM-SYS-004-ssrf_internal_correlated",
-      "Priority": 580,
+      "Priority": 710,
       "Action": {
         "Block": {}
       },
@@ -4864,7 +5854,7 @@
     },
     {
       "Name": "SCREAM-SYS-005-admin_api_privilege_correlated",
-      "Priority": 590,
+      "Priority": 720,
       "Action": {
         "Count": {}
       },
@@ -4911,7 +5901,7 @@
     },
     {
       "Name": "SCREAM-SYS-006-http_exfiltration_correlated",
-      "Priority": 600,
+      "Priority": 730,
       "Action": {
         "Count": {}
       },
@@ -4959,7 +5949,7 @@
     },
     {
       "Name": "SCREAM-SYS-007-agentic_offensive_host_correlated",
-      "Priority": 610,
+      "Priority": 740,
       "Action": {
         "Challenge": {}
       },
@@ -5069,7 +6059,7 @@
     },
     {
       "Name": "SCREAM-SYS-008-network_worm_lateral_correlated",
-      "Priority": 620,
+      "Priority": 750,
       "Action": {
         "Block": {}
       },
@@ -5106,7 +6096,7 @@
     },
     {
       "Name": "SCREAM-SYS-009-cloud_imds_iam_correlated",
-      "Priority": 630,
+      "Priority": 760,
       "Action": {
         "Block": {}
       },
@@ -5200,8 +6190,110 @@
       }
     },
     {
+      "Name": "SCREAM-SYS-010-reverse_tunnel_pivot_correlated",
+      "Priority": 770,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "ByteMatchStatement": {
+                "SearchString": "CONNECT",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "x-cmd"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "x-target"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-SYS-010"
+      }
+    },
+    {
+      "Name": "SCREAM-SYS-011-db_dump_exfiltration_correlated",
+      "Priority": 780,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "AndStatement": {
+          "Statements": [
+            {
+              "ByteMatchStatement": {
+                "SearchString": "GET",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  },
+                  {
+                    "Priority": 1,
+                    "Type": "LOWERCASE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-SYS-011"
+      }
+    },
+    {
       "Name": "SCREAM-WEB-001-sql_injection",
-      "Priority": 640,
+      "Priority": 790,
       "Action": {
         "Block": {}
       },
@@ -5257,7 +6349,7 @@
     },
     {
       "Name": "SCREAM-WEB-002-xss",
-      "Priority": 650,
+      "Priority": 800,
       "Action": {
         "Block": {}
       },
@@ -5337,7 +6429,7 @@
     },
     {
       "Name": "SCREAM-WEB-003-path_traversal",
-      "Priority": 660,
+      "Priority": 810,
       "Action": {
         "Block": {}
       },
@@ -5427,7 +6519,7 @@
     },
     {
       "Name": "SCREAM-WEB-004-ssrf",
-      "Priority": 670,
+      "Priority": 820,
       "Action": {
         "Block": {}
       },
@@ -5537,7 +6629,7 @@
     },
     {
       "Name": "SCREAM-WEB-005-nosql_injection",
-      "Priority": 680,
+      "Priority": 830,
       "Action": {
         "Block": {}
       },
@@ -5585,7 +6677,7 @@
     },
     {
       "Name": "SCREAM-WEB-006-ssti",
-      "Priority": 690,
+      "Priority": 840,
       "Action": {
         "Block": {}
       },
@@ -5653,7 +6745,7 @@
     },
     {
       "Name": "SCREAM-WEB-007-xxe",
-      "Priority": 700,
+      "Priority": 850,
       "Action": {
         "Block": {}
       },
@@ -5703,7 +6795,7 @@
     },
     {
       "Name": "SCREAM-WEB-008-prototype_pollution",
-      "Priority": 710,
+      "Priority": 860,
       "Action": {
         "Block": {}
       },
@@ -5824,7 +6916,7 @@
     },
     {
       "Name": "SCREAM-WEB-009-crlf_header_injection",
-      "Priority": 720,
+      "Priority": 870,
       "Action": {
         "Block": {}
       },
@@ -5870,7 +6962,7 @@
     },
     {
       "Name": "SCREAM-WEB-010-sensitive_file_exposure",
-      "Priority": 730,
+      "Priority": 880,
       "Action": {
         "Block": {}
       },
@@ -5924,7 +7016,7 @@
     },
     {
       "Name": "SCREAM-WEB-011-insecure_deserialization",
-      "Priority": 740,
+      "Priority": 890,
       "Action": {
         "Count": {}
       },
@@ -5999,7 +7091,7 @@
     },
     {
       "Name": "SCREAM-WEB-012-ldap_injection",
-      "Priority": 750,
+      "Priority": 900,
       "Action": {
         "Block": {}
       },
@@ -6079,7 +7171,7 @@
     },
     {
       "Name": "SCREAM-WEB-013-open_redirect",
-      "Priority": 760,
+      "Priority": 910,
       "Action": {
         "Count": {}
       },
@@ -6105,7 +7197,7 @@
     },
     {
       "Name": "SCREAM-WEB-014-http_request_smuggling",
-      "Priority": 770,
+      "Priority": 920,
       "Action": {
         "Block": {}
       },
@@ -6155,7 +7247,7 @@
     },
     {
       "Name": "SCREAM-WEB-015-host_header_cache_poisoning",
-      "Priority": 780,
+      "Priority": 930,
       "Action": {
         "Block": {}
       },
@@ -6205,7 +7297,7 @@
     },
     {
       "Name": "SCREAM-WEB-016-xpath_injection",
-      "Priority": 790,
+      "Priority": 940,
       "Action": {
         "Block": {}
       },
@@ -6253,7 +7345,7 @@
     },
     {
       "Name": "SCREAM-WEB-017-php_wrapper_rfi",
-      "Priority": 800,
+      "Priority": 950,
       "Action": {
         "Block": {}
       },
@@ -6437,6 +7529,367 @@
         "SampledRequestsEnabled": true,
         "CloudWatchMetricsEnabled": true,
         "MetricName": "SCREAM-WEB-017"
+      }
+    },
+    {
+      "Name": "SCREAM-WEB-018-sqli_blind_time_based",
+      "Priority": 960,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\(",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)(?:and|or|;)\\s*sleep\\s*\\(\\s*[0-9]+",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)\\b(?:pg_sleep|waitfor\\s+delay|benchmark|extractvalue|updatexml)\\s*\\(",
+                "FieldToMatch": {
+                  "Body": {
+                    "OversizeHandling": "CONTINUE"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "URL_DECODE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-WEB-018"
+      }
+    },
+    {
+      "Name": "SCREAM-WEB-019-ssi_esi_injection",
+      "Priority": 970,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)<!--\\s*#(?:exec|include|echo|config)\\b",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "HTML_ENTITY_DECODE"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)<esi:(?:include|assign|vars)\\b",
+                      "FieldToMatch": {
+                        "QueryString": {}
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "HTML_ENTITY_DECODE"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "OrStatement": {
+                "Statements": [
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)<!--\\s*#(?:exec|include)\\b",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "HTML_ENTITY_DECODE"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "RegexMatchStatement": {
+                      "RegexString": "(?i)<esi:include\\b",
+                      "FieldToMatch": {
+                        "Body": {
+                          "OversizeHandling": "CONTINUE"
+                        }
+                      },
+                      "TextTransformations": [
+                        {
+                          "Priority": 0,
+                          "Type": "URL_DECODE"
+                        },
+                        {
+                          "Priority": 1,
+                          "Type": "HTML_ENTITY_DECODE"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-WEB-019"
+      }
+    },
+    {
+      "Name": "SCREAM-WEB-020-dangerous_http_webdav_method",
+      "Priority": 980,
+      "Action": {
+        "Block": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "ByteMatchStatement": {
+                "SearchString": "TRACE",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "TRACK",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "PROPFIND",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "MKCOL",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "COPY",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "ByteMatchStatement": {
+                "SearchString": "MOVE",
+                "FieldToMatch": {
+                  "Method": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-WEB-020"
+      }
+    },
+    {
+      "Name": "SCREAM-WEB-021-cors_origin_probing",
+      "Priority": 990,
+      "Action": {
+        "Count": {}
+      },
+      "Statement": {
+        "OrStatement": {
+          "Statements": [
+            {
+              "ByteMatchStatement": {
+                "SearchString": "null",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "origin"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "EXACTLY"
+              }
+            },
+            {
+              "RegexMatchStatement": {
+                "RegexString": "(?i)^(?:file://|https?://[^/]*@)",
+                "FieldToMatch": {
+                  "SingleHeader": {
+                    "Name": "origin"
+                  }
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-WEB-021"
+      }
+    },
+    {
+      "Name": "SCREAM-WEB-022-csv_formula_injection",
+      "Priority": 1000,
+      "Action": {
+        "Count": {}
+      },
+      "Statement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)[\"']\\s*[=+@-](?:cmd\\||hyperlink\\(|importxml\\(|webservice\\()",
+          "FieldToMatch": {
+            "Body": {
+              "OversizeHandling": "CONTINUE"
+            }
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "NONE"
+            }
+          ]
+        }
+      },
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "SCREAM-WEB-022"
       }
     }
   ]

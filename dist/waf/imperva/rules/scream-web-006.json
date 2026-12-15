@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-006: Server-Side Template Injection Expression Pattern",
   "enabled": true,
-  "priority": 690,
+  "priority": 840,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\" | QueryString matches \"\\\\$\\\\{[^}]{0,40}(?:T\\\\(|Runtime|ProcessBuilder)\") | RequestBody matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\"",
   "metadata": {

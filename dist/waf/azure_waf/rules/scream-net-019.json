@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET019",
+  "priority": 660,
+  "ruleType": "MatchRule",
+  "action": "JSChallenge",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:guacamole/api/tokens|rdweb/pages/|novnc/vnc\\.html|wetty/|shellinabox/)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

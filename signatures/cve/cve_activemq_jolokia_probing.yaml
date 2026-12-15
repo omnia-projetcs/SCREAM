@@ -1,0 +1,29 @@
+id: SCREAM-CVE-019
+title: Message Broker Jolokia & Admin Console External Probing (ActiveMQ Class)
+category: cve
+severity: high
+status: stable
+description: Detects external HTTP probing targeting exposed Apache ActiveMQ Jolokia JMX bridges, queue consoles, and legacy fileserver paths.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2023-46604
+  port: 8161
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/jolokia|admin/xml/queues\\.jsp|fileserver)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Message broker management consoles and Jolokia endpoints must remain strictly isolated from public ingress.
+ai_training:
+  intent_label: cve_activemq_jolokia_probe
+  detection_rationale: External probes to Jolokia JMX HTTP bridges or ActiveMQ admin paths target remote MBean execution and queue tampering.
+  benign_counterexample_note: Internal observability agents polling broker metrics inside a private VPC management subnet.

@@ -1,0 +1,37 @@
+id: SCREAM-WEB-019
+title: Server-Side Includes (SSI) & Edge Side Includes (ESI) Injection Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects SSI command/include comments and ESI markup tags inside HTTP query parameters or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)<!--\\s*#(?:exec|include|echo|config)\\b"
+        - "(?i)<esi:(?:include|assign|vars)\\b"
+      transforms:
+        - url_decode
+        - html_entity_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)<!--\\s*#(?:exec|include)\\b"
+        - "(?i)<esi:include\\b"
+      transforms:
+        - url_decode
+        - html_entity_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Safe to enforce in block mode; untrusted client payloads should never contain SSI or ESI surrogate directives.
+ai_training:
+  intent_label: ssi_esi_injection
+  detection_rationale: Embedded SSI or ESI tags attempt to trigger server-side file inclusion, command execution, or edge-cache SSRF.
+  benign_counterexample_note: Internal CDN template repositories managed exclusively by platform engineering teams.

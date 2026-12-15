@@ -1,0 +1,34 @@
+id: SCREAM-SYS-011
+title: Sensitive Archive Download Correlated With Host Database Dump
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects external HTTP downloads of database dump or compressed archive files correlated with recent host database-export utility execution.
+taxonomy:
+  mitre_tactics:
+    - Collection
+    - Exfiltration
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/(?:db|data|prod|site|archive|export)[a-z0-9_-]*\\.(?:sql\\.gz|dump|bak|tar\\.gz|7z)$"
+      transforms:
+        - url_decode
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate external HTTP archive downloads from web roots with recent host process telemetry showing database dump utilities writing to web-accessible paths.
+    correlation_window_seconds: 300
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Never store database exports under web-served directories; exclude dedicated signed object-storage download domains if needed.
+ai_training:
+  intent_label: db_dump_exfiltration_correlated
+  detection_rationale: External GET downloads of database archives following host dump-tool execution indicate active data staging and exfiltration.
+  benign_counterexample_note: Authorized backup portals serving encrypted customer exports through authenticated pre-signed URLs.

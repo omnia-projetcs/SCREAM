@@ -1,6 +1,6 @@
 {
   "name": "SCREAMSYS005",
-  "priority": 590,
+  "priority": 720,
   "ruleType": "MatchRule",
   "action": "Log",
   "state": "Enabled",

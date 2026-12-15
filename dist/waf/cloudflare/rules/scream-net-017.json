@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-017",
+  "description": "SCREAM-NET-017: Post-Exploitation C2 & Offensive Framework HTTP Fingerprint",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(http.user_agent) contains \"meterpreter\") or (lower(http.user_agent) contains \"cobaltstrike\") or (lower(http.user_agent) contains \"sliver\") or (lower(http.user_agent) contains \"empire\") or (lower(http.user_agent) contains \"havoc\") or (lower(http.user_agent) contains \"mythic\")) or (lower(http.request.headers[\"sec-websocket-protocol\"][0]) contains \"chisel\")"
+}

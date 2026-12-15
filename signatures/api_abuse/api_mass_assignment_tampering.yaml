@@ -1,0 +1,32 @@
+id: SCREAM-API-014
+title: API Mass Assignment Privileged Attribute Tampering Pattern
+category: api_abuse
+severity: high
+status: experimental
+description: Detects untrusted JSON request bodies supplying privileged role or administrator boolean fields during account registration or profile updates.
+taxonomy:
+  mitre_tactics:
+    - Privilege Escalation
+    - Initial Access
+  owasp: Broken Object Property Level Authorization
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+        - "PUT"
+        - "PATCH"
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"(?:is_admin|isadmin|superuser)\"\\s*:\\s*true"
+        - "(?i)\"role\"\\s*:\\s*\"(?:superadmin|root|system_admin)\""
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Scope exclusions to authenticated internal IAM administration endpoints and enforce strict server-side DTO allowlists.
+ai_training:
+  intent_label: api_mass_assignment
+  detection_rationale: Injecting is_admin=true or superadmin roles in public API payloads indicates attempted mass-assignment privilege escalation.
+  benign_counterexample_note: Authorized enterprise admin consoles creating or updating staff accounts on dedicated admin routes.

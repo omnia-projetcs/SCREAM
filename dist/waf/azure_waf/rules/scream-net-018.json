@@ -1,0 +1,55 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMNET018Cond1",
+      "priority": 650,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-CMD"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "CONNECT",
+            "DISCONNECT",
+            "READ",
+            "FORWARD"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET018Cond2",
+      "priority": 651,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)/(?:tunnel|regeorg|neoregeorg)\\.(?:php|jsp|jspx|aspx|ashx)$"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

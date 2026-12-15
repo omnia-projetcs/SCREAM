@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-018",
+  "description": "SCREAM-WEB-018: SQL Injection Time-Based & Stacked Query Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((url_decode(http.request.uri.query) matches \"(?i)\\\\b(?:pg_sleep|waitfor\\\\s+delay|benchmark|extractvalue|updatexml)\\\\s*\\\\(\") or (url_decode(http.request.uri.query) matches \"(?i)(?:and|or|;)\\\\s*sleep\\\\s*\\\\(\\\\s*[0-9]+\")) or (url_decode(http.request.body.raw) matches \"(?i)\\\\b(?:pg_sleep|waitfor\\\\s+delay|benchmark|extractvalue|updatexml)\\\\s*\\\\(\")"
+}

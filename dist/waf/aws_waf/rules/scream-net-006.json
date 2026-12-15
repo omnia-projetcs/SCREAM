@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-006-edb_iot_router_remote_probe",
-  "Priority": 440,
+  "Priority": 530,
   "Action": {
     "Block": {}
   },

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-009-agentic_console_exposure",
-  "Priority": 360,
+  "Priority": 440,
   "Action": {
     "Block": {}
   },
