@@ -1,6 +1,6 @@
 {
   "name": "SCREAMSYS007",
-  "priority": 880,
+  "priority": 1020,
   "ruleType": "MatchRule",
   "action": "JSChallenge",
   "state": "Enabled",

@@ -43,7 +43,7 @@ class TestScreamValidation(unittest.TestCase):
                 "network_exploits",
             },
         )
-        self.assertGreaterEqual(len(sigs), 120)
+        self.assertGreaterEqual(len(sigs), 140)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -233,11 +233,20 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         self.assertIn("SCREAM-LLM-014", result.signature_counts)
         self.assertIn("SCREAM-LLM-013", result.signature_counts)
         self.assertIn("SCREAM-API-017", result.signature_counts)
+        # Specificity deduplication suppresses generic SCREAM-WEB-003 when specific CVEs match
+        self.assertEqual(result.signature_counts.get("SCREAM-WEB-003"), 1)
+        self.assertEqual(len(result.findings), len(result.triggered_signatures))
+
+        # With deduplicate_generic=False, raw overlapping generic alerts remain visible
+        raw_res = scan_log_file(DEMO_LOG, self.signatures, deduplicate_generic=False)
+        self.assertGreater(len(raw_res.findings), len(result.findings))
 
         report_html = generate_html_report(result)
         self.assertIn("<!DOCTYPE html>", report_html)
         self.assertIn("SCREAM-WEB-001", report_html)
         self.assertIn("SCREAM-LLM-001", report_html)
+        self.assertIn("timeline-svg", report_html)
+        self.assertIn("exportCsvBtn", report_html)
         # Ensure raw XSS-like log content is safely escaped
         self.assertNotIn("<script>test", report_html)
 
@@ -267,8 +276,28 @@ class TestScannerAndHtmlReport(unittest.TestCase):
                 0,
             )
             data = json.loads(json_out.read_text(encoding="utf-8"))
-            self.assertEqual(data["parsed_entries"], 32)
-            self.assertGreaterEqual(data["total_findings"], 36)
+            self.assertEqual(data["parsed_entries"], 34)
+            self.assertEqual(data["total_findings"], 35)
+
+    def test_scan_w3c_iis_extended_log_format(self) -> None:
+        w3c_log = "\n".join(
+            [
+                "#Software: Microsoft Internet Information Services 10.0",
+                "#Version: 1.0",
+                "#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query c-ip cs(User-Agent) sc-status",
+                "2026-12-15 09:00:01 10.0.0.5 GET / - 192.0.2.10 Mozilla/5.0 200",
+                "2026-12-15 09:00:12 10.0.0.5 GET /app service=page/SetupCompleted 203.0.113.44 curl/8.4.0 403",
+                "2026-12-15 09:00:19 10.0.0.5 GET /swagger url=https://untrusted.example/spec.yaml 203.0.113.44 Mozilla/5.0 403",
+            ]
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "u_ex261215.log"
+            p.write_text(w3c_log, encoding="utf-8")
+            result = scan_log_file(p, self.signatures)
+            self.assertEqual(result.parsed_entries, 3)
+            self.assertEqual(result.unparsed_lines, 0)
+            self.assertIn("SCREAM-CVE-028", result.signature_counts)
+            self.assertIn("SCREAM-API-020", result.signature_counts)
 
     def test_allowlist_suppresses_exempted_ips_uris_and_signatures(self) -> None:
         allowlist = ScanAllowlist(
@@ -340,6 +369,7 @@ class TestJsonlExporterAndCli(unittest.TestCase):
             report_out = tmp_path / "report.html"
 
             self.assertEqual(main(["validate"]), 0)
+            self.assertEqual(main(["verify-coverage"]), 0)
             self.assertEqual(main(["benchmark"]), 0)
             self.assertEqual(main(["build", "--waf", "all", "--out", str(waf_out)]), 0)
             self.assertEqual(

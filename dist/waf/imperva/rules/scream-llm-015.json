@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-015: AI Model Weights & Fine-Tuning Artifact Theft Probing",
+  "enabled": true,
+  "priority": 670,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)/(?:[a-z0-9_.-]+\\\\.(?:gguf|safetensors|onnx|ckpt)|adapter_model\\\\.(?:bin|safetensors)|pytorch_model\\\\.bin)$\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-015",
+    "category": "ai_llm_abuse",
+    "severity": "high"
+  }
+}

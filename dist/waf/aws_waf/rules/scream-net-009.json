@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-009-edb_php_cgi_arg_injection",
-  "Priority": 660,
+  "Priority": 770,
   "Action": {
     "Block": {}
   },

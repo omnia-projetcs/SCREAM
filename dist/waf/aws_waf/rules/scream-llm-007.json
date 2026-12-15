@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-007-agentic_offensive_ai_framework",
-  "Priority": 500,
+  "Priority": 590,
   "Action": {
     "Block": {}
   },

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-021-exposed_key_backup_probe",
-  "Priority": 780,
+  "Priority": 890,
   "Action": {
     "Block": {}
   },

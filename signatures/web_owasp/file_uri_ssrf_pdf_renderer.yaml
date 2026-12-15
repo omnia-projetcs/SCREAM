@@ -1,0 +1,33 @@
+id: SCREAM-WEB-028
+title: Local File URI Scheme Injection (PDF & Headless Renderer SSRF)
+category: web_owasp
+severity: high
+status: stable
+description: Detects file:// local filesystem URI references targeting sensitive system paths inside HTTP query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Server-Side Request Forgery
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)file:///(?:etc/|proc/|var/|windows/|c:/)"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)file:///(?:etc/|proc/|var/|windows/|c:/)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Safe to enforce in block mode; web clients have no legitimate reason to submit server local file:///etc/ or file:///c:/ URIs.
+ai_training:
+  intent_label: file_uri_renderer_ssrf
+  detection_rationale: Local file:// URIs submitted in HTML or JSON inputs target headless browsers and PDF generators for local file disclosure.
+  benign_counterexample_note: Developer support tickets referencing local workstation file paths inside authenticated helpdesk forms.

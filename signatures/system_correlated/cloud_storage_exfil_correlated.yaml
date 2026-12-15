@@ -1,0 +1,37 @@
+id: SCREAM-SYS-014
+title: Cloud Storage Proxy Enumeration Correlated With Bulk Object Reads
+category: system_correlated
+severity: high
+status: experimental
+description: Detects high-frequency automated requests targeting cloud storage download proxies correlated with bulk cloud object-read audit spikes.
+taxonomy:
+  mitre_tactics:
+    - Collection
+    - Exfiltration
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:storage|buckets|s3|blob)/[^/]+/"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 150
+    window_seconds: 300
+    scope: ip
+  system_correlation:
+    signal_summary: Correlate elevated HTTP storage-proxy GET bursts with cloud storage audit telemetry showing anomalous GetObject or ListBucket spikes from application service accounts.
+    correlation_window_seconds: 180
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Calibrate rate thresholds for media-heavy gallery pages or CDN origin pulls using dedicated allowlisted egress IPs.
+ai_training:
+  intent_label: cloud_storage_bulk_exfil_correlated
+  detection_rationale: Rapid GET sweeps over storage-proxy paths paired with backend object-read spikes indicate automated cloud data harvesting.
+  benign_counterexample_note: Authorized CDN edge caches hydrating public static image buckets from known origin-shield IPs.

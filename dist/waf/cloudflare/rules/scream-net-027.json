@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-027",
+  "description": "SCREAM-NET-027: Exposed Task Orchestrator API Probing (Airflow / Nomad / Flower)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/v1/dags|api/experimental/dags|v1/jobs|flower/api/workers)(?:/|$)\")"
+}

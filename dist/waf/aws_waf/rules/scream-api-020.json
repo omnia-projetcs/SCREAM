@@ -1,0 +1,46 @@
+{
+  "Name": "SCREAM-API-020-swagger_external_spec_injection",
+  "Priority": 200,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)/(?:swagger|api-docs|docs)(?:/|$)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:^|&)(?:url|configurl)=https?://",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-020"
+  }
+}

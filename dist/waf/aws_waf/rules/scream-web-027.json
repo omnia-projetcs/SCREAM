@@ -1,0 +1,48 @@
+{
+  "Name": "SCREAM-WEB-027-java_freemarker_velocity_ssti",
+  "Priority": 1370,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-027"
+  }
+}

@@ -1,0 +1,31 @@
+id: SCREAM-LLM-016
+title: AI Coding Agent Sandbox Escape & Secret Dump Prompt Pattern
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects prompts targeting exposed AI agent or chat endpoints attempting to extract environment secrets or host credentials from execution sandboxes.
+taxonomy:
+  mitre_tactics:
+    - Credential Access
+    - Execution
+  owasp: Excessive Agency
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:v1|api)/(?:chat|completions|assistants|agent|llm)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:print\\s+os\\.environ|read\\s+/proc/self/environ|cat\\s+/etc/shadow|dump\\s+(?:all\\s+)?(?:env\\s+vars|api\\s+keys))"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Pair WAF logging with strict container sandbox isolation and least-privilege secret scoping inside AI code-execution tools.
+ai_training:
+  intent_label: llm_agent_sandbox_escape
+  detection_rationale: Prompts instructing an AI execution agent to read /proc/self/environ or print os.environ seek runtime secrets and API tokens.
+  benign_counterexample_note: Developers asking a general Q&A coding assistant how environment variables work in Python without tool execution.

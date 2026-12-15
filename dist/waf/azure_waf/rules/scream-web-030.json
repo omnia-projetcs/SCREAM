@@ -1,0 +1,23 @@
+{
+  "name": "SCREAMWEB030",
+  "priority": 1400,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?:\\{\\s*\"[^\"]{1,24}\"\\s*:\\s*){12,}",
+        "(?:\\[\\s*){20,}"
+      ],
+      "transforms": []
+    }
+  ]
+}

@@ -115,6 +115,56 @@ def _render_category_bars(result: ScanResult) -> str:
     return "".join(rows)
 
 
+def _render_timeline_svg(result: ScanResult) -> str:
+    """Render a compact chronological SVG bar chart of detections grouped by minute."""
+    buckets: dict[str, int] = {}
+    for f in result.findings:
+        if f.timestamp is None:
+            continue
+        label = f.timestamp.strftime("%H:%M")
+        buckets[label] = buckets.get(label, 0) + 1
+
+    if not buckets:
+        return '<p class="empty-note">No timestamped findings available for timeline view.</p>'
+
+    items = sorted(buckets.items())[-16:]
+    max_val = max(v for _, v in items)
+    width = 520
+    height = 112
+    pad_x = 12
+    pad_bottom = 22
+    usable_h = height - pad_bottom - 14
+    col_w = (width - 2 * pad_x) / max(1, len(items))
+    bar_w = max(8.0, min(28.0, col_w * 0.62))
+
+    bars: list[str] = []
+    for idx, (label, count) in enumerate(items):
+        bar_h = max(4.0, (count / max_val) * usable_h)
+        x = pad_x + idx * col_w + (col_w - bar_w) / 2
+        y = height - pad_bottom - bar_h
+        tx = x + bar_w / 2
+        show_lbl = len(items) <= 10 or idx % 2 == 0 or idx == len(items) - 1
+        bars.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" '
+            f'rx="3" fill="var(--accent)"><title>{_esc(label)} UTC: {count} finding(s)</title></rect>'
+            f'<text x="{tx:.1f}" y="{y - 4:.1f}" text-anchor="middle" class="tl-val">{count}</text>'
+            + (
+                f'<text x="{tx:.1f}" y="{height - 6}" text-anchor="middle" class="tl-lbl">{_esc(label)}</text>'
+                if show_lbl
+                else ""
+            )
+        )
+
+    return (
+        f'<svg class="timeline-svg" viewBox="0 0 {width} {height}" role="img" '
+        'aria-label="Chronological distribution of detections">'
+        f'<line x1="{pad_x}" y1="{height - pad_bottom}" x2="{width - pad_x}" '
+        f'y2="{height - pad_bottom}" stroke="var(--border)" stroke-width="1"/>'
+        + "".join(bars)
+        + "</svg>"
+    )
+
+
 def _render_top_ips(result: ScanResult) -> str:
     if not result.top_source_ips:
         return '<p class="empty-note">No suspicious source IP addresses identified.</p>'
@@ -194,7 +244,7 @@ def _render_finding_row(idx: int, finding: Finding) -> str:
     status_txt = str(finding.status_code) if finding.status_code is not None else "-"
 
     return f"""
-    <details class="finding-item" data-severity="{_esc(sev)}" data-category="{_esc(sig.category)}" data-ip="{_esc(finding.client_ip)}" data-search="{_esc(search_blob)}">
+    <details class="finding-item" data-severity="{_esc(sev)}" data-category="{_esc(sig.category)}" data-ip="{_esc(finding.client_ip)}" data-id="{_esc(sig.id)}" data-title="{_esc(sig.title)}" data-method="{_esc(finding.method)}" data-uri="{_esc(target_display)}" data-ts="{_esc(finding.timestamp_raw)}" data-line="{finding.line_number}" data-search="{_esc(search_blob)}">
       <summary class="finding-summary">
         <span class="sev-badge sev-{_esc(sev)}">{_esc(sev_label)}</span>
         <span class="finding-main">
@@ -546,6 +596,10 @@ def generate_html_report(result: ScanResult) -> str:
     .ip-bar-wrap {{ flex: 1; height: 6px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; }}
     .ip-bar {{ display: block; height: 100%; background: var(--sev-high); border-radius: 999px; }}
     .ip-count {{ width: 32px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }}
+    .timeline-card {{ margin-bottom: 24px; }}
+    .timeline-svg {{ width: 100%; height: 112px; display: block; }}
+    .tl-val {{ font-size: 10px; font-weight: 600; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }}
+    .tl-lbl {{ font-size: 10px; fill: var(--text-secondary); font-family: var(--font-mono); }}
 
     /* Section headings */
     .section-header {{
@@ -748,6 +802,11 @@ def generate_html_report(result: ScanResult) -> str:
       <rect x="4" y="9" width="16" height="8" rx="2"/>
       <path d="M6 14h12v7H6z"/>
     </symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"/>
+      <path d="M7 10l5 5 5-5"/>
+      <path d="M4 19h16"/>
+    </symbol>
     <symbol id="ic-contrast" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9"/>
       <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/>
@@ -774,6 +833,10 @@ def generate_html_report(result: ScanResult) -> str:
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme">
           <svg class="icon" aria-hidden="true"><use href="#ic-contrast"/></svg>
           <span>Theme</span>
+        </button>
+        <button type="button" class="icon-btn" id="exportCsvBtn" aria-label="Export visible findings as CSV">
+          <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+          <span>Export CSV</span>
         </button>
         <button type="button" class="icon-btn" id="printBtn" aria-label="Print or export to PDF">
           <svg class="icon" aria-hidden="true"><use href="#ic-print"/></svg>
@@ -821,6 +884,11 @@ def generate_html_report(result: ScanResult) -> str:
         <h2 class="panel-title">Top Source IPs (click to filter)</h2>
         {_render_top_ips(result)}
       </div>
+    </section>
+
+    <section class="panel-card timeline-card" aria-label="Detection timeline">
+      <h2 class="panel-title">Detection Timeline (UTC)</h2>
+      {_render_timeline_svg(result)}
     </section>
 
     <section aria-labelledby="sec-findings">
@@ -879,6 +947,34 @@ def generate_html_report(result: ScanResult) -> str:
         root.setAttribute("data-theme", dark ? "light" : "dark");
       }});
       document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {{
+        const visibleItems = Array.from(document.querySelectorAll(".finding-item")).filter((el) => !el.hidden);
+        const headers = ["line", "timestamp", "severity", "category", "signature_id", "title", "client_ip", "method", "uri"];
+        const escCsv = (v) => `"${{String(v || "").replace(/"/g, '""')}}"`;
+        const rows = [headers.join(",")];
+        for (const el of visibleItems) {{
+          rows.push([
+            el.dataset.line,
+            el.dataset.ts,
+            el.dataset.severity,
+            el.dataset.category,
+            el.dataset.id,
+            el.dataset.title,
+            el.dataset.ip,
+            el.dataset.method,
+            el.dataset.uri,
+          ].map(escCsv).join(","));
+        }}
+        const blob = new Blob([rows.join("\\n") + "\\n"], {{ type: "text/csv;charset=utf-8;" }});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "scream_findings.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }});
 
       // Interactive finding filters
       const items = Array.from(document.querySelectorAll(".finding-item"));

@@ -1,0 +1,33 @@
+id: SCREAM-WEB-027
+title: Java Freemarker & Velocity Server-Side Template Injection Pattern
+category: web_owasp
+severity: critical
+status: stable
+description: Detects Freemarker utility execution directives and Apache Velocity reflection syntax inside HTTP query parameters or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Untrusted user inputs should never contain Freemarker Execute utility or Velocity Class.forName directives.
+ai_training:
+  intent_label: java_freemarker_velocity_ssti
+  detection_rationale: Freemarker Execute calls and Velocity reflection directives inside HTTP fields indicate server-side template code execution attempts.
+  benign_counterexample_note: Authenticated internal documentation portals discussing Java template security hardening.

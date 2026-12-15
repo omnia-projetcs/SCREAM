@@ -9,7 +9,7 @@ taxonomy:
     - Lateral Movement
     - Command and Control
 detection:
-  logic: any
+  logic: all
   conditions:
     - field: header
       header_name: X-CMD
@@ -20,7 +20,7 @@ detection:
       header_name: X-TARGET
       operator: regex
       values:
-        - "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"
+        - "^(?:10\\.|192\\.168\\.|172\\.(?:1[6-9]|2[0-9]|3[0-1])\\.)[0-9]{1,3}\\.[0-9]{1,3}"
   system_correlation:
     signal_summary: Correlate HTTP proxy-tunnel directives with host network telemetry showing unexpected outbound TCP sessions from web workers to internal SSH, RDP, or SMB ports.
     correlation_window_seconds: 60

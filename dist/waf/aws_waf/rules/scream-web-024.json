@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-024-unsafe_yaml_pickle_deserialization",
-  "Priority": 1180,
+  "Priority": 1340,
   "Action": {
     "Block": {}
   },

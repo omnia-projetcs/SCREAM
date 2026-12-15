@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)",
   "enabled": true,
-  "priority": 500,
+  "priority": 590,
   "action": "RULE_ACTION_BLOCK",
   "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|scopeweaver|antifox|pentagi|hexstrike|cyberstrikeai|pentestgpt|cairn-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
   "metadata": {

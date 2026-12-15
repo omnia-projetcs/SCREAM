@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-006: AI-Assisted Autonomous Recon Endpoint Probing Rate Limit",
   "enabled": true,
-  "priority": 490,
+  "priority": 580,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "(URL starts-with \"/.well-known/ai-plugin.json\" | URL starts-with \"/llms.txt\" | URL starts-with \"/llms-full.txt\" | URL starts-with \"/mcp\" | URL starts-with \"/.well-known/mcp\" | URL starts-with \"/openapi.json\" | URL starts-with \"/swagger.json\")",
   "metadata": {

@@ -1,11 +1,11 @@
 {
   "Name": "SCREAM-SYS-010-reverse_tunnel_pivot_correlated",
-  "Priority": 910,
+  "Priority": 1050,
   "Action": {
     "Block": {}
   },
   "Statement": {
-    "OrStatement": {
+    "AndStatement": {
       "Statements": [
         {
           "ByteMatchStatement": {
@@ -26,7 +26,7 @@
         },
         {
           "RegexMatchStatement": {
-            "RegexString": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}",
+            "RegexString": "^(?:10\\.|192\\.168\\.|172\\.(?:1[6-9]|2[0-9]|3[0-1])\\.)[0-9]{1,3}\\.[0-9]{1,3}",
             "FieldToMatch": {
               "SingleHeader": {
                 "Name": "x-target"

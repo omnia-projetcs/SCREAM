@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-010-edb_devops_remote_api_probe",
-  "Priority": 670,
+  "Priority": 780,
   "Action": {
     "Count": {}
   },

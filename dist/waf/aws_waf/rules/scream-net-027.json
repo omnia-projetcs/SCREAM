@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-027-exposed_task_orchestrator_probe",
+  "Priority": 950,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)^/(?:api/v1/dags|api/experimental/dags|v1/jobs|flower/api/workers)(?:/|$)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-027"
+  }
+}

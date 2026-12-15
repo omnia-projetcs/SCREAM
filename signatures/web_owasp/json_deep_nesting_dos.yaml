@@ -1,0 +1,25 @@
+id: SCREAM-WEB-030
+title: Deeply Nested JSON Parser Exhaustion DoS Pattern
+category: web_owasp
+severity: medium
+status: stable
+description: Detects excessively nested JSON object or array delimiter chains inside HTTP request bodies aimed at exhausting backend parser stacks.
+taxonomy:
+  mitre_tactics:
+    - Impact
+  owasp: Unrestricted Resource Consumption
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?:\\{\\s*\"[^\"]{1,24}\"\\s*:\\s*){12,}"
+        - "(?:\\[\\s*){20,}"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate application JSON payloads rarely exceed 12 nested object keys or 20 consecutive nested array brackets.
+ai_training:
+  intent_label: json_deep_nesting_dos
+  detection_rationale: Pathologically nested JSON delimiters inside POST bodies attempt to trigger recursive parser stack overflows and CPU exhaustion.
+  benign_counterexample_note: Specialized AST or visual workflow graph APIs that legitimately serialize deeply nested tree structures.

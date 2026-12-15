@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-021",
+  "description": "SCREAM-API-021: HTTP Method Override Header Abuse Pattern (BFLA Bypass)",
+  "enabled": true,
+  "action": "log",
+  "expression": "((http.request.headers[\"x-http-method-override\"][0] eq \"DELETE\") or (http.request.headers[\"x-http-method-override\"][0] eq \"PUT\") or (http.request.headers[\"x-http-method-override\"][0] eq \"PATCH\")) or ((http.request.headers[\"x-method-override\"][0] eq \"DELETE\") or (http.request.headers[\"x-method-override\"][0] eq \"PUT\") or (http.request.headers[\"x-method-override\"][0] eq \"PATCH\")) or ((http.request.headers[\"x-http-method\"][0] eq \"DELETE\") or (http.request.headers[\"x-http-method\"][0] eq \"PUT\") or (http.request.headers[\"x-http-method\"][0] eq \"PATCH\"))"
+}

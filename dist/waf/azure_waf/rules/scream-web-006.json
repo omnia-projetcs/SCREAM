@@ -2,7 +2,7 @@
   "customRules": [
     {
       "name": "SCREAMWEB006Cond1",
-      "priority": 1000,
+      "priority": 1160,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -27,7 +27,7 @@
     },
     {
       "name": "SCREAMWEB006Cond2",
-      "priority": 1001,
+      "priority": 1161,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",

@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-025: Exposed GitOps & Container Admin API Probing (ArgoCD / Portainer Class)",
+  "enabled": true,
+  "priority": 930,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/api/(?:endpoints/[0-9]+/docker/|stacks/create/standalone/)\" | QueryString contains \"refresh=hard\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-025",
+    "category": "network_exploits",
+    "severity": "high"
+  }
+}

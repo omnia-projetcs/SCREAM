@@ -1,0 +1,29 @@
+id: SCREAM-CVE-031
+title: Remote Support SetupWizard Auth Bypass Probing (ScreenConnect Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests probing ConnectWise ScreenConnect SetupWizard.aspx with trailing path segments for authentication bypass.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2024-1709
+  port: 8040
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/setupwizard\\.aspx(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Block /SetupWizard.aspx unconditionally at the edge once initial server onboarding is complete.
+ai_training:
+  intent_label: cve_screenconnect_setupwizard
+  detection_rationale: External requests reaching /SetupWizard.aspx/ target unauthenticated administrator account creation on remote support servers.
+  benign_counterexample_note: First-time installation of a self-hosted ScreenConnect server inside a private staging network.

@@ -1,0 +1,33 @@
+id: SCREAM-SYS-015
+title: Backup Deletion API Call Correlated With Host Ransomware Activity
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects HTTP DELETE requests targeting backup, snapshot, or recovery vault APIs correlated with anomalous host mass-file modification or shadow-copy deletion.
+taxonomy:
+  mitre_tactics:
+    - Impact
+    - Defense Evasion
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "DELETE"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/v[0-9]+/)?(?:backups|snapshots|recovery-vaults|restore-points)(?:/|$)"
+      transforms:
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate external backup or snapshot DELETE API calls with host endpoint telemetry showing mass file renaming, high entropy writes, or shadow-copy removal.
+    correlation_window_seconds: 300
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Protect backup deletion APIs with MFA, immutable retention locks, and strict administrative IP allowlists.
+ai_training:
+  intent_label: ransomware_backup_delete_correlated
+  detection_rationale: Destructive DELETE requests on backup vaults paired with host mass-encryption signals indicate active ransomware impact staging.
+  benign_counterexample_note: Scheduled backup lifecycle retention jobs executed by authenticated internal automation accounts.

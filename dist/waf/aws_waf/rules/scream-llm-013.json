@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-013-llm_rag_document_poisoning",
-  "Priority": 560,
+  "Priority": 650,
   "Action": {
     "Count": {}
   },

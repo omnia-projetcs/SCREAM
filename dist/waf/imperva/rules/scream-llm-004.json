@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-004: AI Crawler & LLM Dataset Scraping Bot Pattern",
   "enabled": true,
-  "priority": 470,
+  "priority": 560,
   "action": "RULE_ACTION_ALERT",
   "filter": "(User-Agent contains \"gptbot\" | User-Agent contains \"chatgpt-user\" | User-Agent contains \"oai-searchbot\" | User-Agent contains \"claudebot\" | User-Agent contains \"anthropic-ai\" | User-Agent contains \"perplexitybot\" | User-Agent contains \"ccbot\" | User-Agent contains \"bytespider\" | User-Agent contains \"meta-externalagent\" | User-Agent contains \"diffbot\" | User-Agent contains \"amazonbot\")",
   "metadata": {

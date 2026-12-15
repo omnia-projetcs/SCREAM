@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-013-ml_kernel_crypto_correlated",
-  "Priority": 940,
+  "Priority": 1080,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,39 @@
+{
+  "name": "SCREAMSYS014",
+  "priority": 1090,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "GET"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:storage|buckets|s3|blob)/[^/]+/"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 5,
+  "rateLimitThreshold": 150
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-026-websocket_cswsh_origin",
-  "Priority": 1200,
+  "Priority": 1360,
   "Action": {
     "Block": {}
   },

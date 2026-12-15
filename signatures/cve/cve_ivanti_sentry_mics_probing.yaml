@@ -1,0 +1,29 @@
+id: SCREAM-CVE-026
+title: Mobile Device Management API Auth Bypass Probing (Ivanti Sentry Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests targeting exposed Ivanti Sentry / MobileIron MICSLogService administrative interfaces.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2023-38035
+  port: 8443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/mics/services/micslogservice(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Block /mics/services/MICSLogService on public ingress and restrict MDM admin ports strictly to management VLANs.
+ai_training:
+  intent_label: cve_ivanti_sentry_mics_probe
+  detection_rationale: External requests reaching /mics/services/MICSLogService indicate pre-authentication MDM administration bypass probing.
+  benign_counterexample_note: Internal MDM administration consoles operating exclusively over private management networks.

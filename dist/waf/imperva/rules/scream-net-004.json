@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-004: Oracle WebLogic Console Traversal & Auth Bypass Probing",
   "enabled": true,
-  "priority": 610,
+  "priority": 720,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL matches \"(?i)^/console/(?:images|css)/[^?\\\\s]{0,80}\\\\.\\\\./[^?\\\\s]{0,80}console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
   "metadata": {

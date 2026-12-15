@@ -1,0 +1,39 @@
+{
+  "name": "SCREAMAPI020",
+  "priority": 200,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)/(?:swagger|api-docs|docs)(?:/|$)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|&)(?:url|configurl)=https?://"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

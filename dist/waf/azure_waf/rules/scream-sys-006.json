@@ -2,7 +2,7 @@
   "customRules": [
     {
       "name": "SCREAMSYS006Cond1",
-      "priority": 870,
+      "priority": 1010,
       "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",
@@ -26,7 +26,7 @@
     },
     {
       "name": "SCREAMSYS006Cond2",
-      "priority": 871,
+      "priority": 1011,
       "ruleType": "RateLimitRule",
       "action": "Log",
       "state": "Enabled",

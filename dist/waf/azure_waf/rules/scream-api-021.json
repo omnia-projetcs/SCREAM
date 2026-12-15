@@ -1,0 +1,79 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI021Cond1",
+      "priority": 210,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-HTTP-Method-Override"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "DELETE",
+            "PUT",
+            "PATCH"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI021Cond2",
+      "priority": 211,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Method-Override"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "DELETE",
+            "PUT",
+            "PATCH"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI021Cond3",
+      "priority": 212,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-HTTP-Method"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "DELETE",
+            "PUT",
+            "PATCH"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

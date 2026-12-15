@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-027",
+  "description": "SCREAM-WEB-027: Java Freemarker & Velocity Server-Side Template Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:freemarker\\\\.template\\\\.utility\\\\.execute|#set\\\\s*\\\\(\\\\s*\\\\$[a-z0-9_]+\\\\s*=\\\\s*[^)]{0,60}\\\\.class\\\\.forname)\") or (url_decode(http.request.body.raw) matches \"(?i)(?:freemarker\\\\.template\\\\.utility\\\\.execute|#set\\\\s*\\\\(\\\\s*\\\\$[a-z0-9_]+\\\\s*=\\\\s*[^)]{0,60}\\\\.class\\\\.forname)\")"
+}

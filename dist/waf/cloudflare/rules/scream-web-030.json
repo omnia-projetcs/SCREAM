@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-030",
+  "description": "SCREAM-WEB-030: Deeply Nested JSON Parser Exhaustion DoS Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.body.raw matches \"(?:\\\\{\\\\s*\\\"[^\\\"]{1,24}\\\"\\\\s*:\\\\s*){12,}\") or (http.request.body.raw matches \"(?:\\\\[\\\\s*){20,}\"))"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-020: Swagger UI External Spec URL Injection Pattern",
+  "enabled": true,
+  "priority": 200,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)/(?:swagger|api-docs|docs)(?:/|$)\" & QueryString matches \"(?i)(?:^|&)(?:url|configurl)=https?://\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-020",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

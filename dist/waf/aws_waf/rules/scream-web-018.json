@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-018-sqli_blind_time_based",
-  "Priority": 1120,
+  "Priority": 1280,
   "Action": {
     "Block": {}
   },

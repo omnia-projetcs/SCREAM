@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-008: Network Worm Lateral HTTP Sweep Correlated With Host Port Scanning",
   "enabled": true,
-  "priority": 890,
+  "priority": 1030,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "URL matches \"(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\\\.cgi|phpmyadmin|solr/admin|scripts/root\\\\.exe)\"",
   "metadata": {

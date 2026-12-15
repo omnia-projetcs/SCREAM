@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-020-dangerous_http_webdav_method",
-  "Priority": 1140,
+  "Priority": 1300,
   "Action": {
     "Block": {}
   },

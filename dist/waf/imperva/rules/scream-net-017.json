@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-017: Post-Exploitation C2 & Offensive Framework HTTP Fingerprint",
   "enabled": true,
-  "priority": 740,
+  "priority": 850,
   "action": "RULE_ACTION_BLOCK",
   "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:meterpreter|cobaltstrike|sliver-client|powershell-empire|havoc-c2|mythic-agent)(?:$|[-/\\\\s0-9)])\" | (HeaderName == \"Sec-WebSocket-Protocol\" & HeaderValue contains \"chisel\")",
   "metadata": {

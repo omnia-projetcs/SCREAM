@@ -1,50 +1,37 @@
 {
-  "customRules": [
+  "name": "SCREAMSYS010",
+  "priority": 1050,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
     {
-      "name": "SCREAMSYS010Cond1",
-      "priority": 910,
-      "ruleType": "MatchRule",
-      "action": "Block",
-      "state": "Enabled",
-      "matchConditions": [
+      "matchVariables": [
         {
-          "matchVariables": [
-            {
-              "variableName": "RequestHeaders",
-              "selector": "X-CMD"
-            }
-          ],
-          "operator": "Equal",
-          "negationCondition": false,
-          "matchValues": [
-            "CONNECT"
-          ],
-          "transforms": []
+          "variableName": "RequestHeaders",
+          "selector": "X-CMD"
         }
-      ]
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "CONNECT"
+      ],
+      "transforms": []
     },
     {
-      "name": "SCREAMSYS010Cond2",
-      "priority": 911,
-      "ruleType": "MatchRule",
-      "action": "Block",
-      "state": "Enabled",
-      "matchConditions": [
+      "matchVariables": [
         {
-          "matchVariables": [
-            {
-              "variableName": "RequestHeaders",
-              "selector": "X-TARGET"
-            }
-          ],
-          "operator": "Regex",
-          "negationCondition": false,
-          "matchValues": [
-            "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}"
-          ],
-          "transforms": []
+          "variableName": "RequestHeaders",
+          "selector": "X-TARGET"
         }
-      ]
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "^(?:10\\.|192\\.168\\.|172\\.(?:1[6-9]|2[0-9]|3[0-1])\\.)[0-9]{1,3}\\.[0-9]{1,3}"
+      ],
+      "transforms": []
     }
   ]
 }

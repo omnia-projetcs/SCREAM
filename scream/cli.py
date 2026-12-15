@@ -159,6 +159,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         sigs,
         rate_threshold_override=args.rate_threshold,
         allowlist=allowlist,
+        deduplicate_generic=not args.no_dedup,
     )
     out_path = write_html_report(result, Path(args.out))
     print(
@@ -298,6 +299,54 @@ def _cmd_benchmark(args: argparse.Namespace) -> int:
     return 0 if fp_count == 0 else 1
 
 
+def _cmd_verify_coverage(args: argparse.Namespace) -> int:
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    vendors = list_vendors()
+    compiled_total = 0
+    for vendor in vendors:
+        compiler = get_compiler(vendor)
+        for idx, sig in enumerate(sigs):
+            compiler.render(sig, priority=(idx + 1) * 10)
+            compiled_total += 1
+
+    # Detect exact duplicate single-condition primitives across logic=any signatures
+    primitive_owners: dict[tuple[str, str, str, str], list[str]] = {}
+    for sig in sigs:
+        if sig.detection.logic != "any" or sig.detection.rate_limit is not None:
+            continue
+        for cond in sig.detection.conditions:
+            for val in cond.values:
+                key = (cond.field, cond.header_name or "", cond.operator, val.lower())
+                primitive_owners.setdefault(key, []).append(sig.id)
+
+    overlaps = {k: v for k, v in primitive_owners.items() if len(set(v)) > 1}
+    cat_counts: dict[str, int] = {}
+    for sig in sigs:
+        cat_counts[sig.category] = cat_counts.get(sig.category, 0) + 1
+
+    print("=== SCREAM Catalog Coverage & Integrity Report ===")
+    print(f"Total validated signatures: {len(sigs)}")
+    print(f"Compiled WAF rules verified: {compiled_total} ({len(sigs)} x {len(vendors)} WAFs)")
+    print("Distribution by family:")
+    for cat in sorted(cat_counts):
+        print(f"  - {cat:<20}: {cat_counts[cat]}")
+    if overlaps:
+        print(f"Exact primitive overlaps detected: {len(overlaps)}")
+        for (fld, hdr, op, val), owners in sorted(overlaps.items()):
+            print(f"  [WARN] {fld}:{hdr} {op} {val!r} -> {', '.join(sorted(set(owners)))}")
+    else:
+        print("Exact primitive overlaps detected: 0 (clean)")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="scream",
@@ -402,6 +451,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional JSON output path for SIEM/SOAR machine-readable findings.",
     )
+    p_scan.add_argument(
+        "--no-dedup",
+        action="store_true",
+        help="Disable generic-vs-specific alert deduplication on the same log line.",
+    )
     p_scan.set_defaults(func=_cmd_scan)
 
     p_fp = sub.add_parser(
@@ -474,6 +528,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to the benign hard-negative JSONL log.",
     )
     p_bench.set_defaults(func=_cmd_benchmark)
+
+    p_cov = sub.add_parser(
+        "verify-coverage",
+        help="Verify all signatures compile across all 5 WAFs and audit for primitive overlaps.",
+    )
+    p_cov.set_defaults(func=_cmd_verify_coverage)
 
     return parser
 

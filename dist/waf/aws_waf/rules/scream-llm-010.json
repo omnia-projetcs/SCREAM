@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-010-agentic_api_mutation_loop",
-  "Priority": 530,
+  "Priority": 620,
   "Action": {
     "Block": {}
   },

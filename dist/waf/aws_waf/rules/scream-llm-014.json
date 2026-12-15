@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-014-exposed_ollama_llm_probe",
-  "Priority": 570,
+  "Priority": 660,
   "Action": {
     "Block": {}
   },

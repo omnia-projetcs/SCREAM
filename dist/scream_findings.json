@@ -1,29 +1,29 @@
 {
   "source": "samples/demo_access.log",
-  "scanned_at": "2026-12-15T03:11:03.398414+00:00",
-  "signatures_loaded": 120,
-  "total_lines": 32,
-  "parsed_entries": 32,
+  "scanned_at": "2026-12-15T03:18:04.305177+00:00",
+  "signatures_loaded": 140,
+  "total_lines": 34,
+  "parsed_entries": 34,
   "unparsed_lines": 0,
-  "total_findings": 36,
+  "total_findings": 35,
   "severity_counts": {
-    "critical": 10,
-    "high": 20,
+    "critical": 11,
+    "high": 18,
     "medium": 4,
     "low": 2
   },
   "category_counts": {
-    "web_owasp": 8,
+    "web_owasp": 5,
     "api_abuse": 7,
-    "cve": 4,
+    "cve": 5,
     "system_correlated": 3,
-    "ai_llm_abuse": 9,
+    "ai_llm_abuse": 10,
     "network_exploits": 5
   },
   "signature_counts": {
     "SCREAM-WEB-001": 1,
     "SCREAM-WEB-002": 1,
-    "SCREAM-WEB-003": 4,
+    "SCREAM-WEB-003": 1,
     "SCREAM-API-002": 1,
     "SCREAM-WEB-010": 1,
     "SCREAM-CVE-003": 1,
@@ -53,13 +53,11 @@
     "SCREAM-API-014": 1,
     "SCREAM-LLM-014": 1,
     "SCREAM-LLM-013": 1,
-    "SCREAM-API-017": 1
+    "SCREAM-API-017": 1,
+    "SCREAM-LLM-015": 1,
+    "SCREAM-CVE-028": 1
   },
   "top_source_ips": [
-    {
-      "ip": "203.0.113.60",
-      "count": 4
-    },
     {
       "ip": "198.51.100.24",
       "count": 3
@@ -73,7 +71,7 @@
       "count": 3
     },
     {
-      "ip": "203.0.113.165",
+      "ip": "203.0.113.60",
       "count": 2
     },
     {
@@ -94,6 +92,10 @@
     },
     {
       "ip": "203.0.113.88",
+      "count": 1
+    },
+    {
+      "ip": "198.51.100.73",
       "count": 1
     }
   ],
@@ -435,30 +437,6 @@
       ]
     },
     {
-      "signature_id": "SCREAM-WEB-003",
-      "title": "Path Traversal Directory Escape Pattern",
-      "category": "web_owasp",
-      "severity": "high",
-      "recommended_action": "block",
-      "line_number": 15,
-      "timestamp": "14/Dec/2026:19:06:40 +0000",
-      "client_ip": "203.0.113.60",
-      "method": "GET",
-      "uri": "/cgi-bin/%2e%2e%2fcheck",
-      "query": "",
-      "status_code": 403,
-      "user_agent": "curl/8.4.0",
-      "rate_count": null,
-      "matched_conditions": [
-        {
-          "field": "uri",
-          "operator": "contains",
-          "pattern": "../",
-          "excerpt": "/cgi-bin/%2e%2e%2fcheck"
-        }
-      ]
-    },
-    {
       "signature_id": "SCREAM-NET-005",
       "title": "Citrix ADC / NetScaler Gateway Directory Traversal Probing",
       "category": "network_exploits",
@@ -478,30 +456,6 @@
           "field": "uri",
           "operator": "regex",
           "pattern": "(?i)/vpn/\\.\\./vpns/",
-          "excerpt": "/vpn/../vpns/portal/scripts/probe.pl"
-        }
-      ]
-    },
-    {
-      "signature_id": "SCREAM-WEB-003",
-      "title": "Path Traversal Directory Escape Pattern",
-      "category": "web_owasp",
-      "severity": "high",
-      "recommended_action": "block",
-      "line_number": 16,
-      "timestamp": "14/Dec/2026:19:06:48 +0000",
-      "client_ip": "203.0.113.60",
-      "method": "GET",
-      "uri": "/vpn/../vpns/portal/scripts/probe.pl",
-      "query": "",
-      "status_code": 403,
-      "user_agent": "curl/8.4.0",
-      "rate_count": null,
-      "matched_conditions": [
-        {
-          "field": "uri",
-          "operator": "contains",
-          "pattern": "../",
           "excerpt": "/vpn/../vpns/portal/scripts/probe.pl"
         }
       ]
@@ -777,30 +731,6 @@
       ]
     },
     {
-      "signature_id": "SCREAM-WEB-003",
-      "title": "Path Traversal Directory Escape Pattern",
-      "category": "web_owasp",
-      "severity": "high",
-      "recommended_action": "block",
-      "line_number": 24,
-      "timestamp": "14/Dec/2026:19:08:42 +0000",
-      "client_ip": "203.0.113.165",
-      "method": "GET",
-      "uri": "/public/plugins/alertlist/..%2f..%2fconf/defaults.ini",
-      "query": "",
-      "status_code": 403,
-      "user_agent": "curl/8.4.0",
-      "rate_count": null,
-      "matched_conditions": [
-        {
-          "field": "uri",
-          "operator": "contains",
-          "pattern": "../",
-          "excerpt": "/public/plugins/alertlist/..%2f..%2fconf/defaults.ini"
-        }
-      ]
-    },
-    {
       "signature_id": "SCREAM-API-012",
       "title": "Out-of-Band Security Testing (OAST) Callback Domain Probing",
       "category": "api_abuse",
@@ -945,7 +875,7 @@
         {
           "field": "header:X-TARGET",
           "operator": "regex",
-          "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}",
+          "pattern": "^(?:10\\.|192\\.168\\.|172\\.(?:1[6-9]|2[0-9]|3[0-1])\\.)[0-9]{1,3}\\.[0-9]{1,3}",
           "excerpt": "10.0.0.12"
         }
       ]
@@ -1061,6 +991,66 @@
           "operator": "starts_with",
           "pattern": "/grpc.reflection.v1.serverreflection/",
           "excerpt": "/grpc.reflection.v1.ServerReflection/ServerReflectionInfo"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-LLM-015",
+      "title": "AI Model Weights & Fine-Tuning Artifact Theft Probing",
+      "category": "ai_llm_abuse",
+      "severity": "high",
+      "recommended_action": "block",
+      "line_number": 33,
+      "timestamp": "14/Dec/2026:19:10:08 +0000",
+      "client_ip": "203.0.113.180",
+      "method": "GET",
+      "uri": "/models/proprietary-v2.safetensors",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "curl/8.4.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "GET",
+          "excerpt": "GET"
+        },
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)/(?:[a-z0-9_.-]+\\.(?:gguf|safetensors|onnx|ckpt)|adapter_model\\.(?:bin|safetensors)|pytorch_model\\.bin)$",
+          "excerpt": "/models/proprietary-v2.safetensors"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-CVE-028",
+      "title": "Print Management SetupCompleted Auth Bypass Probing (PaperCut Class)",
+      "category": "cve",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 34,
+      "timestamp": "14/Dec/2026:19:10:19 +0000",
+      "client_ip": "203.0.113.181",
+      "method": "GET",
+      "uri": "/app",
+      "query": "service=page/SetupCompleted",
+      "status_code": 403,
+      "user_agent": "Mozilla/5.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "uri",
+          "operator": "equals",
+          "pattern": "/app",
+          "excerpt": "/app"
+        },
+        {
+          "field": "query",
+          "operator": "contains",
+          "pattern": "service=page/setupcompleted",
+          "excerpt": "service=page/SetupCompleted"
         }
       ]
     }

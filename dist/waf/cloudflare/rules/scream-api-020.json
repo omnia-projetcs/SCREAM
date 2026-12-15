@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-020",
+  "description": "SCREAM-API-020: Swagger UI External Spec URL Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)/(?:swagger|api-docs|docs)(?:/|$)\") and (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:url|configurl)=https?://\")"
+}

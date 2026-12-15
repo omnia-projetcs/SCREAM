@@ -1,0 +1,33 @@
+id: SCREAM-CVE-030
+title: Security Gateway CRL Arbitrary File Read Probing (Check Point Class)
+category: cve
+severity: critical
+status: stable
+description: Detects suspicious HTTP POST requests targeting Check Point Security Gateway /clients/MyCRL endpoints used for remote file disclosure.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Credential Access
+  cve: CVE-2024-24919
+  port: 443
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/clients/mycrl(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate certificate revocation list (CRL) lookups use GET rather than POST with traversal payloads; safe to block POST.
+ai_training:
+  intent_label: cve_checkpoint_mycrl_probe
+  detection_rationale: HTTP POST calls to /clients/MyCRL indicate active probing for Check Point Security Gateway arbitrary file read.
+  benign_counterexample_note: Standard VPN clients fetching revocation lists via plain GET requests without request bodies.

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-023-saml_xml_signature_wrapping",
-  "Priority": 1170,
+  "Priority": 1330,
   "Action": {
     "Block": {}
   },

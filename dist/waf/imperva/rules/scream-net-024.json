@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-024: Embedded ICS, IP Camera & Printer Web Panel Probing",
   "enabled": true,
-  "priority": 810,
+  "priority": 920,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:portal/portal\\\\.mwsl|isapi/system/deviceinfo|cgi-bin/snapshot\\\\.cgi|hp/device/internalpages)(?:/|$)\"",
   "metadata": {

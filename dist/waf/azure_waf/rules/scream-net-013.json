@@ -1,6 +1,6 @@
 {
   "name": "SCREAMNET013",
-  "priority": 700,
+  "priority": 810,
   "ruleType": "MatchRule",
   "action": "Block",
   "state": "Enabled",

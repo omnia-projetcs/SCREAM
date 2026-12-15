@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-009: PHP-CGI Argument Injection Query Flag Pattern",
   "enabled": true,
-  "priority": 660,
+  "priority": 770,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"(?i)(?:%ad|-)d\\\\s*allow_url_include\" | QueryString matches \"(?i)(?:%ad|-)d\\\\s*auto_prepend_file\")",
   "metadata": {

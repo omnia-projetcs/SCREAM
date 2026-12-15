@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-021: HTTP Method Override Header Abuse Pattern (BFLA Bypass)",
+  "enabled": true,
+  "priority": 210,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "((HeaderName == \"X-HTTP-Method-Override\" & HeaderValue == \"DELETE\") | (HeaderName == \"X-HTTP-Method-Override\" & HeaderValue == \"PUT\") | (HeaderName == \"X-HTTP-Method-Override\" & HeaderValue == \"PATCH\")) | ((HeaderName == \"X-Method-Override\" & HeaderValue == \"DELETE\") | (HeaderName == \"X-Method-Override\" & HeaderValue == \"PUT\") | (HeaderName == \"X-Method-Override\" & HeaderValue == \"PATCH\")) | ((HeaderName == \"X-HTTP-Method\" & HeaderValue == \"DELETE\") | (HeaderName == \"X-HTTP-Method\" & HeaderValue == \"PUT\") | (HeaderName == \"X-HTTP-Method\" & HeaderValue == \"PATCH\"))",
+  "metadata": {
+    "scream_id": "SCREAM-API-021",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

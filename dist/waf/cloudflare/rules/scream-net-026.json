@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-026",
+  "description": "SCREAM-NET-026: Exposed Object Storage Bootstrap & Admin API Probing (MinIO Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/minio/(?:bootstrap/v1/verify|admin/v[0-9]+/)\")"
+}

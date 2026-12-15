@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-014: HTTP Request Smuggling Transfer-Encoding Header Anomaly",
   "enabled": true,
-  "priority": 1080,
+  "priority": 1240,
   "action": "RULE_ACTION_BLOCK",
   "filter": "((HeaderName == \"Transfer-Encoding\" & HeaderValue matches \"(?i)(?:chunked\\\\s*,\\\\s*chunked|x-chunked|chunked\\\\s+identity|identity\\\\s*,\\\\s*chunked)\") | (HeaderName == \"Transfer-Encoding\" & HeaderValue matches \"(?i)^\\\\s+chunked|\\\\tchunked\"))",
   "metadata": {

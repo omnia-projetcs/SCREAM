@@ -131,11 +131,76 @@ def _normalize_headers(raw_headers: Any) -> dict[str, str]:
     return result
 
 
-def parse_log_line(line: str, line_number: int) -> LogEntry | None:
-    """Parse a single log line from JSON/NDJSON, Apache/Nginx CLF, or key=value format."""
+def _parse_w3c_line(
+    stripped: str,
+    line_number: int,
+    w3c_fields: list[str],
+) -> LogEntry | None:
+    """Parse a Microsoft IIS / Azure W3C Extended Log Format line using active #Fields columns."""
+    parts = stripped.split()
+    if len(parts) < min(4, len(w3c_fields)):
+        return None
+    row = {
+        field.lower(): parts[idx]
+        for idx, field in enumerate(w3c_fields)
+        if idx < len(parts)
+    }
+    method = row.get("cs-method", "")
+    uri_stem = row.get("cs-uri-stem", "")
+    if not method and not uri_stem:
+        return None
+    raw_query = row.get("cs-uri-query", "")
+    query = "" if raw_query in ("", "-") else raw_query
+    date_part = row.get("date", "")
+    time_part = row.get("time", "")
+    ts_raw = f"{date_part}T{time_part}Z" if date_part and time_part else (date_part or time_part)
+    ua_raw = row.get("cs(user-agent)", "")
+    ua = "" if ua_raw == "-" else ua_raw.replace("+", " ")
+    cookie_raw = row.get("cs(cookie)", "")
+    cookie = "" if cookie_raw == "-" else cookie_raw
+    referer_raw = row.get("cs(referer)", "")
+    headers: dict[str, str] = {}
+    if ua:
+        headers["user-agent"] = ua
+    if cookie:
+        headers["cookie"] = cookie
+    if referer_raw and referer_raw != "-":
+        headers["referer"] = referer_raw
+    raw_status = row.get("sc-status", "")
+    status_code = int(raw_status) if raw_status.isdigit() else None
+    client_ip = row.get("c-ip") or row.get("s-ip") or "-"
+    return LogEntry(
+        line_number=line_number,
+        raw_line=stripped,
+        log_format="w3c",
+        timestamp=_parse_timestamp(ts_raw),
+        timestamp_raw=ts_raw,
+        client_ip=client_ip,
+        method=method.upper(),
+        uri="" if uri_stem == "-" else uri_stem,
+        query=query,
+        user_agent=ua,
+        cookie=cookie,
+        headers=headers,
+        status_code=status_code,
+    )
+
+
+def parse_log_line(
+    line: str,
+    line_number: int,
+    w3c_fields: list[str] | None = None,
+) -> LogEntry | None:
+    """Parse a single log line from JSON/NDJSON, Apache/Nginx CLF, W3C/IIS, or key=value format."""
     stripped = line.strip()
     if not stripped or stripped.startswith("#"):
         return None
+
+    # 0. W3C / IIS Extended Log Format (when #Fields header was seen)
+    if w3c_fields and not stripped.startswith("{"):
+        w3c_entry = _parse_w3c_line(stripped, line_number, w3c_fields)
+        if w3c_entry is not None:
+            return w3c_entry
 
     # 1. JSON / NDJSON line
     if stripped.startswith("{") and stripped.endswith("}"):
@@ -442,12 +507,23 @@ def load_allowlist(path: Path) -> ScanAllowlist:
     )
 
 
+# Generic fallback signatures superseded when a more specific CVE or Exploit-DB
+# signature matches the exact same log entry (prevents redundant alert noise).
+_GENERIC_SUPERSEDABLE_IDS = frozenset(
+    {
+        "SCREAM-WEB-003",  # Generic path traversal superseded by specific CVE/EDB traversals
+    }
+)
+_SPECIFIC_CATEGORIES = frozenset({"cve", "network_exploits"})
+
+
 def scan_log_file(
     log_path: Path,
     signatures: list[Signature],
     *,
     rate_threshold_override: int | None = None,
     allowlist: ScanAllowlist | None = None,
+    deduplicate_generic: bool = True,
 ) -> ScanResult:
     """Scan a log file against SCREAM signatures and return structured findings."""
     active_signatures = (
@@ -465,11 +541,22 @@ def scan_log_file(
     # Track already alerted windows to avoid spamming one finding per burst line after threshold
     rate_alerted_at: dict[tuple[str, str], int] = {}
 
-    for _source_name, line_number, raw_line in _open_log_lines(log_path):
-        if not raw_line.strip():
+    w3c_fields: list[str] | None = None
+    last_source: str | None = None
+
+    for source_name, line_number, raw_line in _open_log_lines(log_path):
+        if source_name != last_source:
+            w3c_fields = None
+            last_source = source_name
+        stripped = raw_line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("#"):
+            if stripped.lower().startswith("#fields:"):
+                w3c_fields = stripped.split(":", 1)[1].strip().split()
             continue
         total_lines += 1
-        entry = parse_log_line(raw_line, line_number)
+        entry = parse_log_line(raw_line, line_number, w3c_fields=w3c_fields)
         if entry is None:
             unparsed_lines += 1
             continue
@@ -482,6 +569,7 @@ def scan_log_file(
             if any(low_uri.startswith(p) for p in allowlist.exclude_uri_prefixes):
                 continue
 
+        line_findings: list[Finding] = []
         for sig in active_signatures:
             matched = _match_signature_conditions(entry, sig)
             if not matched:
@@ -521,7 +609,7 @@ def scan_log_file(
             raw_excerpt = (
                 entry.raw_line if len(entry.raw_line) <= 260 else entry.raw_line[:257] + "..."
             )
-            findings.append(
+            line_findings.append(
                 Finding(
                     signature=sig,
                     line_number=entry.line_number,
@@ -538,6 +626,16 @@ def scan_log_file(
                     rate_count=rate_count,
                 )
             )
+
+        if deduplicate_generic and len(line_findings) > 1:
+            has_specific = any(
+                f.signature.category in _SPECIFIC_CATEGORIES for f in line_findings
+            )
+            if has_specific:
+                line_findings = [
+                    f for f in line_findings if f.signature.id not in _GENERIC_SUPERSEDABLE_IDS
+                ]
+        findings.extend(line_findings)
 
     severity_order = ("critical", "high", "medium", "low")
     severity_counts = {sev: 0 for sev in severity_order}

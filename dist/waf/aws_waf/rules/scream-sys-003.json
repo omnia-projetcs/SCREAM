@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-003-malicious_upload_correlated",
-  "Priority": 840,
+  "Priority": 980,
   "Action": {
     "Block": {}
   },

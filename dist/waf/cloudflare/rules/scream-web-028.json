@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-028",
+  "description": "SCREAM-WEB-028: Local File URI Scheme Injection (PDF & Headless Renderer SSRF)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)file:///(?:etc/|proc/|var/|windows/|c:/)\") or (url_decode(http.request.body.raw) matches \"(?i)file:///(?:etc/|proc/|var/|windows/|c:/)\")"
+}

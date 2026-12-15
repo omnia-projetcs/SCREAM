@@ -1,0 +1,15 @@
+{
+  "name": "SCREAM-API-019: OAuth2 Device Code & Token Introspection Abuse Rate Limit",
+  "enabled": true,
+  "priority": 190,
+  "action": "RULE_ACTION_RATE_LIMIT",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)(?:^/oauth2?/(?:device/code|introspect|revoke)|/protocol/openid-connect/token)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-019",
+    "category": "api_abuse",
+    "severity": "high"
+  },
+  "rate_context": "IP",
+  "rate_interval": 300,
+  "rate_threshold": 120
+}

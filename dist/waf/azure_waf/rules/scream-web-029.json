@@ -1,0 +1,26 @@
+{
+  "name": "SCREAMWEB029",
+  "priority": 1390,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "GET",
+        "POST",
+        "HEAD"
+      ],
+      "transforms": []
+    }
+  ],
+  "rateLimitDurationInMinutes": 1,
+  "rateLimitThreshold": 2000
+}

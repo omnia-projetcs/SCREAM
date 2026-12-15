@@ -1,0 +1,32 @@
+id: SCREAM-LLM-015
+title: AI Model Weights & Fine-Tuning Artifact Theft Probing
+category: ai_llm_abuse
+severity: high
+status: stable
+description: Detects external HTTP GET requests probing exposed proprietary AI model weight files and LoRA fine-tuning checkpoints.
+taxonomy:
+  mitre_tactics:
+    - Collection
+    - Exfiltration
+  owasp: Sensitive Information Disclosure
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/(?:[a-z0-9_.-]+\\.(?:gguf|safetensors|onnx|ckpt)|adapter_model\\.(?:bin|safetensors)|pytorch_model\\.bin)$"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude public open-weights model registry hosts that intentionally distribute model artifacts over HTTP.
+ai_training:
+  intent_label: ai_model_artifact_theft
+  detection_rationale: Direct HTTP downloads of safetensors, GGUF, or LoRA adapter checkpoints on enterprise apps indicate model theft probing.
+  benign_counterexample_note: Dedicated public model-hub CDNs intentionally hosting open-source AI weights.

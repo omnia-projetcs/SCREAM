@@ -1,0 +1,33 @@
+id: SCREAM-API-020
+title: Swagger UI External Spec URL Injection Pattern
+category: api_abuse
+severity: medium
+status: stable
+description: Detects external HTTP URLs passed into Swagger UI url or configUrl query parameters used for DOM XSS and API portal spoofing.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Injection
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/(?:swagger|api-docs|docs)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)(?:url|configurl)=https?://"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Disable remote Swagger spec loading in production UI bundles and exclude internal sandbox developer portals if required.
+ai_training:
+  intent_label: swagger_external_spec_injection
+  detection_rationale: Supplying remote spec URLs to Swagger UI endpoints can render attacker-controlled OpenAPI definitions on a trusted origin.
+  benign_counterexample_note: Public multi-spec API playground portals explicitly designed to render third-party OpenAPI URLs.

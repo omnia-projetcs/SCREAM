@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-SYS-015: Backup Deletion API Call Correlated With Host Ransomware Activity",
+  "enabled": true,
+  "priority": 1100,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "HTTPMethod == \"DELETE\" & URL matches \"(?i)^/(?:api/v[0-9]+/)?(?:backups|snapshots|recovery-vaults|restore-points)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-SYS-015",
+    "category": "system_correlated",
+    "severity": "critical"
+  }
+}

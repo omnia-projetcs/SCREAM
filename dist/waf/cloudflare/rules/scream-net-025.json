@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-025",
+  "description": "SCREAM-NET-025: Exposed GitOps & Container Admin API Probing (ArgoCD / Portainer Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/(?:endpoints/[0-9]+/docker/|stacks/create/standalone/)\") or (lower(http.request.uri.query) contains \"refresh=hard\")"
+}

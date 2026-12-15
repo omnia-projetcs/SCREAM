@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-022: Exposed ML & AI Compute Orchestrator Probing (Ray / MLflow / Jupyter)",
   "enabled": true,
-  "priority": 790,
+  "priority": 900,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:api/jobs|ajax-api/2\\\\.0/mlflow|api/kernels|terminals/websocket)(?:/|$)\"",
   "metadata": {

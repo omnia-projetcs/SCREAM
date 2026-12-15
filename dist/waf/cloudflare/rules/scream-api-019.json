@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-API-019",
+  "description": "SCREAM-API-019: OAuth2 Device Code & Token Introspection Abuse Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)(?:^/oauth2?/(?:device/code|introspect|revoke)|/protocol/openid-connect/token)(?:/|$)\")",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 120,
+    "mitigation_timeout": 300
+  }
+}

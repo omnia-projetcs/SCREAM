@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-015: Remote Payload Staging Downloader Command Pattern in HTTP",
   "enabled": true,
-  "priority": 720,
+  "priority": 830,
   "action": "RULE_ACTION_BLOCK",
   "filter": "QueryString matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\" | RequestBody matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\"",
   "metadata": {

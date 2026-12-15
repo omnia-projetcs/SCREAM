@@ -1,0 +1,29 @@
+id: SCREAM-CVE-027
+title: Firewall Migration Tool Admin Reset Probing (Expedition Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests probing Palo Alto Expedition unauthenticated admin-reset and configuration-parser routes.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2024-5910
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:os/startup/restore/restoreadmin\\.php|bin/configurations/parsers/)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Migration utilities must never be exposed on public networks; enforce strict network isolation and edge blocking.
+ai_training:
+  intent_label: cve_expedition_admin_reset
+  detection_rationale: Requests targeting restoreAdmin.php or migration parser paths indicate probing for unauthenticated administrator takeover.
+  benign_counterexample_note: Offline firewall migration appliances running inside isolated staging labs.

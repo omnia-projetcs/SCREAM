@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-025-spel_expression_injection",
-  "Priority": 1190,
+  "Priority": 1350,
   "Action": {
     "Block": {}
   },

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-017-c2_framework_http_fingerprint",
-  "Priority": 740,
+  "Priority": 850,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,52 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMWEB027Cond1",
+      "priority": 1370,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB027Cond2",
+      "priority": 1371,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:freemarker\\.template\\.utility\\.execute|#set\\s*\\(\\s*\\$[a-z0-9_]+\\s*=\\s*[^)]{0,60}\\.class\\.forname)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    }
+  ]
+}

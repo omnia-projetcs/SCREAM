@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-014-http_request_smuggling",
-  "Priority": 1080,
+  "Priority": 1240,
   "Action": {
     "Block": {}
   },

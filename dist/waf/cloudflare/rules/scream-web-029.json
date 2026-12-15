@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-WEB-029",
+  "description": "SCREAM-WEB-029: HTTP/2 Rapid Request Flood Baseline Rate Limit (CVE-2023-44487)",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.method eq \"GET\") or (http.request.method eq \"POST\") or (http.request.method eq \"HEAD\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 60,
+    "requests_per_period": 2000,
+    "mitigation_timeout": 60
+  }
+}

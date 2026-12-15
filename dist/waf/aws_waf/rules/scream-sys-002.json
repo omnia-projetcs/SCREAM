@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-002-command_injection_correlated",
-  "Priority": 830,
+  "Priority": 970,
   "Action": {
     "Block": {}
   },

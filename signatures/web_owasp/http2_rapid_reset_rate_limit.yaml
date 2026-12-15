@@ -1,0 +1,31 @@
+id: SCREAM-WEB-029
+title: HTTP/2 Rapid Request Flood Baseline Rate Limit (CVE-2023-44487)
+category: web_owasp
+severity: high
+status: stable
+description: Enforces a high-ceiling single-IP request rate limit on root and dynamic web endpoints to mitigate HTTP/2 rapid reset and layer-7 request floods.
+taxonomy:
+  mitre_tactics:
+    - Impact
+  cve: CVE-2023-44487
+  owasp: Unrestricted Resource Consumption
+detection:
+  logic: any
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "GET"
+        - "POST"
+        - "HEAD"
+  rate_limit:
+    threshold: 2000
+    window_seconds: 60
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Allowlist known CDN shield, synthetic probe, and large corporate NAT IP ranges when enforcing global rate ceilings.
+ai_training:
+  intent_label: http2_layer7_request_flood
+  detection_rationale: Extreme per-IP request bursts exceeding 2000 requests per minute signal automated layer-7 DoS or HTTP/2 flood campaigns.
+  benign_counterexample_note: High-traffic enterprise NAT gateways or CDN origin pulls exceeding normal individual user rates.

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-011: LLM Prompt Delimiter Injection & Tool-Call Hijack Pattern",
   "enabled": true,
-  "priority": 540,
+  "priority": 630,
   "action": "RULE_ACTION_ALERT",
   "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\" & (RequestBody contains \"<|im_start|>system\" | RequestBody contains \"<|system|>\" | RequestBody contains \"<<sys>>\" | RequestBody contains \"[inst]\" | RequestBody contains \"\\\"role\\\":\\\"tool\\\"\")",
   "metadata": {

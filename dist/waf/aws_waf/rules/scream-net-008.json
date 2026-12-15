@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-008-edb_edge_vpn_gateway_probe",
-  "Priority": 650,
+  "Priority": 760,
   "Action": {
     "Block": {}
   },

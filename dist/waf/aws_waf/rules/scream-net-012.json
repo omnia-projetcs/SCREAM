@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-012-cloud_container_worm_probe",
-  "Priority": 690,
+  "Priority": 800,
   "Action": {
     "Block": {}
   },

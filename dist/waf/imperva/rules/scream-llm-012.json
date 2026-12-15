@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-012: Exposed MCP Server Unauthenticated Tool Execution Probing",
   "enabled": true,
-  "priority": 550,
+  "priority": 640,
   "action": "RULE_ACTION_ALERT",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:mcp|sse|api/mcp)(?:/|$)\" & RequestBody matches \"(?i)\\\"method\\\"\\\\s*:\\\\s*\\\"(?:tools/call|tools/list|resources/read)\\\"\"",
   "metadata": {

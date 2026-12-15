@@ -1,0 +1,35 @@
+id: SCREAM-API-019
+title: OAuth2 Device Code & Token Introspection Abuse Rate Limit
+category: api_abuse
+severity: high
+status: stable
+description: Throttles high-frequency POST bursts targeting OAuth2 device authorization, token introspection, and OIDC token endpoints.
+taxonomy:
+  mitre_tactics:
+    - Credential Access
+    - Initial Access
+  owasp: Broken Authentication
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)(?:^/oauth2?/(?:device/code|introspect|revoke)|/protocol/openid-connect/token)(?:/|$)"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 120
+    window_seconds: 300
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Allowlist trusted identity federation proxies and corporate egress gateways serving large SSO user populations.
+ai_training:
+  intent_label: oauth_device_token_abuse
+  detection_rationale: Concentrated POST bursts against device-code or token-introspection endpoints indicate automated phishing or token guessing.
+  benign_counterexample_note: Enterprise backend API gateways validating tokens from a dedicated allowlisted proxy subnet.

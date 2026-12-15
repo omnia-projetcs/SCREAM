@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-028: Local File URI Scheme Injection (PDF & Headless Renderer SSRF)",
+  "enabled": true,
+  "priority": 1380,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "QueryString matches \"(?i)file:///(?:etc/|proc/|var/|windows/|c:/)\" | RequestBody matches \"(?i)file:///(?:etc/|proc/|var/|windows/|c:/)\"",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-028",
+    "category": "web_owasp",
+    "severity": "high"
+  }
+}

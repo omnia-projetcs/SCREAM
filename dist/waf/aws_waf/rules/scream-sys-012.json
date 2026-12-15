@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-012-cicd_webhook_injection_correlated",
-  "Priority": 930,
+  "Priority": 1070,
   "Action": {
     "Block": {}
   },

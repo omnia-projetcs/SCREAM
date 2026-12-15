@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-SYS-014",
+  "description": "SCREAM-SYS-014: Cloud Storage Proxy Enumeration Correlated With Bulk Object Reads",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"GET\") and (lower(http.request.uri.path) matches \"(?i)^/(?:storage|buckets|s3|blob)/[^/]+/\")",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 300,
+    "requests_per_period": 150,
+    "mitigation_timeout": 300
+  }
+}

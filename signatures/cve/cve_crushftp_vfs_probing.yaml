@@ -1,0 +1,36 @@
+id: SCREAM-CVE-029
+title: Managed File Transfer VFS Template Escape Probing (CrushFTP Class)
+category: cve
+severity: critical
+status: stable
+description: Detects CrushFTP VFS sandbox escape template tags supplied inside HTTP cookies or query parameters.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  cve: CVE-2024-4040
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: cookie
+      operator: contains
+      values:
+        - "<include>"
+        - "%3cinclude%3e"
+      transforms:
+        - lowercase
+    - field: query
+      operator: contains
+      values:
+        - "<include>"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Standard HTTP cookies and MFT query strings never embed <INCLUDE> template tags; safe to block unconditionally.
+ai_training:
+  intent_label: cve_crushftp_vfs_escape
+  detection_rationale: Embedded <INCLUDE> directives inside cookies or queries target CrushFTP server-side VFS file disclosure.
+  benign_counterexample_note: None on normal managed file transfer traffic.

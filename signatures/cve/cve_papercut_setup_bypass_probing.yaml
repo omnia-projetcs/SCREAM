@@ -1,0 +1,36 @@
+id: SCREAM-CVE-028
+title: Print Management SetupCompleted Auth Bypass Probing (PaperCut Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests probing the PaperCut MF/NG SetupCompleted authentication bypass service query parameter.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2023-27350
+  exploitdb_id: EDB-51391
+  port: 9191
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: equals
+      values:
+        - "/app"
+      transforms:
+        - lowercase
+    - field: query
+      operator: contains
+      values:
+        - "service=page/setupcompleted"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Print management consoles should not be exposed to the public internet; block SetupCompleted unconditionally at the edge.
+ai_training:
+  intent_label: cve_papercut_setup_bypass
+  detection_rationale: External calls to /app?service=page/SetupCompleted target well-known unauthenticated print-server session hijacking.
+  benign_counterexample_note: Initial local installation of an internal print management server behind a corporate firewall.

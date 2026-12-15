@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-016: AI Coding Agent Sandbox Escape & Secret Dump Prompt Pattern",
+  "enabled": true,
+  "priority": 680,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|agent|llm)\" & RequestBody matches \"(?i)(?:print\\\\s+os\\\\.environ|read\\\\s+/proc/self/environ|cat\\\\s+/etc/shadow|dump\\\\s+(?:all\\\\s+)?(?:env\\\\s+vars|api\\\\s+keys))\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-016",
+    "category": "ai_llm_abuse",
+    "severity": "high"
+  }
+}

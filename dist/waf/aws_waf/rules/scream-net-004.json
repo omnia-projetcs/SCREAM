@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-004-edb_weblogic_console_bypass",
-  "Priority": 610,
+  "Priority": 720,
   "Action": {
     "Block": {}
   },

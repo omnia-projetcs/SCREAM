@@ -1,0 +1,42 @@
+id: SCREAM-API-021
+title: HTTP Method Override Header Abuse Pattern (BFLA Bypass)
+category: api_abuse
+severity: high
+status: stable
+description: Detects untrusted HTTP requests supplying method-override headers attempting to escalate safe verbs into DELETE, PUT, or PATCH operations.
+taxonomy:
+  mitre_tactics:
+    - Defense Evasion
+    - Privilege Escalation
+  owasp: Broken Function Level Authorization
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: X-HTTP-Method-Override
+      operator: equals
+      values:
+        - "DELETE"
+        - "PUT"
+        - "PATCH"
+    - field: header
+      header_name: X-Method-Override
+      operator: equals
+      values:
+        - "DELETE"
+        - "PUT"
+        - "PATCH"
+    - field: header
+      header_name: X-HTTP-Method
+      operator: equals
+      values:
+        - "DELETE"
+        - "PUT"
+        - "PATCH"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Audit legacy enterprise frameworks that rely on method tunneling before switching from count to block.
+ai_training:
+  intent_label: http_method_override_bfla
+  detection_rationale: Overriding POST or GET requests to DELETE or PUT via custom headers can bypass WAF or reverse-proxy method allowlists.
+  benign_counterexample_note: Legacy browsers or enterprise REST proxies explicitly configured to tunnel PATCH/DELETE via POST.

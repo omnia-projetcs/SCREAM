@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
   "enabled": true,
-  "priority": 950,
+  "priority": 1110,
   "action": "RULE_ACTION_BLOCK",
   "filter": "QueryString matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\" | RequestBody matches \"(?i)\\\\bunion[\\\\s+]+(?:all[\\\\s+]+|distinct[\\\\s+]+)?select\\\\b\"",
   "metadata": {

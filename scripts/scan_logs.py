@@ -70,6 +70,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional JSON output path for SIEM/SOAR ingestion.",
     )
+    parser.add_argument(
+        "--no-dedup",
+        action="store_true",
+        help="Disable generic-vs-specific alert deduplication on the same log line.",
+    )
     args = parser.parse_args(argv)
 
     log_path = Path(args.log_file)
@@ -95,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         signatures,
         rate_threshold_override=args.rate_threshold,
         allowlist=allowlist,
+        deduplicate_generic=not args.no_dedup,
     )
     out_path = write_html_report(result, Path(args.out))
 
