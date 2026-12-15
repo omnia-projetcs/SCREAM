@@ -13,7 +13,7 @@
 [![AI Dataset](https://img.shields.io/badge/AI%20Dataset-940%20JSONL-6E40C9?style=flat-square)](#ai-model-specialization-jsonl)
 [![License](https://img.shields.io/badge/License-MIT-525B68?style=flat-square)](LICENSE)
 
-[Quick Start](#quick-start) · [Architecture](#architecture) · [Signature Catalog](#signature-catalog) · [Supported WAFs](#supported-waf-platforms) · [Log Scanner](#log-scanner--html-report) · [AI JSONL Export](#ai-model-specialization-jsonl)
+[Quick Start](#quick-start) · [Architecture](#architecture) · [Signature Catalog](#signature-catalog) · [Supported WAFs](#supported-waf-platforms) · [Log Scanner](#log-scanner--html-report) · [AI JSONL Export](#ai-model-specialization-jsonl) · [Resources](#resources)
 
 </div>
 
@@ -256,6 +256,35 @@ SCREAM/
 ```bash
 python3 -m scream validate && python3 -m scream verify-coverage && python3 -m scream test-fp && python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## Resources
+
+### Threat Frameworks & Vulnerability Catalogs
+
+- [OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-ten/)
+- [OWASP API Security Top 10](https://owasp.org/API-Security/)
+- [OWASP Top 10 for LLM & GenAI Applications](https://genai.owasp.org/)
+- [MITRE ATT&CK Framework](https://attack.mitre.org/)
+- [Exploit-DB Repository (GitLab)](https://gitlab.com/exploit-database/exploitdb)
+- [NIST National Vulnerability Database (NVD)](https://nvd.nist.gov/)
+- [CISA Known Exploited Vulnerabilities (KEV) Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+### WAF Documentation & Rule Languages
+
+- [AWS WAF v2 — Rule Statements Reference](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statements-list.html)
+- [Azure WAF — Custom Rules Overview](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview)
+- [Imperva Cloud WAF — Rule Syntax](https://docs.imperva.com/bundle/cloud-application-security/page/rules/rule-syntax.htm)
+- [OWASP Core Rule Set (ModSecurity / CRS)](https://coreruleset.org/)
+- [Cloudflare WAF — Ruleset Engine & Rules Language](https://developers.cloudflare.com/ruleset-engine/rules-language/)
+
+### Repository References
+
+- [JSON Schema Specification](schemas/signature.schema.json)
+- [Demo Mixed Attack Log](samples/demo_access.log)
+- [Benign Hard-Negative Corpus (100 cases)](samples/benign_transactions.jsonl)
+- [Per-Environment Allowlist Template](samples/allowlist.example.yaml)
 
 ---
 
