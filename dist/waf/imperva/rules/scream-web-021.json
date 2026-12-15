@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-021: Suspicious CORS Origin Header Probing Pattern",
   "enabled": true,
-  "priority": 990,
+  "priority": 1150,
   "action": "RULE_ACTION_ALERT",
   "filter": "(HeaderName == \"Origin\" & HeaderValue == \"null\") | (HeaderName == \"Origin\" & HeaderValue matches \"(?i)^(?:file://|https?://[^/]*@)\")",
   "metadata": {

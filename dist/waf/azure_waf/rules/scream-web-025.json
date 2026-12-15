@@ -1,0 +1,52 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMWEB025Cond1",
+      "priority": 1190,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)T\\(\\s*java\\.lang\\.(?:Runtime|ProcessBuilder|System)\\s*\\)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB025Cond2",
+      "priority": 1191,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)T\\(\\s*java\\.lang\\.(?:Runtime|ProcessBuilder|System)\\s*\\)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: SCREAM-CVE-023
+title: ERP WebTools ProgramExport Auth Bypass Probing (Apache OFBiz Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests targeting Apache OFBiz ProgramExport and forgotPassword path-override routes.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2024-38856
+  port: 8443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/webtools/control/(?:main|forgotpassword|checklogin)/programexport(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Never expose OFBiz /webtools/control/ administration endpoints to untrusted external networks.
+ai_training:
+  intent_label: cve_ofbiz_programexport_bypass
+  detection_rationale: Unauthenticated calls chaining public control routes to ProgramExport signal remote Groovy execution probing.
+  benign_counterexample_note: Authorized ERP administrators running authenticated maintenance tasks on private intranet VLANs.

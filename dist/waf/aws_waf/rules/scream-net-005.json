@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-005-edb_citrix_netscaler_traversal",
-  "Priority": 520,
+  "Priority": 620,
   "Action": {
     "Block": {}
   },

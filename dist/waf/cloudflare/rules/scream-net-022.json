@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-022",
+  "description": "SCREAM-NET-022: Exposed ML & AI Compute Orchestrator Probing (Ray / MLflow / Jupyter)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/jobs|ajax-api/2\\\\.0/mlflow|api/kernels|terminals/websocket)(?:/|$)\")"
+}

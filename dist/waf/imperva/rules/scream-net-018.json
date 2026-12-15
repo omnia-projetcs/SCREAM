@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-018: HTTP Reverse Tunneling & Web-Proxy Pivot Header Pattern",
   "enabled": true,
-  "priority": 650,
+  "priority": 750,
   "action": "RULE_ACTION_BLOCK",
   "filter": "((HeaderName == \"X-CMD\" & HeaderValue == \"CONNECT\") | (HeaderName == \"X-CMD\" & HeaderValue == \"DISCONNECT\") | (HeaderName == \"X-CMD\" & HeaderValue == \"READ\") | (HeaderName == \"X-CMD\" & HeaderValue == \"FORWARD\")) | URL matches \"(?i)/(?:tunnel|regeorg|neoregeorg)\\\\.(?:php|jsp|jspx|aspx|ashx)$\"",
   "metadata": {

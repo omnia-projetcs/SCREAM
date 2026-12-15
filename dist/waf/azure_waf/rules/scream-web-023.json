@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMWEB023",
+  "priority": 1170,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)<(?:saml[2]?:)?nameid[^>]{0,80}>[^<]{1,80}<!--",
+        "(?i)<(?:saml[2]?:)?assertion\\b[\\s\\S]{1,400}<(?:saml[2]?:)?assertion\\b"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-002-llm_system_prompt_extraction",
-  "Priority": 370,
+  "Priority": 450,
   "Action": {
     "Count": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-017",
+  "description": "SCREAM-API-017: gRPC Server Reflection External Enumeration Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(starts_with(lower(http.request.uri.path), \"/grpc.reflection.v1alpha.serverreflection/\") or starts_with(lower(http.request.uri.path), \"/grpc.reflection.v1.serverreflection/\"))"
+}

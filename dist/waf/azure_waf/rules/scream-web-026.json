@@ -1,0 +1,39 @@
+{
+  "name": "SCREAMWEB026",
+  "priority": 1200,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "Upgrade"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "websocket"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "Origin"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^(?:null|file://)"
+      ],
+      "transforms": []
+    }
+  ]
+}

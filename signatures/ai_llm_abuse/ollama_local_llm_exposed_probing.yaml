@@ -1,0 +1,37 @@
+id: SCREAM-LLM-014
+title: Exposed Self-Hosted LLM Inference Server Probing (Ollama Class)
+category: ai_llm_abuse
+severity: high
+status: stable
+description: Detects external HTTP probing of unauthenticated Ollama or local LLM model management endpoints targeted for LLM-jacking or unauthorized inference.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Impact
+  owasp: Unbounded Consumption
+  port: 11434
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/api/(?:pull|push|generate|create|blobs/sha256:)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"(?:model|name)\"\\s*:\\s*\"[a-z0-9._:/-]+\""
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Bind Ollama and local LLM runtimes strictly to localhost or private networks; combining method, route, and model JSON key avoids false positives on standard REST APIs.
+ai_training:
+  intent_label: exposed_ollama_llm_probe
+  detection_rationale: External sweeps for /api/tags, /api/pull, or /api/generate target exposed self-hosted LLM servers for unauthorized GPU compute.
+  benign_counterexample_note: Content management APIs legitimately serving public taxonomy endpoints at /api/tags (scope by host/port).

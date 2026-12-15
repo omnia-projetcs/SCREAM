@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-026",
+  "description": "SCREAM-WEB-026: Cross-Site WebSocket Hijacking (CSWSH) Suspicious Origin Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(http.request.headers[\"upgrade\"][0]) eq \"websocket\") and (http.request.headers[\"origin\"][0] matches \"(?i)^(?:null|file://)\")"
+}

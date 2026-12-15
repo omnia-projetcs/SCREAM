@@ -1,0 +1,36 @@
+id: SCREAM-CVE-022
+title: CI Build Server Authentication Bypass Route Probing (TeamCity Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP probing targeting TeamCity JSP path-bypass parameters and unauthenticated token-creation API endpoints.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2024-27198
+  port: 8111
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)jsp=/app/rest/"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/app/rest/users/id:[0-9]+/tokens(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Restrict CI/CD management servers behind corporate SSO and VPN rather than exposing /app/rest publicly.
+ai_training:
+  intent_label: cve_teamcity_auth_bypass
+  detection_rationale: Querying jsp=/app/rest/ or administrative token creation endpoints externally indicates CI server auth-bypass probing.
+  benign_counterexample_note: Internal build-engineering automation managing tokens over private corporate subnets.

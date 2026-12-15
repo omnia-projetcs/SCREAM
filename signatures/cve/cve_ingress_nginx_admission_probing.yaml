@@ -1,0 +1,32 @@
+id: SCREAM-CVE-024
+title: Kubernetes Ingress-NGINX Admission Directive Injection Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects AdmissionReview JSON payloads carrying NGINX configuration snippet or ssl_engine directive injection indicators.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2025-1974
+  port: 8443
+detection:
+  logic: all
+  conditions:
+    - field: body
+      operator: contains
+      values:
+        - "admissionreview"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:ssl_engine|configuration-snippet|auth-url[^\"\\n]{0,80}#)"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Isolate Kubernetes admission controller webhooks strictly to the cluster API server network.
+ai_training:
+  intent_label: cve_ingress_nginx_admission
+  detection_rationale: AdmissionReview requests injecting ssl_engine or configuration snippets target arbitrary NGINX config evaluation.
+  benign_counterexample_note: Authorized GitOps controllers applying reviewed Ingress manifests without raw ssl_engine directives.

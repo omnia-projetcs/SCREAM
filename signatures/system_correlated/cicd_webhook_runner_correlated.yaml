@@ -1,0 +1,37 @@
+id: SCREAM-SYS-012
+title: CI/CD Webhook Payload Injection Correlated With Runner Execution
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects suspicious command-substitution syntax inside CI/CD webhook payloads correlated with anomalous build-runner child process execution.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Initial Access
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:webhooks|github-webhook|gitlab-webhook|api/v4/jobs)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:\\$\\([^)]{1,60}(?:curl|wget|sh|bash|nc)\\b|;\\s*(?:curl|wget|bash)\\s+)"
+  system_correlation:
+    signal_summary: Correlate webhook payloads containing shell command substitution with CI runner host telemetry showing unexpected outbound network utilities or secret reads.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Enforce cryptographic webhook HMAC signature verification alongside WAF inspection on all CI/CD webhook listeners.
+ai_training:
+  intent_label: cicd_webhook_injection_correlated
+  detection_rationale: Shell command substitution inside CI webhook bodies paired with runner process anomalies indicates build-pipeline compromise.
+  benign_counterexample_note: Authenticated commit webhooks whose commit messages discuss shell syntax without executing commands.

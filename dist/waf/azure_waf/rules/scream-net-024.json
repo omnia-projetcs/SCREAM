@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET024",
+  "priority": 810,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:portal/portal\\.mwsl|isapi/system/deviceinfo|cgi-bin/snapshot\\.cgi|hp/device/internalpages)(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

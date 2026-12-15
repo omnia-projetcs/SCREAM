@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-003: Path Traversal Directory Escape Pattern",
   "enabled": true,
-  "priority": 810,
+  "priority": 970,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL contains \"../\" | URL contains \"..\\\\\") | (QueryString contains \"../\" | QueryString contains \"..\\\\\")",
   "metadata": {

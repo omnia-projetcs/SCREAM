@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-017: PHP Stream Wrapper & Remote File Inclusion Pattern",
   "enabled": true,
-  "priority": 950,
+  "priority": 1110,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString contains \"php://filter\" | QueryString contains \"php://input\" | QueryString contains \"expect://\" | QueryString contains \"phar://\" | QueryString contains \"data://text/plain\") | (RequestBody contains \"php://filter\" | RequestBody contains \"php://input\" | RequestBody contains \"phar://\")",
   "metadata": {

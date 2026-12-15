@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-011-db_dump_exfiltration_correlated",
-  "Priority": 780,
+  "Priority": 920,
   "Action": {
     "Block": {}
   },

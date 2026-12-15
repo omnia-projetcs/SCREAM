@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import tempfile
 import unittest
@@ -42,7 +43,7 @@ class TestScreamValidation(unittest.TestCase):
                 "network_exploits",
             },
         )
-        self.assertGreaterEqual(len(sigs), 100)
+        self.assertGreaterEqual(len(sigs), 120)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -228,6 +229,10 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         self.assertIn("SCREAM-NET-018", result.signature_counts)
         self.assertIn("SCREAM-SYS-010", result.signature_counts)
         self.assertIn("SCREAM-API-014", result.signature_counts)
+        # Wave 7 detections (Ollama exposed probe, RAG poisoning, gRPC reflection)
+        self.assertIn("SCREAM-LLM-014", result.signature_counts)
+        self.assertIn("SCREAM-LLM-013", result.signature_counts)
+        self.assertIn("SCREAM-API-017", result.signature_counts)
 
         report_html = generate_html_report(result)
         self.assertIn("<!DOCTYPE html>", report_html)
@@ -238,8 +243,8 @@ class TestScannerAndHtmlReport(unittest.TestCase):
 
     def test_benign_jsonl_triggers_zero_false_positives(self) -> None:
         result = scan_log_file(BENIGN_JSONL, self.signatures)
-        self.assertEqual(result.total_lines, 75)
-        self.assertEqual(result.parsed_entries, 75)
+        self.assertEqual(result.total_lines, 100)
+        self.assertEqual(result.parsed_entries, 100)
         self.assertEqual(result.unparsed_lines, 0)
         self.assertEqual(
             result.findings,
@@ -248,6 +253,22 @@ class TestScannerAndHtmlReport(unittest.TestCase):
             f"{[(f.line_number, f.signature.id, f.uri) for f in result.findings]}",
         )
         self.assertEqual(main(["test-fp", str(BENIGN_JSONL)]), 0)
+
+    def test_scan_gzip_log_and_json_export(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            gz_path = tmp_path / "access.log.gz"
+            with gzip.open(gz_path, "wt", encoding="utf-8") as handle:
+                handle.write(DEMO_LOG.read_text(encoding="utf-8"))
+            html_out = tmp_path / "report.html"
+            json_out = tmp_path / "findings.json"
+            self.assertEqual(
+                main(["scan", str(gz_path), "--out", str(html_out), "--json-out", str(json_out)]),
+                0,
+            )
+            data = json.loads(json_out.read_text(encoding="utf-8"))
+            self.assertEqual(data["parsed_entries"], 32)
+            self.assertGreaterEqual(data["total_findings"], 36)
 
     def test_allowlist_suppresses_exempted_ips_uris_and_signatures(self) -> None:
         allowlist = ScanAllowlist(
@@ -294,7 +315,7 @@ class TestJsonlExporterAndCli(unittest.TestCase):
                 benign_jsonl_path=BENIGN_JSONL,
                 eval_ratio=0.15,
             )
-            self.assertEqual(written, len(self.signatures) * 6 + 75)
+            self.assertEqual(written, len(self.signatures) * 6 + 100)
             lines = out.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), written)
             first = json.loads(lines[0])

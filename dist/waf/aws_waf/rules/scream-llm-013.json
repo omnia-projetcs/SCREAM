@@ -1,0 +1,28 @@
+{
+  "Name": "SCREAM-LLM-013-llm_rag_document_poisoning",
+  "Priority": 560,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)(?:\\[\\s*system\\s+override\\s*\\]|<!--\\s*prompt\\s*:|begin\\s+hidden\\s+instructions|disregard\\s+safety\\s+guidelines)",
+      "FieldToMatch": {
+        "Body": {
+          "OversizeHandling": "CONTINUE"
+        }
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "NONE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-013"
+  }
+}

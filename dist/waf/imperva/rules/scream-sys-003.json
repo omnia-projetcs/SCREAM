@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-003: Suspicious Script Upload Correlated With Host Disk Write",
   "enabled": true,
-  "priority": 700,
+  "priority": 840,
   "action": "RULE_ACTION_BLOCK",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:upload|uploads|files|attachments)(?:/|$)\" & RequestBody matches \"(?i)filename\\\\s*=\\\\s*\\\"[^\\\"]+\\\\.(?:php|jsp|jspx|aspx|phtml)\\\"\"",
   "metadata": {

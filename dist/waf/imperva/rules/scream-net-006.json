@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-006: Router & IoT HNAP / Boaform Remote Device Probing",
   "enabled": true,
-  "priority": 530,
+  "priority": 630,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:hnap1/?|boaform/admin/|gponform/diag_form|cgi-bin/luci)\"",
   "metadata": {

@@ -1,0 +1,33 @@
+id: SCREAM-WEB-026
+title: Cross-Site WebSocket Hijacking (CSWSH) Suspicious Origin Pattern
+category: web_owasp
+severity: medium
+status: experimental
+description: Detects WebSocket Upgrade handshakes supplying null or local file-scheme Origin headers indicative of cross-site WebSocket hijacking probes.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Broken Access Control
+detection:
+  logic: all
+  conditions:
+    - field: header
+      header_name: Upgrade
+      operator: equals
+      values:
+        - "websocket"
+      transforms:
+        - lowercase
+    - field: header
+      header_name: Origin
+      operator: regex
+      values:
+        - "(?i)^(?:null|file://)"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate browser WebSocket clients send an https:// Origin header; exclude only authorized native desktop wrappers if needed.
+ai_training:
+  intent_label: websocket_cswsh_origin
+  detection_rationale: WebSocket upgrades carrying Origin null or file:// test whether servers omit Origin validation during authenticated handshakes.
+  benign_counterexample_note: Authorized browser apps connecting to WebSockets with matching https:// Origin headers.

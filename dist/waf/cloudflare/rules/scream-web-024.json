@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-024",
+  "description": "SCREAM-WEB-024: Python Pickle & Unsafe YAML Object Deserialization Marker",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.body.raw)) contains \"!!python/object\") or (lower(url_decode(http.request.body.raw)) contains \"!!python/object/apply\") or (lower(url_decode(http.request.body.raw)) contains \"!!javax.script.scriptenginemanager\") or (lower(url_decode(http.request.body.raw)) contains \"tag:yaml.org,2002:python/object\"))"
+}

@@ -1,0 +1,26 @@
+{
+  "Name": "SCREAM-API-018-credential_query_leakage",
+  "Priority": 180,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)(?:^|&)(?:client_secret|aws_secret_access_key|private_key|db_password)=[^&]{8,}",
+      "FieldToMatch": {
+        "QueryString": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-018"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-022-csv_formula_injection",
-  "Priority": 1000,
+  "Priority": 1160,
   "Action": {
     "Count": {}
   },

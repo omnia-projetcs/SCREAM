@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-024",
+  "description": "SCREAM-NET-024: Embedded ICS, IP Camera & Printer Web Panel Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:portal/portal\\\\.mwsl|isapi/system/deviceinfo|cgi-bin/snapshot\\\\.cgi|hp/device/internalpages)(?:/|$)\")"
+}

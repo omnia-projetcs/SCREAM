@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-013",
+  "description": "SCREAM-LLM-013: RAG Knowledge-Base Document Poisoning & Hidden Prompt Directive",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.body.raw matches \"(?i)(?:\\\\[\\\\s*system\\\\s+override\\\\s*\\\\]|<!--\\\\s*prompt\\\\s*:|begin\\\\s+hidden\\\\s+instructions|disregard\\\\s+safety\\\\s+guidelines)\")"
+}

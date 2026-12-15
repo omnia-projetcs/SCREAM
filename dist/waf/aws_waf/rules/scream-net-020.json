@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-020-edb_sap_erp_probing",
-  "Priority": 670,
+  "Priority": 770,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-014",
+  "description": "SCREAM-LLM-014: Exposed Self-Hosted LLM Inference Server Probing (Ollama Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/(?:pull|push|generate|create|blobs/sha256:)(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"(?:model|name)\\\"\\\\s*:\\\\s*\\\"[a-z0-9._:/-]+\\\"\")"
+}

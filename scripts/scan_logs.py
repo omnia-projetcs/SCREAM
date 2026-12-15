@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -13,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 from scream.models import load_signatures
 from scream.report import write_html_report
-from scream.scanner import load_allowlist, scan_log_file
+from scream.scanner import load_allowlist, scan_log_file, scan_result_to_dict
 from scream.validator import validate_directory
 
 
@@ -64,11 +65,16 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional YAML/JSON allowlist file to exempt trusted IPs, URI prefixes, or rule IDs.",
     )
+    parser.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional JSON output path for SIEM/SOAR ingestion.",
+    )
     args = parser.parse_args(argv)
 
     log_path = Path(args.log_file)
-    if not log_path.is_file():
-        print(f"[ERROR] Log file not found: {log_path}", file=sys.stderr)
+    if not log_path.exists():
+        print(f"[ERROR] Log path not found: {log_path}", file=sys.stderr)
         return 1
 
     sig_dir = Path(args.signatures)
@@ -103,6 +109,14 @@ def main(argv: list[str] | None = None) -> int:
         f"Low: {result.severity_counts['low']}"
     )
     print(f"[HTML] Report written to: {out_path}")
+    if args.json_out:
+        json_path = Path(args.json_out)
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        json_path.write_text(
+            json.dumps(scan_result_to_dict(result), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[JSON] Findings written to: {json_path}")
     return 0
 
 

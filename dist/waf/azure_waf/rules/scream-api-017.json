@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMAPI017",
+  "priority": 170,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/grpc.reflection.v1alpha.serverreflection/",
+        "/grpc.reflection.v1.serverreflection/"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ]
+}

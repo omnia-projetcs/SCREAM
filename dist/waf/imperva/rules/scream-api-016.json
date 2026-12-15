@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-016: JWT External Key URL (JKU / X5U) & KID Header Tampering Pattern",
+  "enabled": true,
+  "priority": 160,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(RequestBody matches \"(?i)\\\"(?:jku|x5u)\\\"\\\\s*:\\\\s*\\\"https?://\" | RequestBody matches \"(?i)\\\"kid\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,60}\\\\.\\\\./\") | ((HeaderName == \"Authorization\" & HeaderValue contains \"ImprdSI6Imh0dHA\") | (HeaderName == \"Authorization\" & HeaderValue contains \"Ing1dSI6Imh0dHA\"))",
+  "metadata": {
+    "scream_id": "SCREAM-API-016",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

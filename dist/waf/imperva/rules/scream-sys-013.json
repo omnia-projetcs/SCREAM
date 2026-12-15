@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-SYS-013: ML Notebook Kernel Execution Correlated With Host GPU Compute Anomaly",
+  "enabled": true,
+  "priority": 940,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:api/kernels|api/jobs|api/terminals)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-SYS-013",
+    "category": "system_correlated",
+    "severity": "critical"
+  }
+}

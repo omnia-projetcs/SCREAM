@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-025: Spring Expression Language (SpEL) Runtime Invocation Pattern",
+  "enabled": true,
+  "priority": 1190,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "QueryString matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\" | RequestBody matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\"",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-025",
+    "category": "web_owasp",
+    "severity": "critical"
+  }
+}

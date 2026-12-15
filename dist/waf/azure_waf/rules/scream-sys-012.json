@@ -1,0 +1,50 @@
+{
+  "name": "SCREAMSYS012",
+  "priority": 930,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:webhooks|github-webhook|gitlab-webhook|api/v4/jobs)(?:/|$)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:\\$\\([^)]{1,60}(?:curl|wget|sh|bash|nc)\\b|;\\s*(?:curl|wget|bash)\\s+)"
+      ],
+      "transforms": []
+    }
+  ]
+}

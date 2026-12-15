@@ -1,0 +1,31 @@
+id: SCREAM-WEB-024
+title: Python Pickle & Unsafe YAML Object Deserialization Marker
+category: web_owasp
+severity: critical
+status: stable
+description: Detects unsafe YAML object-instantiation tags or Python pickle execution markers inside HTTP request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Software and Data Integrity Failures
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: contains
+      values:
+        - "!!python/object"
+        - "!!python/object/apply"
+        - "!!javax.script.scriptenginemanager"
+        - "tag:yaml.org,2002:python/object"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Untrusted external HTTP payloads should never carry YAML constructor execution tags; safe to enforce in block mode.
+ai_training:
+  intent_label: unsafe_yaml_pickle_deserialization
+  detection_rationale: YAML object-apply tags inside HTTP bodies target unsafe YAML loaders for remote code execution.
+  benign_counterexample_note: Plain YAML configuration files parsed with safe_load without language-specific object tags.

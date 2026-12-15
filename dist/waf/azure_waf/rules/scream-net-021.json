@@ -1,0 +1,26 @@
+{
+  "name": "SCREAMNET021",
+  "priority": 780,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|/)\\.ssh/(?:id_rsa|id_ed25519|authorized_keys)$",
+        "(?i)(?:^|/)(?:keystore\\.jks|wp-config\\.php\\.(?:bak|old|swp)|config\\.php~|web\\.config\\.bak)$"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

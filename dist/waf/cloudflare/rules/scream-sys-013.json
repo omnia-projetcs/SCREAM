@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-013",
+  "description": "SCREAM-SYS-013: ML Notebook Kernel Execution Correlated With Host GPU Compute Anomaly",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/kernels|api/jobs|api/terminals)(?:/|$)\")"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-018: Sensitive Credential & Secret Exposure in URL Query String",
+  "enabled": true,
+  "priority": 180,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "QueryString matches \"(?i)(?:^|&)(?:client_secret|aws_secret_access_key|private_key|db_password)=[^&]{8,}\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-018",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

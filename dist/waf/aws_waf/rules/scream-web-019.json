@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-019-ssi_esi_injection",
-  "Priority": 970,
+  "Priority": 1130,
   "Action": {
     "Block": {}
   },

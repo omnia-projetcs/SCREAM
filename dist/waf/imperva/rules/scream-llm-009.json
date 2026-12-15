@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-009: Exposed Agentic Pentest Console & Orchestrator Route Probing",
   "enabled": true,
-  "priority": 440,
+  "priority": 520,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL starts-with \"/api/intents\" | URL starts-with \"/api/exploration-graph\" | URL starts-with \"/api/asset-graph\" | URL starts-with \"/api/campaigns/workers\")",
   "metadata": {

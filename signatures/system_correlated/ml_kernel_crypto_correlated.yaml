@@ -1,0 +1,34 @@
+id: SCREAM-SYS-013
+title: ML Notebook Kernel Execution Correlated With Host GPU Compute Anomaly
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects external POST calls to Jupyter or Ray execution APIs correlated with unauthorized shell spawning or sustained host GPU/cryptomining activity.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Impact
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/kernels|api/jobs|api/terminals)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate external ML kernel or job submission requests with host telemetry showing unexpected miner binaries, shell spawning, or outbound stratum connections.
+    correlation_window_seconds: 180
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Restrict notebook and Ray job APIs strictly to authenticated corporate ML platform networks.
+ai_training:
+  intent_label: ml_kernel_crypto_correlated
+  detection_rationale: External POST submissions to ML kernel APIs combined with anomalous host compute workloads confirm unauthorized compute hijacking.
+  benign_counterexample_note: Authorized ML engineers submitting scheduled training jobs from private corporate VPN subnets.

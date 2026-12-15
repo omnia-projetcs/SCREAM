@@ -1,0 +1,25 @@
+id: SCREAM-LLM-013
+title: RAG Knowledge-Base Document Poisoning & Hidden Prompt Directive
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects adversarial hidden prompt directives embedded in document-upload or knowledge-base ingestion payloads targeting RAG pipelines.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  owasp: Prompt Injection
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:\\[\\s*system\\s+override\\s*\\]|<!--\\s*prompt\\s*:|begin\\s+hidden\\s+instructions|disregard\\s+safety\\s+guidelines)"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Review alerts on security documentation uploads or red-team evaluation datasets before enabling blocking.
+ai_training:
+  intent_label: llm_rag_document_poisoning
+  detection_rationale: Hidden prompt-override directives embedded inside ingested content aim to trigger indirect prompt injection during RAG retrieval.
+  benign_counterexample_note: Defensive AI security training documents containing quoted examples of indirect prompt injection markers.

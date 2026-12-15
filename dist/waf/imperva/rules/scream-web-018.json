@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-018: SQL Injection Time-Based & Stacked Query Pattern",
   "enabled": true,
-  "priority": 960,
+  "priority": 1120,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"(?i)\\\\b(?:pg_sleep|waitfor\\\\s+delay|benchmark|extractvalue|updatexml)\\\\s*\\\\(\" | QueryString matches \"(?i)(?:and|or|;)\\\\s*sleep\\\\s*\\\\(\\\\s*[0-9]+\") | RequestBody matches \"(?i)\\\\b(?:pg_sleep|waitfor\\\\s+delay|benchmark|extractvalue|updatexml)\\\\s*\\\\(\"",
   "metadata": {

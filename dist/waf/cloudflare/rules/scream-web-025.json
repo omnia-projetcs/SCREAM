@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-025",
+  "description": "SCREAM-WEB-025: Spring Expression Language (SpEL) Runtime Invocation Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\") or (url_decode(http.request.body.raw) matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\")"
+}

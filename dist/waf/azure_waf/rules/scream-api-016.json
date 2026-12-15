@@ -1,0 +1,51 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI016Cond1",
+      "priority": 160,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)\"(?:jku|x5u)\"\\s*:\\s*\"https?://",
+            "(?i)\"kid\"\\s*:\\s*\"[^\"]{0,60}\\.\\./"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI016Cond2",
+      "priority": 161,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Authorization"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "ImprdSI6Imh0dHA",
+            "Ing1dSI6Imh0dHA"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

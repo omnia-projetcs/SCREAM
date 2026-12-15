@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-023: SAML XML Assertion Wrapping & Comment Truncation Pattern",
+  "enabled": true,
+  "priority": 1170,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(RequestBody matches \"(?i)<(?:saml[2]?:)?nameid[^>]{0,80}>[^<]{1,80}<!--\" | RequestBody matches \"(?i)<(?:saml[2]?:)?assertion\\\\b[\\\\s\\\\S]{1,400}<(?:saml[2]?:)?assertion\\\\b\")",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-023",
+    "category": "web_owasp",
+    "severity": "critical"
+  }
+}

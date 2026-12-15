@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-010: Web-Proxy Tunnel Upgrade Correlated With Internal Pivot Traffic",
   "enabled": true,
-  "priority": 770,
+  "priority": 910,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(HeaderName == \"X-CMD\" & HeaderValue == \"CONNECT\") | (HeaderName == \"X-TARGET\" & HeaderValue matches \"^[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\")",
   "metadata": {

@@ -1,6 +1,6 @@
 {
   "name": "SCREAMNET019",
-  "priority": 660,
+  "priority": 760,
   "ruleType": "MatchRule",
   "action": "JSChallenge",
   "state": "Enabled",

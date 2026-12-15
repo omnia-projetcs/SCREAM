@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-015: Host Header Override & Web Cache Poisoning Pattern",
   "enabled": true,
-  "priority": 930,
+  "priority": 1090,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(HeaderName == \"X-Forwarded-Host\" & HeaderValue matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\") | (HeaderName == \"X-Host\" & HeaderValue matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\")",
   "metadata": {

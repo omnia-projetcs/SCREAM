@@ -1,0 +1,28 @@
+{
+  "name": "SCREAMWEB024",
+  "priority": 1180,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "!!python/object",
+        "!!python/object/apply",
+        "!!javax.script.scriptenginemanager",
+        "tag:yaml.org,2002:python/object"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

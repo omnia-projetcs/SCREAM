@@ -1,6 +1,6 @@
 {
   "name": "SCREAMSYS008",
-  "priority": 750,
+  "priority": 890,
   "ruleType": "RateLimitRule",
   "action": "Block",
   "state": "Enabled",

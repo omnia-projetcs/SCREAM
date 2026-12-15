@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-013-open_redirect",
-  "Priority": 910,
+  "Priority": 1070,
   "Action": {
     "Count": {}
   },

@@ -1,0 +1,32 @@
+id: SCREAM-API-016
+title: JWT External Key URL (JKU / X5U) & KID Header Tampering Pattern
+category: api_abuse
+severity: high
+status: stable
+description: Detects JSON or auth payloads injecting external JWK/X.509 key-set URLs or path-traversal kid parameters to spoof JWT signature verification.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Broken Authentication
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"(?:jku|x5u)\"\\s*:\\s*\"https?://"
+        - "(?i)\"kid\"\\s*:\\s*\"[^\"]{0,60}\\.\\./"
+    - field: header
+      header_name: Authorization
+      operator: contains
+      values:
+        - "ImprdSI6Imh0dHA"
+        - "Ing1dSI6Imh0dHA"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude identity-provider federation metadata endpoints if they legitimately exchange JWK documentation objects.
+ai_training:
+  intent_label: jwt_jku_kid_tampering
+  detection_rationale: Supplying attacker-controlled jku/x5u key URLs or traversal kid values attempts to bypass cryptographic JWT verification.
+  benign_counterexample_note: Authorized IdP configuration consoles registering trusted enterprise OIDC JWKS endpoints.

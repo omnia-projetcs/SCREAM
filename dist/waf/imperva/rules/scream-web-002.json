@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
   "enabled": true,
-  "priority": 800,
+  "priority": 960,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"(?i)<\\\\s*script\\\\b\" | QueryString matches \"(?i)(?:<[^>]{0,80}\\\\bon(?:error|load|mouseover)\\\\s*=|\\\\bon(?:error|load|mouseover)\\\\s*=\\\\s*['\\\"]?\\\\s*(?:alert|prompt|confirm|eval|javascript:|fetch|document\\\\.))\") | RequestBody matches \"(?i)<\\\\s*script\\\\b\"",
   "metadata": {

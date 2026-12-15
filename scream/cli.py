@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -12,7 +13,7 @@ from scream.dataset import export_jsonl
 from scream.exploitdb import fetch_exploitdb_csv, import_exploitdb_signatures
 from scream.models import load_signatures
 from scream.report import write_html_report
-from scream.scanner import load_allowlist, scan_log_file
+from scream.scanner import load_allowlist, scan_log_file, scan_result_to_dict
 from scream.validator import validate_directory
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
@@ -136,8 +137,8 @@ def _cmd_export_jsonl(args: argparse.Namespace) -> int:
 
 def _cmd_scan(args: argparse.Namespace) -> int:
     log_path = Path(args.log_file)
-    if not log_path.is_file():
-        print(f"[ERROR] Log file not found: {log_path}", file=sys.stderr)
+    if not log_path.exists():
+        print(f"[ERROR] Log path not found: {log_path}", file=sys.stderr)
         return 1
 
     sig_dir = Path(args.signatures)
@@ -165,6 +166,14 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         f"{len(result.findings)} finding(s) across {len(result.triggered_signatures)} signature(s)"
     )
     print(f"[HTML] Report written to {out_path}")
+    if args.json_out:
+        json_path = Path(args.json_out)
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        json_path.write_text(
+            json.dumps(scan_result_to_dict(result), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[JSON] Findings written to {json_path}")
     return 0
 
 
@@ -387,6 +396,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--allowlist",
         default=None,
         help="Optional YAML/JSON allowlist file to exempt trusted IPs, URI prefixes, or rule IDs.",
+    )
+    p_scan.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional JSON output path for SIEM/SOAR machine-readable findings.",
     )
     p_scan.set_defaults(func=_cmd_scan)
 

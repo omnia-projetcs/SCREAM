@@ -1,0 +1,22 @@
+{
+  "name": "SCREAMLLM013",
+  "priority": 560,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:\\[\\s*system\\s+override\\s*\\]|<!--\\s*prompt\\s*:|begin\\s+hidden\\s+instructions|disregard\\s+safety\\s+guidelines)"
+      ],
+      "transforms": []
+    }
+  ]
+}

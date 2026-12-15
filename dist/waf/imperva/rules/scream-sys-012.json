@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-SYS-012: CI/CD Webhook Payload Injection Correlated With Runner Execution",
+  "enabled": true,
+  "priority": 930,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:webhooks|github-webhook|gitlab-webhook|api/v4/jobs)(?:/|$)\" & RequestBody matches \"(?i)(?:\\\\$\\\\([^)]{1,60}(?:curl|wget|sh|bash|nc)\\\\b|;\\\\s*(?:curl|wget|bash)\\\\s+)\"",
+  "metadata": {
+    "scream_id": "SCREAM-SYS-012",
+    "category": "system_correlated",
+    "severity": "critical"
+  }
+}

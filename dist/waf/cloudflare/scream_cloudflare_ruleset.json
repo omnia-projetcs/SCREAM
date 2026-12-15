@@ -151,6 +151,27 @@
       "expression": "((url_decode(http.request.uri.query) matches \"(?i)(?:^|&)id=[^&]{0,64}&(?:[^&]{0,64}&){0,5}id=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)role=[^&]{0,64}&(?:[^&]{0,64}&){0,5}role=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)user=[^&]{0,64}&(?:[^&]{0,64}&){0,5}user=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)account=[^&]{0,64}&(?:[^&]{0,64}&){0,5}account=\") or (url_decode(http.request.uri.query) matches \"(?i)(?:^|&)amount=[^&]{0,64}&(?:[^&]{0,64}&){0,5}amount=\"))"
     },
     {
+      "ref": "SCREAM-API-016",
+      "description": "SCREAM-API-016: JWT External Key URL (JKU / X5U) & KID Header Tampering Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.request.body.raw matches \"(?i)\\\"(?:jku|x5u)\\\"\\\\s*:\\\\s*\\\"https?://\") or (http.request.body.raw matches \"(?i)\\\"kid\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,60}\\\\.\\\\./\")) or ((http.request.headers[\"authorization\"][0] contains \"ImprdSI6Imh0dHA\") or (http.request.headers[\"authorization\"][0] contains \"Ing1dSI6Imh0dHA\"))"
+    },
+    {
+      "ref": "SCREAM-API-017",
+      "description": "SCREAM-API-017: gRPC Server Reflection External Enumeration Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(starts_with(lower(http.request.uri.path), \"/grpc.reflection.v1alpha.serverreflection/\") or starts_with(lower(http.request.uri.path), \"/grpc.reflection.v1.serverreflection/\"))"
+    },
+    {
+      "ref": "SCREAM-API-018",
+      "description": "SCREAM-API-018: Sensitive Credential & Secret Exposure in URL Query String",
+      "enabled": true,
+      "action": "log",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:client_secret|aws_secret_access_key|private_key|db_password)=[^&]{8,}\")"
+    },
+    {
       "ref": "SCREAM-CVE-001",
       "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
       "enabled": true,
@@ -291,6 +312,41 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v2/cmdb/system/admin(?:/|$)\") or (http.user_agent eq \"Report Runner\")"
     },
     {
+      "ref": "SCREAM-CVE-021",
+      "description": "SCREAM-CVE-021: Geospatial Server Property Expression Probing (GeoServer Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/geoserver/(?:wfs|ows|wms)(?:/|$)\") and (url_decode(http.request.uri.query) matches \"(?i)(?:java\\\\.lang\\\\.runtime|getruntime\\\\(|processbuilder)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-022",
+      "description": "SCREAM-CVE-022: CI Build Server Authentication Bypass Route Probing (TeamCity Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.query)) matches \"(?i)(?:^|&)jsp=/app/rest/\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/app/rest/users/id:[0-9]+/tokens(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-023",
+      "description": "SCREAM-CVE-023: ERP WebTools ProgramExport Auth Bypass Probing (Apache OFBiz Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/webtools/control/(?:main|forgotpassword|checklogin)/programexport(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-024",
+      "description": "SCREAM-CVE-024: Kubernetes Ingress-NGINX Admission Directive Injection Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.body.raw) contains \"admissionreview\") and (http.request.body.raw matches \"(?i)(?:ssl_engine|configuration-snippet|auth-url[^\\\"\\\\n]{0,80}#)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-025",
+      "description": "SCREAM-CVE-025: SharePoint ToolPane Anonymous Access Probing Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)/_layouts/(?:15/)?toolpane\\\\.aspx\") and (lower(url_decode(http.request.uri.query)) contains \"displaymode=edit\")"
+    },
+    {
       "ref": "SCREAM-LLM-001",
       "description": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
       "enabled": true,
@@ -405,6 +461,20 @@
       "enabled": true,
       "action": "log",
       "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:mcp|sse|api/mcp)(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"method\\\"\\\\s*:\\\\s*\\\"(?:tools/call|tools/list|resources/read)\\\"\")"
+    },
+    {
+      "ref": "SCREAM-LLM-013",
+      "description": "SCREAM-LLM-013: RAG Knowledge-Base Document Poisoning & Hidden Prompt Directive",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.body.raw matches \"(?i)(?:\\\\[\\\\s*system\\\\s+override\\\\s*\\\\]|<!--\\\\s*prompt\\\\s*:|begin\\\\s+hidden\\\\s+instructions|disregard\\\\s+safety\\\\s+guidelines)\")"
+    },
+    {
+      "ref": "SCREAM-LLM-014",
+      "description": "SCREAM-LLM-014: Exposed Self-Hosted LLM Inference Server Probing (Ollama Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/(?:pull|push|generate|create|blobs/sha256:)(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"(?:model|name)\\\"\\\\s*:\\\\s*\\\"[a-z0-9._:/-]+\\\"\")"
     },
     {
       "ref": "SCREAM-NET-001",
@@ -547,6 +617,34 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ctc/servlet/com\\\\.sap\\\\.ctc\\\\.util\\\\.configservlet|irj/portal|webdynpro/dispatcher/sap\\\\.com/|sap/bc/webdynpro/)\")"
     },
     {
+      "ref": "SCREAM-NET-021",
+      "description": "SCREAM-NET-021: Exposed SSH Key, Keystore & Config Backup File Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)\\\\.ssh/(?:id_rsa|id_ed25519|authorized_keys)$\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)(?:keystore\\\\.jks|wp-config\\\\.php\\\\.(?:bak|old|swp)|config\\\\.php~|web\\\\.config\\\\.bak)$\"))"
+    },
+    {
+      "ref": "SCREAM-NET-022",
+      "description": "SCREAM-NET-022: Exposed ML & AI Compute Orchestrator Probing (Ray / MLflow / Jupyter)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/jobs|ajax-api/2\\\\.0/mlflow|api/kernels|terminals/websocket)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-NET-023",
+      "description": "SCREAM-NET-023: Exposed Observability, Profiling & Trace Console Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:app/kibana|api/console/proxy|zipkin/api/v2/services|debug/pprof)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-NET-024",
+      "description": "SCREAM-NET-024: Embedded ICS, IP Camera & Printer Web Panel Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:portal/portal\\\\.mwsl|isapi/system/deviceinfo|cgi-bin/snapshot\\\\.cgi|hp/device/internalpages)(?:/|$)\")"
+    },
+    {
       "ref": "SCREAM-SYS-001",
       "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
@@ -638,6 +736,20 @@
       "enabled": true,
       "action": "block",
       "expression": "(http.request.method eq \"GET\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\\\.(?:sql|sql\\\\.gz|dump|bak)$\")"
+    },
+    {
+      "ref": "SCREAM-SYS-012",
+      "description": "SCREAM-SYS-012: CI/CD Webhook Payload Injection Correlated With Runner Execution",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:webhooks|github-webhook|gitlab-webhook|api/v4/jobs)(?:/|$)\") and (http.request.body.raw matches \"(?i)(?:\\\\$\\\\([^)]{1,60}(?:curl|wget|sh|bash|nc)\\\\b|;\\\\s*(?:curl|wget|bash)\\\\s+)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-013",
+      "description": "SCREAM-SYS-013: ML Notebook Kernel Execution Correlated With Host GPU Compute Anomaly",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/kernels|api/jobs|api/terminals)(?:/|$)\")"
     },
     {
       "ref": "SCREAM-WEB-001",
@@ -792,6 +904,34 @@
       "enabled": true,
       "action": "log",
       "expression": "(http.request.body.raw matches \"(?i)[\\\"']\\\\s*[=+@-](?:cmd\\\\||hyperlink\\\\(|importxml\\\\(|webservice\\\\()\")"
+    },
+    {
+      "ref": "SCREAM-WEB-023",
+      "description": "SCREAM-WEB-023: SAML XML Assertion Wrapping & Comment Truncation Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((url_decode(http.request.body.raw) matches \"(?i)<(?:saml[2]?:)?nameid[^>]{0,80}>[^<]{1,80}<!--\") or (url_decode(http.request.body.raw) matches \"(?i)<(?:saml[2]?:)?assertion\\\\b[\\\\s\\\\S]{1,400}<(?:saml[2]?:)?assertion\\\\b\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-024",
+      "description": "SCREAM-WEB-024: Python Pickle & Unsafe YAML Object Deserialization Marker",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.body.raw)) contains \"!!python/object\") or (lower(url_decode(http.request.body.raw)) contains \"!!python/object/apply\") or (lower(url_decode(http.request.body.raw)) contains \"!!javax.script.scriptenginemanager\") or (lower(url_decode(http.request.body.raw)) contains \"tag:yaml.org,2002:python/object\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-025",
+      "description": "SCREAM-WEB-025: Spring Expression Language (SpEL) Runtime Invocation Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\") or (url_decode(http.request.body.raw) matches \"(?i)T\\\\(\\\\s*java\\\\.lang\\\\.(?:Runtime|ProcessBuilder|System)\\\\s*\\\\)\")"
+    },
+    {
+      "ref": "SCREAM-WEB-026",
+      "description": "SCREAM-WEB-026: Cross-Site WebSocket Hijacking (CSWSH) Suspicious Origin Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.headers[\"upgrade\"][0]) eq \"websocket\") and (http.request.headers[\"origin\"][0] matches \"(?i)^(?:null|file://)\")"
     }
   ]
 }

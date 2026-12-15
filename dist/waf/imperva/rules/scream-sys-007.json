@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
   "enabled": true,
-  "priority": 740,
+  "priority": 880,
   "action": "RULE_ACTION_CAPTCHA",
   "filter": "User-Agent matches \"(?i)(?:^|[\\\\s/(])(?:artex|go-http-client|playwright|python-httpx)(?:$|[-/\\\\s0-9)])\" & URL matches \"(?i)^/(?:api/intents|api/exploration-graph|admin|console|actuator/(?:env|heapdump|mappings))(?:/|$)\"",
   "metadata": {

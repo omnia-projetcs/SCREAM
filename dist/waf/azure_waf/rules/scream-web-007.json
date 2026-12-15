@@ -1,6 +1,6 @@
 {
   "name": "SCREAMWEB007",
-  "priority": 850,
+  "priority": 1010,
   "ruleType": "MatchRule",
   "action": "Block",
   "state": "Enabled",

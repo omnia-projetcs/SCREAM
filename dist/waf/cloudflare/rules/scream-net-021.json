@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-021",
+  "description": "SCREAM-NET-021: Exposed SSH Key, Keystore & Config Backup File Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)\\\\.ssh/(?:id_rsa|id_ed25519|authorized_keys)$\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)(?:^|/)(?:keystore\\\\.jks|wp-config\\\\.php\\\\.(?:bak|old|swp)|config\\\\.php~|web\\\\.config\\\\.bak)$\"))"
+}

@@ -2,7 +2,7 @@
   "customRules": [
     {
       "name": "SCREAMSYS010Cond1",
-      "priority": 770,
+      "priority": 910,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -25,7 +25,7 @@
     },
     {
       "name": "SCREAMSYS010Cond2",
-      "priority": 771,
+      "priority": 911,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",

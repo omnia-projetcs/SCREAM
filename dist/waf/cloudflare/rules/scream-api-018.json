@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-018",
+  "description": "SCREAM-API-018: Sensitive Credential & Secret Exposure in URL Query String",
+  "enabled": true,
+  "action": "log",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:client_secret|aws_secret_access_key|private_key|db_password)=[^&]{8,}\")"
+}

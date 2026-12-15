@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-012",
+  "description": "SCREAM-SYS-012: CI/CD Webhook Payload Injection Correlated With Runner Execution",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:webhooks|github-webhook|gitlab-webhook|api/v4/jobs)(?:/|$)\") and (http.request.body.raw matches \"(?i)(?:\\\\$\\\\([^)]{1,60}(?:curl|wget|sh|bash|nc)\\\\b|;\\\\s*(?:curl|wget|bash)\\\\s+)\")"
+}

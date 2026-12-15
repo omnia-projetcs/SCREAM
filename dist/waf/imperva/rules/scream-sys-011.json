@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-011: Sensitive Archive Download Correlated With Host Database Dump",
   "enabled": true,
-  "priority": 780,
+  "priority": 920,
   "action": "RULE_ACTION_BLOCK",
   "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)/(?:db|database|mysql|postgres|mongo|pg)[_-]?(?:backup|dump|export)?[a-z0-9_-]*\\\\.(?:sql|sql\\\\.gz|dump|bak)$\"",
   "metadata": {

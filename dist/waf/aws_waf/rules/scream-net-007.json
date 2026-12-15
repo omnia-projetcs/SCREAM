@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-007-edb_jenkins_cli_probing",
-  "Priority": 540,
+  "Priority": 640,
   "Action": {
     "Block": {}
   },

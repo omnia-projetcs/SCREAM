@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-007-xxe",
-  "Priority": 850,
+  "Priority": 1010,
   "Action": {
     "Block": {}
   },

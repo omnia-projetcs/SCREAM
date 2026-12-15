@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-008: Agentic Worker High-Speed Recon & Error-Correction Burst",
   "enabled": true,
-  "priority": 430,
+  "priority": 510,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "(User-Agent contains \"go-http-client\" | User-Agent contains \"python-httpx\" | User-Agent contains \"python-requests\" | User-Agent contains \"aiohttp\" | User-Agent contains \"curl/\" | User-Agent contains \"wget/\") & (URL starts-with \"/admin\" | URL starts-with \"/console\" | URL starts-with \"/debug\" | URL starts-with \"/metrics\" | URL starts-with \"/graphql\" | URL starts-with \"/api/\" | URL starts-with \"/.env\")",
   "metadata": {

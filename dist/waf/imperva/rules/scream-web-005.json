@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-005: NoSQL Query Operator Injection Pattern",
   "enabled": true,
-  "priority": 830,
+  "priority": 990,
   "action": "RULE_ACTION_BLOCK",
   "filter": "QueryString matches \"(?i)\\\\[(?:\\\\$ne|\\\\$gt|\\\\$gte|\\\\$lt|\\\\$lte|\\\\$regex|\\\\$where)\\\\]\" | RequestBody matches \"(?i)\\\"(?:\\\\$ne|\\\\$gt|\\\\$where|\\\\$regex)\\\"\\\\s*:\"",
   "metadata": {

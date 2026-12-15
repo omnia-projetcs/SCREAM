@@ -1,0 +1,28 @@
+id: SCREAM-WEB-023
+title: SAML XML Assertion Wrapping & Comment Truncation Pattern
+category: web_owasp
+severity: critical
+status: experimental
+description: Detects XML comment injection inside NameID tags or duplicate Assertion elements within SAML authentication payloads.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Broken Authentication
+detection:
+  logic: any
+  conditions:
+    - field: body
+      operator: regex
+      values:
+        - "(?i)<(?:saml[2]?:)?nameid[^>]{0,80}>[^<]{1,80}<!--"
+        - "(?i)<(?:saml[2]?:)?assertion\\b[\\s\\S]{1,400}<(?:saml[2]?:)?assertion\\b"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate SAML IdP responses do not embed XML comments inside NameID values; validate before blocking multi-assertion IdPs.
+ai_training:
+  intent_label: saml_xml_signature_wrapping
+  detection_rationale: Embedded comments inside SAML NameID elements or nested assertions signal XML signature wrapping and SSO bypass attempts.
+  benign_counterexample_note: Standard single-assertion SAML 2.0 responses signed by enterprise identity providers.

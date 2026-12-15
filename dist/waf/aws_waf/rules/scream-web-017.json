@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-017-php_wrapper_rfi",
-  "Priority": 950,
+  "Priority": 1110,
   "Action": {
     "Block": {}
   },

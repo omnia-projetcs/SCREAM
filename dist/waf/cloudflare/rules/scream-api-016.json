@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-016",
+  "description": "SCREAM-API-016: JWT External Key URL (JKU / X5U) & KID Header Tampering Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.body.raw matches \"(?i)\\\"(?:jku|x5u)\\\"\\\\s*:\\\\s*\\\"https?://\") or (http.request.body.raw matches \"(?i)\\\"kid\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,60}\\\\.\\\\./\")) or ((http.request.headers[\"authorization\"][0] contains \"ImprdSI6Imh0dHA\") or (http.request.headers[\"authorization\"][0] contains \"Ing1dSI6Imh0dHA\"))"
+}

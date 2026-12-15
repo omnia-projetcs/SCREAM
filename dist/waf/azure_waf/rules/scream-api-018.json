@@ -1,0 +1,24 @@
+{
+  "name": "SCREAMAPI018",
+  "priority": 180,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|&)(?:client_secret|aws_secret_access_key|private_key|db_password)=[^&]{8,}"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

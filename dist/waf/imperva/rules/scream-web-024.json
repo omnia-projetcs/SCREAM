@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-024: Python Pickle & Unsafe YAML Object Deserialization Marker",
+  "enabled": true,
+  "priority": 1180,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(RequestBody contains \"!!python/object\" | RequestBody contains \"!!python/object/apply\" | RequestBody contains \"!!javax.script.scriptenginemanager\" | RequestBody contains \"tag:yaml.org,2002:python/object\")",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-024",
+    "category": "web_owasp",
+    "severity": "critical"
+  }
+}

@@ -1,0 +1,28 @@
+id: SCREAM-API-017
+title: gRPC Server Reflection External Enumeration Probing
+category: api_abuse
+severity: medium
+status: stable
+description: Detects external HTTP/2 requests invoking gRPC Server Reflection endpoints to enumerate internal protobuf service schemas.
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Reconnaissance
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/grpc.reflection.v1alpha.serverreflection/"
+        - "/grpc.reflection.v1.serverreflection/"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Disable gRPC reflection on public production ingress and restrict developer grpcurl tooling to staging networks.
+ai_training:
+  intent_label: grpc_reflection_enumeration
+  detection_rationale: Calling ServerReflectionInfo externally allows attackers to dump all exposed gRPC methods and protobuf message schemas.
+  benign_counterexample_note: Internal developer debugging with grpcurl against non-production staging microservices.

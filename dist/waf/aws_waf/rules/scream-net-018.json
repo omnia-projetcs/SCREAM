@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-018-http_reverse_tunnel_proxy",
-  "Priority": 650,
+  "Priority": 750,
   "Action": {
     "Block": {}
   },

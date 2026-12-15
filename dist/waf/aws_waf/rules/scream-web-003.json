@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-003-path_traversal",
-  "Priority": 810,
+  "Priority": 970,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,36 @@
+id: SCREAM-CVE-025
+title: SharePoint ToolPane Anonymous Access Probing Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects suspicious external requests targeting SharePoint ToolPane.aspx paired with SignOut referer or edit-mode parameters.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2025-53770
+  port: 443
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/_layouts/(?:15/)?toolpane\\.aspx"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: query
+      operator: contains
+      values:
+        - "displaymode=edit"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Enforce authenticated corporate SSO and restrict /_layouts/15/ToolPane.aspx on externally exposed SharePoint farms.
+ai_training:
+  intent_label: cve_sharepoint_toolpane_probe
+  detection_rationale: External requests reaching ToolPane.aspx with DisplayMode=Edit indicate probing for unauthenticated SharePoint deserialization.
+  benign_counterexample_note: Authenticated SharePoint site designers editing web parts inside corporate intranet sessions.

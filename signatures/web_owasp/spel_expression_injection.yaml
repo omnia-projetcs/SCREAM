@@ -1,0 +1,33 @@
+id: SCREAM-WEB-025
+title: Spring Expression Language (SpEL) Runtime Invocation Pattern
+category: web_owasp
+severity: critical
+status: stable
+description: Detects Spring Expression Language runtime reflection calls inside HTTP query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)T\\(\\s*java\\.lang\\.(?:Runtime|ProcessBuilder|System)\\s*\\)"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)T\\(\\s*java\\.lang\\.(?:Runtime|ProcessBuilder|System)\\s*\\)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Very low false-positive risk outside Java programming documentation or developer Q&A forums.
+ai_training:
+  intent_label: spel_expression_injection
+  detection_rationale: SpEL type-reference expressions invoking Java Runtime or ProcessBuilder signal remote expression evaluation attempts.
+  benign_counterexample_note: Engineering knowledge bases discussing Spring SpEL security guidelines in authenticated posts.

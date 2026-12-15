@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-017: gRPC Server Reflection External Enumeration Probing",
+  "enabled": true,
+  "priority": 170,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(URL starts-with \"/grpc.reflection.v1alpha.serverreflection/\" | URL starts-with \"/grpc.reflection.v1.serverreflection/\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-017",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

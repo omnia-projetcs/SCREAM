@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import gzip
 import html as html_lib
 import json
 import re
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 from urllib.parse import unquote, urlsplit
 
 import yaml
@@ -305,6 +307,68 @@ def _extract_field(entry: LogEntry, cond: Condition) -> str:
     return ""
 
 
+@lru_cache(maxsize=2048)
+def _compile_regex(pattern: str) -> re.Pattern[str]:
+    return re.compile(pattern)
+
+
+def _open_log_lines(path: Path) -> Iterator[tuple[str, int, str]]:
+    """Yield (source_name, line_number, line) for a plain file, .gz archive, or directory of logs."""
+    files = sorted(p for p in path.rglob("*") if p.is_file()) if path.is_dir() else [path]
+    for file_path in files:
+        opener = gzip.open if file_path.suffix == ".gz" else open
+        with opener(file_path, "rt", encoding="utf-8", errors="replace") as handle:
+            for line_number, raw_line in enumerate(handle, start=1):
+                yield file_path.name, line_number, raw_line
+
+
+def scan_result_to_dict(result: ScanResult) -> dict[str, Any]:
+    """Serialize a ScanResult into a clean JSON-ready dictionary for SIEM/SOAR pipelines."""
+    return {
+        "source": str(result.source_path),
+        "scanned_at": result.scanned_at.isoformat(),
+        "signatures_loaded": result.signatures_loaded,
+        "total_lines": result.total_lines,
+        "parsed_entries": result.parsed_entries,
+        "unparsed_lines": result.unparsed_lines,
+        "total_findings": len(result.findings),
+        "severity_counts": dict(result.severity_counts),
+        "category_counts": dict(result.category_counts),
+        "signature_counts": dict(result.signature_counts),
+        "top_source_ips": [
+            {"ip": ip, "count": count} for ip, count in result.top_source_ips
+        ],
+        "findings": [
+            {
+                "signature_id": f.signature.id,
+                "title": f.signature.title,
+                "category": f.signature.category,
+                "severity": f.signature.severity,
+                "recommended_action": f.signature.waf_recommendation.default_action,
+                "line_number": f.line_number,
+                "timestamp": f.timestamp_raw,
+                "client_ip": f.client_ip,
+                "method": f.method,
+                "uri": f.uri,
+                "query": f.query,
+                "status_code": f.status_code,
+                "user_agent": f.user_agent,
+                "rate_count": f.rate_count,
+                "matched_conditions": [
+                    {
+                        "field": mc.field,
+                        "operator": mc.operator,
+                        "pattern": mc.pattern,
+                        "excerpt": mc.excerpt,
+                    }
+                    for mc in f.matched_conditions
+                ],
+            }
+            for f in result.findings
+        ],
+    }
+
+
 def _evaluate_condition(entry: LogEntry, cond: Condition) -> MatchedCondition | None:
     raw_val = _extract_field(entry, cond)
     if not raw_val:
@@ -321,7 +385,7 @@ def _evaluate_condition(entry: LogEntry, cond: Condition) -> MatchedCondition | 
         elif cond.operator == "starts_with":
             matched = val.startswith(cmp_pattern)
         elif cond.operator == "regex":
-            matched = re.search(pattern, val) is not None
+            matched = _compile_regex(pattern).search(val) is not None
 
         if matched:
             excerpt = raw_val if len(raw_val) <= 140 else raw_val[:137] + "..."
@@ -401,81 +465,79 @@ def scan_log_file(
     # Track already alerted windows to avoid spamming one finding per burst line after threshold
     rate_alerted_at: dict[tuple[str, str], int] = {}
 
-    with log_path.open("r", encoding="utf-8", errors="replace") as handle:
-        for line_number, raw_line in enumerate(handle, start=1):
-            if not raw_line.strip():
+    for _source_name, line_number, raw_line in _open_log_lines(log_path):
+        if not raw_line.strip():
+            continue
+        total_lines += 1
+        entry = parse_log_line(raw_line, line_number)
+        if entry is None:
+            unparsed_lines += 1
+            continue
+        parsed_entries += 1
+
+        if allowlist:
+            if entry.client_ip in allowlist.allowlist_ips:
                 continue
-            total_lines += 1
-            entry = parse_log_line(raw_line, line_number)
-            if entry is None:
-                unparsed_lines += 1
+            low_uri = entry.uri.lower()
+            if any(low_uri.startswith(p) for p in allowlist.exclude_uri_prefixes):
                 continue
-            parsed_entries += 1
 
-            if allowlist:
-                if entry.client_ip in allowlist.allowlist_ips:
-                    continue
-                low_uri = entry.uri.lower()
-                if any(low_uri.startswith(p) for p in allowlist.exclude_uri_prefixes):
-                    continue
+        for sig in active_signatures:
+            matched = _match_signature_conditions(entry, sig)
+            if not matched:
+                continue
 
-            for sig in active_signatures:
-                matched = _match_signature_conditions(entry, sig)
-                if not matched:
-                    continue
-
-                rate_count: int | None = None
-                if sig.detection.rate_limit is not None:
-                    rl = sig.detection.rate_limit
-                    threshold = (
-                        rate_threshold_override
-                        if rate_threshold_override is not None
-                        else rl.threshold
-                    )
-                    scope_key = (
-                        entry.client_ip
-                        if rl.scope == "ip"
-                        else f"{entry.client_ip}|{entry.uri.lower()}"
-                    )
-                    bucket_key = (sig.id, scope_key)
-                    window = rate_windows[bucket_key]
-                    now_ts = entry.timestamp.timestamp() if entry.timestamp else None
-                    window.append(now_ts)
-                    if now_ts is not None:
-                        cutoff = now_ts - rl.window_seconds
-                        while window and window[0] is not None and window[0] < cutoff:
-                            window.popleft()
-
-                    current_count = len(window)
-                    if current_count < threshold:
-                        continue
-                    prev_reported = rate_alerted_at.get(bucket_key, 0)
-                    # Emit initial alert at threshold, then re-alert at each full threshold multiple
-                    if prev_reported and current_count < prev_reported + threshold:
-                        continue
-                    rate_alerted_at[bucket_key] = current_count
-                    rate_count = current_count
-
-                raw_excerpt = (
-                    entry.raw_line if len(entry.raw_line) <= 260 else entry.raw_line[:257] + "..."
+            rate_count: int | None = None
+            if sig.detection.rate_limit is not None:
+                rl = sig.detection.rate_limit
+                threshold = (
+                    rate_threshold_override
+                    if rate_threshold_override is not None
+                    else rl.threshold
                 )
-                findings.append(
-                    Finding(
-                        signature=sig,
-                        line_number=entry.line_number,
-                        timestamp_raw=entry.timestamp_raw or "-",
-                        timestamp=entry.timestamp,
-                        client_ip=entry.client_ip,
-                        method=entry.method or "-",
-                        uri=entry.uri or "-",
-                        query=entry.query,
-                        status_code=entry.status_code,
-                        user_agent=entry.user_agent or "-",
-                        matched_conditions=matched,
-                        raw_excerpt=raw_excerpt,
-                        rate_count=rate_count,
-                    )
+                scope_key = (
+                    entry.client_ip
+                    if rl.scope == "ip"
+                    else f"{entry.client_ip}|{entry.uri.lower()}"
                 )
+                bucket_key = (sig.id, scope_key)
+                window = rate_windows[bucket_key]
+                now_ts = entry.timestamp.timestamp() if entry.timestamp else None
+                window.append(now_ts)
+                if now_ts is not None:
+                    cutoff = now_ts - rl.window_seconds
+                    while window and window[0] is not None and window[0] < cutoff:
+                        window.popleft()
+
+                current_count = len(window)
+                if current_count < threshold:
+                    continue
+                prev_reported = rate_alerted_at.get(bucket_key, 0)
+                if prev_reported and current_count < prev_reported + threshold:
+                    continue
+                rate_alerted_at[bucket_key] = current_count
+                rate_count = current_count
+
+            raw_excerpt = (
+                entry.raw_line if len(entry.raw_line) <= 260 else entry.raw_line[:257] + "..."
+            )
+            findings.append(
+                Finding(
+                    signature=sig,
+                    line_number=entry.line_number,
+                    timestamp_raw=entry.timestamp_raw or "-",
+                    timestamp=entry.timestamp,
+                    client_ip=entry.client_ip,
+                    method=entry.method or "-",
+                    uri=entry.uri or "-",
+                    query=entry.query,
+                    status_code=entry.status_code,
+                    user_agent=entry.user_agent or "-",
+                    matched_conditions=matched,
+                    raw_excerpt=raw_excerpt,
+                    rate_count=rate_count,
+                )
+            )
 
     severity_order = ("critical", "high", "medium", "low")
     severity_counts = {sev: 0 for sev in severity_order}
