@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-SYS-016: AI Agent & MCP Tool Execution Correlated With Host Secret Read & Egress",
+  "enabled": true,
+  "priority": 1270,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:api/v[0-9]+/)?(?:agents?|workflows?|mcp|tools)/(?:execute|run|invoke|call)(?:/|$)\" & RequestBody matches \"(?i)(?:shell|bash|python|exec|command|terminal|filesystem)\"",
+  "metadata": {
+    "scream_id": "SCREAM-SYS-016",
+    "category": "system_correlated",
+    "severity": "critical"
+  }
+}

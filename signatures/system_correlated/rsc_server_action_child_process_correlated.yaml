@@ -1,0 +1,38 @@
+id: SCREAM-SYS-017
+title: React Server Action Payload Correlated With Node.js Child Process Spawn
+category: system_correlated
+severity: critical
+status: stable
+description: Detects Next.js or React Server Action POST requests carrying Node.js process execution primitives correlated with unexpected Node.js child shell spawns on the host.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Command and Control
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: header
+      header_name: Next-Action
+      operator: regex
+      values:
+        - "^[a-f0-9]{16,64}$"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:child_process|execsync|spawn|global\\.process|mainmodule)"
+  system_correlation:
+    signal_summary: Correlate Next-Action POST requests containing Node.js execution keywords with host EDR telemetry showing node spawning /bin/sh, curl, wget, or outbound reverse sockets.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate Next.js Server Actions pass serialized UI form values and never contain child_process, execSync, or global.process identifiers.
+ai_training:
+  intent_label: rsc_action_node_spawn_correlated
+  detection_rationale: Next-Action POST payloads referencing child_process or mainModule correlated with Node.js shell spawning signal active React2Shell post-exploitation.
+  benign_counterexample_note: Standard Next.js Server Action form submissions updating application state without Node.js runtime identifiers.

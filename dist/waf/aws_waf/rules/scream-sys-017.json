@@ -1,0 +1,65 @@
+{
+  "Name": "SCREAM-SYS-017-rsc_action_node_spawn_correlated",
+  "Priority": 1280,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "ByteMatchStatement": {
+            "SearchString": "POST",
+            "FieldToMatch": {
+              "Method": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ],
+            "PositionalConstraint": "EXACTLY"
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "^[a-f0-9]{16,64}$",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "next-action"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:child_process|execsync|spawn|global\\.process|mainmodule)",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-SYS-017"
+  }
+}

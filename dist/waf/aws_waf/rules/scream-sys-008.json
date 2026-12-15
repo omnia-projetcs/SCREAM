@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-008-network_worm_lateral_correlated",
-  "Priority": 1030,
+  "Priority": 1190,
   "Action": {
     "Block": {}
   },

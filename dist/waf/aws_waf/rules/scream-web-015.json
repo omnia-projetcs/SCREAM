@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-015-host_header_cache_poisoning",
-  "Priority": 1250,
+  "Priority": 1430,
   "Action": {
     "Block": {}
   },

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-027-exposed_task_orchestrator_probe",
-  "Priority": 950,
+  "Priority": 1080,
   "Action": {
     "Block": {}
   },

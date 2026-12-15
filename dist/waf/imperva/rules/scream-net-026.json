@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-026: Exposed Object Storage Bootstrap & Admin API Probing (MinIO Class)",
   "enabled": true,
-  "priority": 940,
+  "priority": 1070,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/minio/(?:bootstrap/v1/verify|admin/v[0-9]+/)\"",
   "metadata": {

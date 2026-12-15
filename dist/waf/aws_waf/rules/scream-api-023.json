@@ -1,0 +1,48 @@
+{
+  "Name": "SCREAM-API-023-api_ssrf_obfuscated_ip_bypass",
+  "Priority": 230,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/]|$)",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/\"'\\s]|$)",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-023"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-023: Exposed Observability, Profiling & Trace Console Probing",
   "enabled": true,
-  "priority": 910,
+  "priority": 1040,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:app/kibana|api/console/proxy|zipkin/api/v2/services|debug/pprof)(?:/|$)\"",
   "metadata": {

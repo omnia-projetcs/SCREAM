@@ -1,0 +1,40 @@
+id: SCREAM-LLM-017
+title: Langflow Unauthenticated Code Validation Endpoint RCE Probing
+category: ai_llm_abuse
+severity: critical
+status: stable
+description: Detects external HTTP POST requests invoking the Langflow /api/v1/validate/code endpoint with Python code payloads targeted for unauthenticated remote code execution.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-3248
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Improper Output Handling
+  cve: CVE-2025-3248
+  port: 7860
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/api/v[0-9]+/validate/code(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"code\"\\s*:\\s*\""
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Never expose Langflow workflow builders to the public internet without SSO/VPN; restrict /api/v1/validate/code to authenticated internal developers.
+ai_training:
+  intent_label: langflow_code_validate_rce
+  detection_rationale: Unauthenticated POST requests supplying a code field to /api/v1/validate/code exploit Langflow Python exec() evaluation in CVE-2025-3248.
+  benign_counterexample_note: Authenticated ML engineers editing custom Langflow components inside an isolated internal AI platform.

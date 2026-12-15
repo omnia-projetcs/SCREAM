@@ -1,0 +1,38 @@
+{
+  "name": "SCREAMLLM018",
+  "priority": 790,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/mcp-rest/(?:tools/call|test|preview|servers)(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

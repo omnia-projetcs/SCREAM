@@ -1,0 +1,51 @@
+{
+  "name": "SCREAMLLM017",
+  "priority": 780,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/api/v[0-9]+/validate/code(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"code\"\\s*:\\s*\""
+      ],
+      "transforms": []
+    }
+  ]
+}

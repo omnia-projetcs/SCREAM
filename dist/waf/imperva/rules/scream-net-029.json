@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-029: Exposed ComfyUI-Manager Custom Node & Config RCE Probing",
+  "enabled": true,
+  "priority": 1100,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/(?:customnode/install|manager/queue/install|manager/reboot|api/manager/install|api/userdata/comfy\\\\.settings\\\\.json)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-029",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

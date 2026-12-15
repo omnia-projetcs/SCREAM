@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-027-java_freemarker_velocity_ssti",
-  "Priority": 1370,
+  "Priority": 1550,
   "Action": {
     "Block": {}
   },

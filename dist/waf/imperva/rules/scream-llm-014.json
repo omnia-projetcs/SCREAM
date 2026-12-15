@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-014: Exposed Self-Hosted LLM Inference Server Probing (Ollama Class)",
   "enabled": true,
-  "priority": 660,
+  "priority": 750,
   "action": "RULE_ACTION_BLOCK",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/api/(?:pull|push|generate|create|blobs/sha256:)(?:/|$)\" & RequestBody matches \"(?i)\\\"(?:model|name)\\\"\\\\s*:\\\\s*\\\"[a-z0-9._:/-]+\\\"\"",
   "metadata": {

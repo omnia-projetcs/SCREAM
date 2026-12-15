@@ -1,6 +1,6 @@
 {
   "name": "SCREAMLLM014",
-  "priority": 660,
+  "priority": 750,
   "ruleType": "MatchRule",
   "action": "Block",
   "state": "Enabled",

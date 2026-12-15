@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-022-exposed_ml_compute_probe",
-  "Priority": 900,
+  "Priority": 1030,
   "Action": {
     "Block": {}
   },

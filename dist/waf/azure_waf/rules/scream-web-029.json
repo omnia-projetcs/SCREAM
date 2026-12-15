@@ -1,6 +1,6 @@
 {
   "name": "SCREAMWEB029",
-  "priority": 1390,
+  "priority": 1570,
   "ruleType": "RateLimitRule",
   "action": "Block",
   "state": "Enabled",

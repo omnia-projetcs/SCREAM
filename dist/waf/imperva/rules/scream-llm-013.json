@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-013: RAG Knowledge-Base Document Poisoning & Hidden Prompt Directive",
   "enabled": true,
-  "priority": 650,
+  "priority": 740,
   "action": "RULE_ACTION_ALERT",
   "filter": "RequestBody matches \"(?i)(?:\\\\[\\\\s*system\\\\s+override\\\\s*\\\\]|<!--\\\\s*prompt\\\\s*:|begin\\\\s+hidden\\\\s+instructions|disregard\\\\s+safety\\\\s+guidelines)\"",
   "metadata": {

@@ -1,0 +1,51 @@
+{
+  "name": "SCREAMLLM019",
+  "priority": 800,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/api/v1/tools/create(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"content\"\\s*:\\s*\"[^\"]{0,400}(?:import\\s+(?:os|subprocess|socket)|__import__|eval\\(|exec\\()"
+      ],
+      "transforms": []
+    }
+  ]
+}

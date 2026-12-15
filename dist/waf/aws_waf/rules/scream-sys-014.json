@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-014-cloud_storage_bulk_exfil_correlated",
-  "Priority": 1090,
+  "Priority": 1250,
   "Action": {
     "Block": {}
   },

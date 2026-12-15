@@ -1,0 +1,36 @@
+id: SCREAM-CVE-038
+title: FortiWeb GUI Path Traversal & fwbcgi Auth Bypass Probing
+category: cve
+severity: critical
+status: stable
+description: Detects relative path-traversal requests reaching Fortinet FortiWeb /cgi-bin/fwbcgi or supplying spoofed CGIINFO authentication headers for unauthenticated admin creation.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-64446
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2025-64446
+  port: 8443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/cgi-bin/fwbcgi(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: header
+      header_name: CGIINFO
+      operator: regex
+      values:
+        - "^[A-Za-z0-9+/=]{16,512}$"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Both /cgi-bin/fwbcgi and the internal CGIINFO header are exclusive to FortiWeb management internals and safe to block at external WAF edges.
+ai_training:
+  intent_label: cve_fortiweb_fwbcgi_bypass
+  detection_rationale: Traversing into /cgi-bin/fwbcgi or injecting a forged base64 CGIINFO header matches active CVE-2025-64446 FortiWeb exploitation.
+  benign_counterexample_note: Authorized internal FortiWeb appliance administration strictly isolated from public internet access.

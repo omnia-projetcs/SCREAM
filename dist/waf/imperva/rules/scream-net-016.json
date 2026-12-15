@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-016: Exposed Secret Vault, Registry & VCS Metadata Probing",
   "enabled": true,
-  "priority": 840,
+  "priority": 970,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:v1/sys/seal-status|v1/agent/self|v2/_catalog|\\\\.svn/entries|\\\\.hg/requires)(?:/|$)\"",
   "metadata": {

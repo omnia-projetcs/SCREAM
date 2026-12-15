@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-029-edb_comfyui_manager_rce_probe",
+  "Priority": 1100,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)^/(?:customnode/install|manager/queue/install|manager/reboot|api/manager/install|api/userdata/comfy\\.settings\\.json)(?:/|$)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-029"
+  }
+}

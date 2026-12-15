@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-027: Java Freemarker & Velocity Server-Side Template Injection Pattern",
   "enabled": true,
-  "priority": 1370,
+  "priority": 1550,
   "action": "RULE_ACTION_BLOCK",
   "filter": "QueryString matches \"(?i)(?:freemarker\\\\.template\\\\.utility\\\\.execute|#set\\\\s*\\\\(\\\\s*\\\\$[a-z0-9_]+\\\\s*=\\\\s*[^)]{0,60}\\\\.class\\\\.forname)\" | RequestBody matches \"(?i)(?:freemarker\\\\.template\\\\.utility\\\\.execute|#set\\\\s*\\\\(\\\\s*\\\\$[a-z0-9_]+\\\\s*=\\\\s*[^)]{0,60}\\\\.class\\\\.forname)\"",
   "metadata": {

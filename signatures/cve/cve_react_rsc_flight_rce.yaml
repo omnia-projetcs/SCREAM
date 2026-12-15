@@ -1,0 +1,40 @@
+id: SCREAM-CVE-032
+title: React Server Components Flight Protocol Deserialization RCE (React2Shell)
+category: cve
+severity: critical
+status: stable
+description: Detects unauthenticated POST payloads abusing React Server Components Flight protocol resolved_model chunk markers and prototype gadget prefixes for remote code execution.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-55182
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2025-55182
+  port: 443
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"status\"\\s*:\\s*\"resolved_model\""
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:\"_prefix\"\\s*:|__proto__:then|\\$[0-9]+:constructor:constructor)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate React Server Actions never transmit client-forged resolved_model chunk statuses paired with _prefix or prototype-chain gadgets.
+ai_training:
+  intent_label: cve_react_rsc_flight_rce
+  detection_rationale: Combining Flight resolved_model status forgery with _prefix or prototype chain markers in a POST body indicates CVE-2025-55182 React2Shell exploitation.
+  benign_counterexample_note: Normal Next.js or React Server Action POST calls sending serialized form fields without internal Flight chunk gadget markers.

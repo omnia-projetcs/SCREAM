@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-019-exposed_web_remote_access_probe",
-  "Priority": 870,
+  "Priority": 1000,
   "Action": {
     "Challenge": {}
   },

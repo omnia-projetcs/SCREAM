@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-028-file_uri_renderer_ssrf",
-  "Priority": 1380,
+  "Priority": 1560,
   "Action": {
     "Block": {}
   },

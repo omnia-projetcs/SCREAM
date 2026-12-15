@@ -1,0 +1,42 @@
+id: SCREAM-CVE-034
+title: Apache Tomcat Partial PUT Session File Overwrite RCE Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects HTTP PUT requests combining Content-Range partial upload headers with .session target paths used to exploit Tomcat path-equivalence deserialization.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-24813
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2025-24813
+  port: 8080
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "PUT"
+    - field: header
+      header_name: Content-Range
+      operator: starts_with
+      values:
+        - "bytes "
+      transforms:
+        - lowercase
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)\\.session$"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate resumable uploads using Content-Range target media or object-storage paths rather than .session filenames.
+ai_training:
+  intent_label: cve_tomcat_partial_put_session
+  detection_rationale: Partial HTTP PUT requests targeting .session files exploit Tomcat file-based session persistence for serialized gadget execution.
+  benign_counterexample_note: Resumable chunked PUT uploads of binary assets such as video or backup archives using Content-Range headers.

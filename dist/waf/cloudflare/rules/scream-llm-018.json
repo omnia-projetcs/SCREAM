@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-018",
+  "description": "SCREAM-LLM-018: LiteLLM Proxy Exposed MCP REST Tool-Test Endpoint Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/mcp-rest/(?:tools/call|test|preview|servers)(?:/|$)\")"
+}

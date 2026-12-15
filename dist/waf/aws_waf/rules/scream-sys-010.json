@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-010-reverse_tunnel_pivot_correlated",
-  "Priority": 1050,
+  "Priority": 1210,
   "Action": {
     "Block": {}
   },

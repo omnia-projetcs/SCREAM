@@ -1,0 +1,36 @@
+id: SCREAM-LLM-018
+title: LiteLLM Proxy Exposed MCP REST Tool-Test Endpoint Probing
+category: ai_llm_abuse
+severity: critical
+status: stable
+description: Detects external HTTP POST probing targeting exposed LiteLLM proxy /mcp-rest/ endpoints abused for command injection and unauthenticated tool execution.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2026-42271
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Excessive Agency
+  cve: CVE-2026-42271
+  port: 4000
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/mcp-rest/(?:tools/call|test|preview|servers)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Isolate LiteLLM management and MCP REST bridge routes behind private VPC boundaries and strict gateway authentication.
+ai_training:
+  intent_label: litellm_mcp_rest_rce_probe
+  detection_rationale: External POST requests against LiteLLM /mcp-rest/ preview or tool-call paths indicate probing for CVE-2026-42271 command injection.
+  benign_counterexample_note: Authorized internal AI platform administrators testing registered MCP servers over a private management network.

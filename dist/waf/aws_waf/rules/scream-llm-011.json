@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-011-llm_delimiter_tool_hijack",
-  "Priority": 630,
+  "Priority": 720,
   "Action": {
     "Count": {}
   },

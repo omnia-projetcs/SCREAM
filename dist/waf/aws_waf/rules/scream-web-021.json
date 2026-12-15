@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-021-cors_origin_probing",
-  "Priority": 1310,
+  "Priority": 1490,
   "Action": {
     "Count": {}
   },

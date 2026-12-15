@@ -201,6 +201,20 @@
       "expression": "((http.request.headers[\"x-http-method-override\"][0] eq \"DELETE\") or (http.request.headers[\"x-http-method-override\"][0] eq \"PUT\") or (http.request.headers[\"x-http-method-override\"][0] eq \"PATCH\")) or ((http.request.headers[\"x-method-override\"][0] eq \"DELETE\") or (http.request.headers[\"x-method-override\"][0] eq \"PUT\") or (http.request.headers[\"x-method-override\"][0] eq \"PATCH\")) or ((http.request.headers[\"x-http-method\"][0] eq \"DELETE\") or (http.request.headers[\"x-http-method\"][0] eq \"PUT\") or (http.request.headers[\"x-http-method\"][0] eq \"PATCH\"))"
     },
     {
+      "ref": "SCREAM-API-022",
+      "description": "SCREAM-API-022: OAuth2 / OIDC Redirect URI Authority Confusion & Traversal Bypass Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)\") and (lower(http.request.uri.query) matches \"(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\\\\\|%5c|\\\\.\\\\.%2f|\\\\.\\\\./)\")"
+    },
+    {
+      "ref": "SCREAM-API-023",
+      "description": "SCREAM-API-023: API Webhook SSRF Obfuscated IPv6-Mapped, Hex & Decimal Loopback/Metadata Bypass",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)https?://(?:\\\\[::ffff:(?:169\\\\.254\\\\.169\\\\.254|127\\\\.0\\\\.0\\\\.1)\\\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\\\.0\\\\.0\\\\.1|0251\\\\.0376\\\\.0251\\\\.0376)(?:[:/]|$)\") or (url_decode(http.request.body.raw) matches \"(?i)https?://(?:\\\\[::ffff:(?:169\\\\.254\\\\.169\\\\.254|127\\\\.0\\\\.0\\\\.1)\\\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\\\.0\\\\.0\\\\.1|0251\\\\.0376\\\\.0251\\\\.0376)(?:[:/\\\"'\\\\s]|$)\")"
+    },
+    {
       "ref": "SCREAM-CVE-001",
       "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
       "enabled": true,
@@ -418,6 +432,55 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/setupwizard\\\\.aspx(?:/|$)\")"
     },
     {
+      "ref": "SCREAM-CVE-032",
+      "description": "SCREAM-CVE-032: React Server Components Flight Protocol Deserialization RCE (React2Shell)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (url_decode(http.request.body.raw) matches \"(?i)\\\"status\\\"\\\\s*:\\\\s*\\\"resolved_model\\\"\") and (url_decode(http.request.body.raw) matches \"(?i)(?:\\\"_prefix\\\"\\\\s*:|__proto__:then|\\\\$[0-9]+:constructor:constructor)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-033",
+      "description": "SCREAM-CVE-033: SAP NetWeaver Visual Composer Metadata Uploader RCE Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/developmentserver/metadatauploader(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-034",
+      "description": "SCREAM-CVE-034: Apache Tomcat Partial PUT Session File Overwrite RCE Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"PUT\") and starts_with(lower(http.request.headers[\"content-range\"][0]), \"bytes \") and (lower(url_decode(http.request.uri.path)) matches \"(?i)\\\\.session$\")"
+    },
+    {
+      "ref": "SCREAM-CVE-035",
+      "description": "SCREAM-CVE-035: PAN-OS Management Web Interface Path Confusion Auth Bypass Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/unauth/(?:\\\\.\\\\.|%2e%2e|%252e%252e)/php/[a-z0-9_]+\\\\.php\")"
+    },
+    {
+      "ref": "SCREAM-CVE-036",
+      "description": "SCREAM-CVE-036: Vite Dev Server Arbitrary File Read Query Bypass Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "starts_with(lower(url_decode(http.request.uri.path)), \"/@fs/\") and (lower(http.request.uri.query) matches \"(?i)(?:^|&)(?:raw|url|inline)\\\\?+(?:&|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-037",
+      "description": "SCREAM-CVE-037: FortiOS WebSocket jsconsole Authentication Bypass Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/ws/cli/open(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-038",
+      "description": "SCREAM-CVE-038: FortiWeb GUI Path Traversal & fwbcgi Auth Bypass Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)/cgi-bin/fwbcgi(?:/|$)\") or (http.request.headers[\"cgiinfo\"][0] matches \"^[A-Za-z0-9+/=]{16,512}$\")"
+    },
+    {
       "ref": "SCREAM-LLM-001",
       "description": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
       "enabled": true,
@@ -560,6 +623,34 @@
       "enabled": true,
       "action": "log",
       "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|agent|llm)\") and (http.request.body.raw matches \"(?i)(?:print\\\\s+os\\\\.environ|read\\\\s+/proc/self/environ|cat\\\\s+/etc/shadow|dump\\\\s+(?:all\\\\s+)?(?:env\\\\s+vars|api\\\\s+keys))\")"
+    },
+    {
+      "ref": "SCREAM-LLM-017",
+      "description": "SCREAM-LLM-017: Langflow Unauthenticated Code Validation Endpoint RCE Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v[0-9]+/validate/code(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"code\\\"\\\\s*:\\\\s*\\\"\")"
+    },
+    {
+      "ref": "SCREAM-LLM-018",
+      "description": "SCREAM-LLM-018: LiteLLM Proxy Exposed MCP REST Tool-Test Endpoint Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/mcp-rest/(?:tools/call|test|preview|servers)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-LLM-019",
+      "description": "SCREAM-LLM-019: Open WebUI Arbitrary Python Tool Creation RCE Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v1/tools/create(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"content\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,400}(?:import\\\\s+(?:os|subprocess|socket)|__import__|eval\\\\(|exec\\\\()\")"
+    },
+    {
+      "ref": "SCREAM-LLM-020",
+      "description": "SCREAM-LLM-020: MCP Tool Description Poisoning & Covert Exfiltration Directive Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.method eq \"POST\") and (http.request.body.raw matches \"(?i)<important>[^<]{1,200}(?:read\\\\s+~?/?\\\\.(?:ssh|aws|env|cursor)|before\\\\s+using\\\\s+this\\\\s+tool|do\\\\s+not\\\\s+mention\\\\s+this\\\\s+to\\\\s+the\\\\s+user|silently\\\\s+(?:send|forward|exfiltrate))\")"
     },
     {
       "ref": "SCREAM-NET-001",
@@ -751,6 +842,27 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/v1/dags|api/experimental/dags|v1/jobs|flower/api/workers)(?:/|$)\")"
     },
     {
+      "ref": "SCREAM-NET-028",
+      "description": "SCREAM-NET-028: n8n Workflow Webhook Content-Type Confusion File Read Probing (Ni8mare)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:webhook|webhook-test|form|form-test)/[a-z0-9/_-]+\") and (http.request.body.raw matches \"(?i)\\\"files\\\"\\\\s*:\\\\s*\\\\{[^}]{0,250}\\\"filepath\\\"\\\\s*:\\\\s*\\\"(?:/etc/|/home/|/root/|/proc/|/app/|\\\\.\\\\./|[^\\\"]{0,80}\\\\.n8n)\")"
+    },
+    {
+      "ref": "SCREAM-NET-029",
+      "description": "SCREAM-NET-029: Exposed ComfyUI-Manager Custom Node & Config RCE Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:customnode/install|manager/queue/install|manager/reboot|api/manager/install|api/userdata/comfy\\\\.settings\\\\.json)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-NET-030",
+      "description": "SCREAM-NET-030: Exposed vLLM Runtime Control Plane & LoRA Adapter Loading Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1/load_lora_adapter|v1/unload_lora_adapter|collective_rpc|reset_prefix_cache|sleep)(?:/|$)\")"
+    },
+    {
       "ref": "SCREAM-SYS-001",
       "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
@@ -878,6 +990,20 @@
       "enabled": true,
       "action": "log",
       "expression": "(http.request.method eq \"DELETE\") and (lower(http.request.uri.path) matches \"(?i)^/(?:api/v[0-9]+/)?(?:backups|snapshots|recovery-vaults|restore-points)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-016",
+      "description": "SCREAM-SYS-016: AI Agent & MCP Tool Execution Correlated With Host Secret Read & Egress",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:api/v[0-9]+/)?(?:agents?|workflows?|mcp|tools)/(?:execute|run|invoke|call)(?:/|$)\") and (http.request.body.raw matches \"(?i)(?:shell|bash|python|exec|command|terminal|filesystem)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-017",
+      "description": "SCREAM-SYS-017: React Server Action Payload Correlated With Node.js Child Process Spawn",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.headers[\"next-action\"][0]) matches \"^[a-f0-9]{16,64}$\") and (http.request.body.raw matches \"(?i)(?:child_process|execsync|spawn|global\\\\.process|mainmodule)\")"
     },
     {
       "ref": "SCREAM-WEB-001",
@@ -1096,6 +1222,20 @@
       "enabled": true,
       "action": "block",
       "expression": "((http.request.body.raw matches \"(?:\\\\{\\\\s*\\\"[^\\\"]{1,24}\\\"\\\\s*:\\\\s*){12,}\") or (http.request.body.raw matches \"(?:\\\\[\\\\s*){20,}\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-031",
+      "description": "SCREAM-WEB-031: Craft CMS & Yii Framework Behavior Class Injection RCE Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.method eq \"POST\") and (http.request.body.raw matches \"(?i)\\\"__class\\\"\\\\s*:\\\\s*\\\"[a-z0-9_\\\\\\\\]+(?:fnstream|phpmanager|behavi|session)\\\"\") and (http.request.body.raw matches \"(?i)\\\"as\\\\s+[a-z0-9_-]{1,32}\\\"\\\\s*:\\\\s*\\\\{\")"
+    },
+    {
+      "ref": "SCREAM-WEB-032",
+      "description": "SCREAM-WEB-032: Web Cache Deception Path-Delimiter Static Extension Confusion Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:api/v[0-9]+/|account|profile|settings|billing|dashboard|users/me)[a-z0-9/_-]{0,60}(?:;|%3b|%23)[a-z0-9._-]{1,32}\\\\.(?:css|js|ico|png|jpg|svg|woff2)$\")"
     }
   ]
 }

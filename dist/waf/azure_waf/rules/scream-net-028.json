@@ -1,0 +1,51 @@
+{
+  "name": "SCREAMNET028",
+  "priority": 1090,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:webhook|webhook-test|form|form-test)/[a-z0-9/_-]+"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"files\"\\s*:\\s*\\{[^}]{0,250}\"filepath\"\\s*:\\s*\"(?:/etc/|/home/|/root/|/proc/|/app/|\\.\\./|[^\"]{0,80}\\.n8n)"
+      ],
+      "transforms": []
+    }
+  ]
+}

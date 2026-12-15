@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-029-http2_layer7_request_flood",
-  "Priority": 1390,
+  "Priority": 1570,
   "Action": {
     "Block": {}
   },

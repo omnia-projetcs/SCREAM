@@ -1,0 +1,30 @@
+id: SCREAM-CVE-035
+title: PAN-OS Management Web Interface Path Confusion Auth Bypass Probing
+category: cve
+severity: critical
+status: stable
+description: Detects path-normalization bypass requests under /unauth/ traversing into internal PHP management scripts on Palo Alto Networks PAN-OS appliances.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-0108
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  cve: CVE-2025-0108
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/unauth/(?:\\.\\.|%2e%2e|%252e%252e)/php/[a-z0-9_]+\\.php"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Management interfaces should never be exposed publicly; /unauth/ path traversal to internal PHP scripts has no legitimate use case.
+ai_training:
+  intent_label: cve_panos_mgmt_auth_bypass
+  detection_rationale: Encoded or raw directory traversal from /unauth/ into /php/*.php leverages Nginx-to-Apache normalization discrepancies in CVE-2025-0108.
+  benign_counterexample_note: Authenticated administrator requests to PAN-OS management routes over a dedicated out-of-band management interface.

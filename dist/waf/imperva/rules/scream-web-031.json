@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-031: Craft CMS & Yii Framework Behavior Class Injection RCE Pattern",
+  "enabled": true,
+  "priority": 1590,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & RequestBody matches \"(?i)\\\"__class\\\"\\\\s*:\\\\s*\\\"[a-z0-9_\\\\\\\\]+(?:fnstream|phpmanager|behavi|session)\\\"\" & RequestBody matches \"(?i)\\\"as\\\\s+[a-z0-9_-]{1,32}\\\"\\\\s*:\\\\s*\\\\{\"",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-031",
+    "category": "web_owasp",
+    "severity": "critical"
+  }
+}

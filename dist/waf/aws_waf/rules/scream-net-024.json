@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-024-embedded_ics_device_probe",
-  "Priority": 920,
+  "Priority": 1050,
   "Action": {
     "Block": {}
   },

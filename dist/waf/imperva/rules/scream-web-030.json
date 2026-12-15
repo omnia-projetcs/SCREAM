@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-030: Deeply Nested JSON Parser Exhaustion DoS Pattern",
   "enabled": true,
-  "priority": 1400,
+  "priority": 1580,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(RequestBody matches \"(?:\\\\{\\\\s*\\\"[^\\\"]{1,24}\\\"\\\\s*:\\\\s*){12,}\" | RequestBody matches \"(?:\\\\[\\\\s*){20,}\")",
   "metadata": {

@@ -1,0 +1,37 @@
+id: SCREAM-SYS-016
+title: AI Agent & MCP Tool Execution Correlated With Host Secret Read & Egress
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects HTTP POST invocations of AI agent or workflow execution endpoints requesting shell, terminal, or filesystem actions correlated with host credential reads and outbound egress.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Exfiltration
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/v[0-9]+/)?(?:agents?|workflows?|mcp|tools)/(?:execute|run|invoke|call)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:shell|bash|python|exec|command|terminal|filesystem)"
+  system_correlation:
+    signal_summary: Correlate HTTP agent or tool execution requests with host EDR events showing child shell spawns, reads of ~/.ssh, ~/.aws, or /proc/self/environ, and outbound connections to unapproved hosts.
+    correlation_window_seconds: 180
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Run in count mode with SIEM/EDR correlation on legitimate agent platforms and enforce sandboxed execution containers without host credential mounts.
+ai_training:
+  intent_label: ai_agent_tool_exec_correlated
+  detection_rationale: External POST calls invoking agent shell or filesystem tools paired with host secret reads indicate compromised or hijacked AI agent execution.
+  benign_counterexample_note: Authorized internal CI automation invoking scoped workflow runners with zero host credential access.

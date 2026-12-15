@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-026: Cross-Site WebSocket Hijacking (CSWSH) Suspicious Origin Pattern",
   "enabled": true,
-  "priority": 1360,
+  "priority": 1540,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(HeaderName == \"Upgrade\" & HeaderValue == \"websocket\") & (HeaderName == \"Origin\" & HeaderValue matches \"(?i)^(?:null|file://)\")",
   "metadata": {

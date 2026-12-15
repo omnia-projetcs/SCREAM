@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-009-crlf_header_injection",
-  "Priority": 1190,
+  "Priority": 1370,
   "Action": {
     "Block": {}
   },

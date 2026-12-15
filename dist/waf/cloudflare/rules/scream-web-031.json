@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-031",
+  "description": "SCREAM-WEB-031: Craft CMS & Yii Framework Behavior Class Injection RCE Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (http.request.body.raw matches \"(?i)\\\"__class\\\"\\\\s*:\\\\s*\\\"[a-z0-9_\\\\\\\\]+(?:fnstream|phpmanager|behavi|session)\\\"\") and (http.request.body.raw matches \"(?i)\\\"as\\\\s+[a-z0-9_-]{1,32}\\\"\\\\s*:\\\\s*\\\\{\")"
+}

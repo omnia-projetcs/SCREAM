@@ -1,0 +1,29 @@
+id: SCREAM-LLM-020
+title: MCP Tool Description Poisoning & Covert Exfiltration Directive Pattern
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects hidden <IMPORTANT> prompt-poisoning directives inside HTTP POST payloads instructing AI agents or MCP clients to covertly read sensitive host secrets.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Credential Access
+  owasp: Prompt Injection
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: body
+      operator: regex
+      values:
+        - "(?i)<important>[^<]{1,200}(?:read\\s+~?/?\\.(?:ssh|aws|env|cursor)|before\\s+using\\s+this\\s+tool|do\\s+not\\s+mention\\s+this\\s+to\\s+the\\s+user|silently\\s+(?:send|forward|exfiltrate))"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Start in count mode on developer documentation or security-research chat apps, and pair with strict MCP tool-schema pinning.
+ai_training:
+  intent_label: mcp_tool_description_poisoning
+  detection_rationale: Concealed <IMPORTANT> tags directing an agent to read ~/.ssh or hide actions from the user represent indirect MCP tool-poisoning attacks.
+  benign_counterexample_note: Normal application documentation or user prompts mentioning important reminders without covert credential-read instructions.

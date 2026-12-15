@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-019: Server-Side Includes (SSI) & Edge Side Includes (ESI) Injection Pattern",
   "enabled": true,
-  "priority": 1290,
+  "priority": 1470,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"(?i)<!--\\\\s*#(?:exec|include|echo|config)\\\\b\" | QueryString matches \"(?i)<esi:(?:include|assign|vars)\\\\b\") | (RequestBody matches \"(?i)<!--\\\\s*#(?:exec|include)\\\\b\" | RequestBody matches \"(?i)<esi:include\\\\b\")",
   "metadata": {

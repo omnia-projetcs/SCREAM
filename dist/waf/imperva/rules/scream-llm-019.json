@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-019: Open WebUI Arbitrary Python Tool Creation RCE Probing",
+  "enabled": true,
+  "priority": 800,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/api/v1/tools/create(?:/|$)\" & RequestBody matches \"(?i)\\\"content\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,400}(?:import\\\\s+(?:os|subprocess|socket)|__import__|eval\\\\(|exec\\\\()\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-019",
+    "category": "ai_llm_abuse",
+    "severity": "high"
+  }
+}

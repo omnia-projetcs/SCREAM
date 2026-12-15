@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-001-sql_injection",
-  "Priority": 1110,
+  "Priority": 1290,
   "Action": {
     "Block": {}
   },

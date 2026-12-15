@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-027: Exposed Task Orchestrator API Probing (Airflow / Nomad / Flower)",
   "enabled": true,
-  "priority": 950,
+  "priority": 1080,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:api/v1/dags|api/experimental/dags|v1/jobs|flower/api/workers)(?:/|$)\"",
   "metadata": {

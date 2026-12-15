@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-008-agentic_worker_recon_burst",
-  "Priority": 600,
+  "Priority": 690,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-016",
+  "description": "SCREAM-SYS-016: AI Agent & MCP Tool Execution Correlated With Host Secret Read & Egress",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) matches \"(?i)^/(?:api/v[0-9]+/)?(?:agents?|workflows?|mcp|tools)/(?:execute|run|invoke|call)(?:/|$)\") and (http.request.body.raw matches \"(?i)(?:shell|bash|python|exec|command|terminal|filesystem)\")"
+}

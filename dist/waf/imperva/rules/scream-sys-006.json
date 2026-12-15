@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
   "enabled": true,
-  "priority": 1010,
+  "priority": 1170,
   "action": "RULE_ACTION_ALERT",
   "filter": "QueryString matches \"(?:^|&)(?:d|data|chunk|exfil|payload)=[A-Za-z0-9+/=_-]{160,}\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
   "metadata": {

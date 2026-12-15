@@ -2,7 +2,7 @@
   "customRules": [
     {
       "name": "SCREAMLLM005Cond1",
-      "priority": 570,
+      "priority": 660,
       "ruleType": "MatchRule",
       "action": "JSChallenge",
       "state": "Enabled",
@@ -34,7 +34,7 @@
     },
     {
       "name": "SCREAMLLM005Cond2",
-      "priority": 571,
+      "priority": 661,
       "ruleType": "MatchRule",
       "action": "JSChallenge",
       "state": "Enabled",

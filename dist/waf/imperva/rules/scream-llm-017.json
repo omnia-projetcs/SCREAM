@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-017: Langflow Unauthenticated Code Validation Endpoint RCE Probing",
+  "enabled": true,
+  "priority": 780,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/api/v[0-9]+/validate/code(?:/|$)\" & RequestBody matches \"(?i)\\\"code\\\"\\\\s*:\\\\s*\\\"\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-017",
+    "category": "ai_llm_abuse",
+    "severity": "critical"
+  }
+}

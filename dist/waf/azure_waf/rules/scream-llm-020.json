@@ -1,0 +1,35 @@
+{
+  "name": "SCREAMLLM020",
+  "priority": 810,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)<important>[^<]{1,200}(?:read\\s+~?/?\\.(?:ssh|aws|env|cursor)|before\\s+using\\s+this\\s+tool|do\\s+not\\s+mention\\s+this\\s+to\\s+the\\s+user|silently\\s+(?:send|forward|exfiltrate))"
+      ],
+      "transforms": []
+    }
+  ]
+}

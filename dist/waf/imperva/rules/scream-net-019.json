@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-019: Exposed Web Remote Desktop, VNC & Web-SSH Gateway Probing",
   "enabled": true,
-  "priority": 870,
+  "priority": 1000,
   "action": "RULE_ACTION_CAPTCHA",
   "filter": "URL matches \"(?i)^/(?:guacamole/api/tokens|rdweb/pages/|novnc/vnc\\\\.html|wetty/|shellinabox/)\"",
   "metadata": {

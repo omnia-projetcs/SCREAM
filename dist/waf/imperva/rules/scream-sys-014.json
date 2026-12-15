@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-014: Cloud Storage Proxy Enumeration Correlated With Bulk Object Reads",
   "enabled": true,
-  "priority": 1090,
+  "priority": 1250,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "HTTPMethod == \"GET\" & URL matches \"(?i)^/(?:storage|buckets|s3|blob)/[^/]+/\"",
   "metadata": {

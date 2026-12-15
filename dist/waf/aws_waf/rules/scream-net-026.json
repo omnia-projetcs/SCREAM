@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-026-edb_minio_bootstrap_probe",
-  "Priority": 940,
+  "Priority": 1070,
   "Action": {
     "Block": {}
   },

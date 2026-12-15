@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-005: AI Agent & Headless Browser Automation Scanner Pattern",
   "enabled": true,
-  "priority": 570,
+  "priority": 660,
   "action": "RULE_ACTION_CAPTCHA",
   "filter": "(User-Agent contains \"headlesschrome\" | User-Agent contains \"playwright\" | User-Agent contains \"puppeteer\" | User-Agent contains \"firecrawl\" | User-Agent contains \"crawl4ai\" | User-Agent contains \"browseruse\" | User-Agent contains \"langchain\" | User-Agent contains \"mcp-client\") | (HeaderName == \"Sec-CH-UA\" & HeaderValue contains \"headlesschrome\")",
   "metadata": {

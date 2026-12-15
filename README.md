@@ -7,10 +7,10 @@
 *Detection-as-Code signature catalog, native 5-WAF compiler, multi-format log scanner with standalone HTML reporting, and balanced AI fine-tuning JSONL exporter.*
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Signatures](https://img.shields.io/badge/Signatures-140%20RE2--safe-0F62FE?style=flat-square)](#signature-catalog)
+[![Signatures](https://img.shields.io/badge/Signatures-160%20RE2--safe-0F62FE?style=flat-square)](#signature-catalog)
 [![WAF Targets](https://img.shields.io/badge/WAF%20Targets-5%20Native-1A7F37?style=flat-square)](#supported-waf-platforms)
-[![False Positives](https://img.shields.io/badge/FP%20Rate-0.00%25%20(100%20cases)-1A7F37?style=flat-square)](#quality--benchmark)
-[![AI Dataset](https://img.shields.io/badge/AI%20Dataset-940%20JSONL-6E40C9?style=flat-square)](#ai-model-specialization-jsonl)
+[![False Positives](https://img.shields.io/badge/FP%20Rate-0.00%25%20(120%20cases)-1A7F37?style=flat-square)](#quality--benchmark)
+[![AI Dataset](https://img.shields.io/badge/AI%20Dataset-1080%20JSONL-6E40C9?style=flat-square)](#ai-model-specialization-jsonl)
 [![License](https://img.shields.io/badge/License-MIT-525B68?style=flat-square)](LICENSE)
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Signature Catalog](#signature-catalog) · [Supported WAFs](#supported-waf-platforms) · [Log Scanner](#log-scanner--html-report) · [AI JSONL Export](#ai-model-specialization-jsonl) · [Resources](#resources)
@@ -34,12 +34,12 @@
 
 ```mermaid
 flowchart LR
-    A["YAML Signatures<br/>(140 rules · 6 families)"] --> B["Schema & RE2/ReDoS<br/>Validator"]
+    A["YAML Signatures<br/>(160 rules · 6 families)"] --> B["Schema & RE2/ReDoS<br/>Validator"]
     E["Exploit-DB CSV<br/>(files_exploits.csv)"] -. "import-exploitdb" .-> A
     B --> C["5 Native WAF Compilers<br/>AWS · Azure · Imperva<br/>ModSecurity · Cloudflare"]
     B --> D["Log Scanner Engine<br/>CLF · JSON · W3C/IIS · .gz"]
-    B --> F["AI JSONL Exporter<br/>940 balanced records"]
-    G["Benign Hard Negatives<br/>(100 normal cases)"] --> D
+    B --> F["AI JSONL Exporter<br/>1080 balanced records"]
+    G["Benign Hard Negatives<br/>(120 normal cases)"] --> D
     G --> F
     D --> H["Standalone HTML Report<br/>+ SIEM JSON + CSV"]
     F --> I["train / eval JSONL<br/>(chat & instruction)"]
@@ -49,17 +49,17 @@ flowchart LR
 
 ## Signature Catalog
 
-All **140 signatures** are strictly defensive, RE2/ReDoS-verified, and mapped to high-level MITRE ATT&CK tactics, OWASP categories, CVEs, or Exploit-DB IDs.
+All **160 signatures** are strictly defensive, RE2/ReDoS-verified, and mapped to high-level MITRE ATT&CK tactics, OWASP categories, CVEs, or Exploit-DB IDs.
 
 | Family | Rules | Key Defensive Coverage |
 | :--- | :---: | :--- |
-| **`web_owasp`** | **30** | SQLi (UNION & blind time-based), XSS, Path Traversal, SSRF & `file://` PDF SSRF, NoSQLi, SSTI (Jinja/SpEL/Freemarker/Velocity), XXE, Prototype Pollution, CRLF, Sensitive Configs, Deserialization (Java/PHP/Pickle/YAML), LDAPi, Open Redirect, HTTP Request Smuggling, Host Header Cache Poisoning, XPathi, PHP Stream Wrappers/RFI, SSI/ESI, WebDAV/TRACE, CORS Origin, CSV Formula, SAML Wrapping, WebSocket CSWSH, HTTP/2 Rapid Reset, Deep JSON DoS |
-| **`cve`** | **31** | Log4Shell JNDI, Spring4Shell, Spring Actuator, OGNL, Proxy/Middleware Bypass, MOVEit Transfer, Apache Struts, Exchange ProxyShell/ProxyLogon, F5 BIG-IP iControl, Confluence Setup, Kubernetes Kubelet/etcd, Cisco IOS XE, VMware vCenter, Grafana Traversal, Jira, Pulse/Ivanti VPN, Drupalgeddon, ActiveMQ/Jolokia, FortiOS, GeoServer, TeamCity, OFBiz, Ingress-NGINX, SharePoint ToolPane, Ivanti Sentry, Expedition, PaperCut, CrushFTP, Check Point MyCRL, ScreenConnect |
-| **`network_exploits`** | **27** | Exploit-DB remote vulnerabilities, Mirai-class IoT worms, Cloud/Docker/K8s/YARN worms, Legacy Code Red/Nimda worms, Apache Path Normalization, Shellshock CGI, Tomcat Manager, WebLogic Console, Citrix NetScaler, Jenkins CLI, PHP-CGI, GitLab/DevOps, C2 HTTP fingerprints, Reverse HTTP proxy tunnels (`reGeorg`/`Chisel`), Exposed DB/Vault/Registry/SSH/ML (Ray/MLflow/Jupyter)/Observability/ICS/ArgoCD/Portainer/MinIO/Airflow/Nomad |
-| **`api_abuse`** | **21** | Auth brute-force, Security scanners (`Nikto`/`SQLMap`/`Nuclei`), Fuzzers (`ffuf`/`Gobuster`/`Feroxbuster`), DAST (`OWASP ZAP`/`Acunetix`/`Nessus`/`Qualys`), Recon path sweeps, GraphQL introspection & batching, BOLA/IDOR enumeration, Password reset floods, JWT `alg: none` & `jku`/`kid` tampering, Expensive endpoint throttling, OAST callbacks, Loopback IP spoofing, Mass Assignment, HTTP Parameter Pollution, gRPC reflection, Query secret leakage, OAuth2 device/token abuse, Swagger external spec, HTTP Method Override |
-| **`ai_llm_abuse`** | **16** | Prompt injection, System prompt extraction, Delimiter/tool-call hijacking, RAG document poisoning, Exposed Ollama/local LLM probing, Exposed MCP server `tools/call`, AI model weights theft (`.gguf`/`.safetensors`/`.onnx`), Coding agent sandbox escape, LLM inference rate limit, AI crawlers (`GPTBot`/`ClaudeBot`/`PerplexityBot`), Headless agents (`Playwright`/`Firecrawl`/`Crawl4AI`), Autonomous offensive pentest frameworks (**ARTEX**, ScopeWeaver, AntiFox, PentAGI, HexStrike AI, CyberStrikeAI, CAIRN) |
-| **`system_correlated`** | **15** | Webshell + host process anomaly, Command injection + shell telemetry, Script upload + disk write, Internal SSRF + host egress, Admin API + identity change, HTTP exfil + secret read, ARTEX-class tooling + outbound LLM API traffic, Worm lateral HTTP sweep + port scanning, Cloud IMDS headers + IAM anomaly, Reverse tunnel + internal pivot, DB dump download + bulk export, CI/CD webhook + runner execution, ML kernel + GPU compute anomaly, Storage proxy + bulk object reads, Backup DELETE + ransomware telemetry |
-| **Total** | **140** | **700 native WAF rules compiled (`140 × 5 platforms`) · 0 exact primitive overlaps** |
+| **`web_owasp`** | **32** | SQLi (UNION & blind time-based), XSS, Path Traversal, SSRF & `file://` PDF SSRF, NoSQLi, SSTI (Jinja/SpEL/Freemarker/Velocity), XXE, Prototype Pollution, CRLF, Sensitive Configs, Deserialization (Java/PHP/Pickle/YAML), LDAPi, Open Redirect, HTTP Request Smuggling, Host Header Cache Poisoning, XPathi, PHP Stream Wrappers/RFI, SSI/ESI, WebDAV/TRACE, CORS Origin, CSV Formula, SAML Wrapping, WebSocket CSWSH, HTTP/2 Rapid Reset, Deep JSON DoS, Craft CMS/Yii Behavior Class Injection (`CVE-2025-32432`), Web Cache Deception Path-Delimiter Confusion |
+| **`cve`** | **38** | Log4Shell JNDI, Spring4Shell, Spring Actuator, OGNL, Next.js Middleware Bypass (`CVE-2025-29927`), React2Shell RSC Flight RCE (`CVE-2025-55182`), SAP NetWeaver Metadata Uploader (`CVE-2025-31324`), Tomcat Partial PUT `.session` (`CVE-2025-24813`), PAN-OS Mgmt Auth Bypass (`CVE-2025-0108`), Vite `/@fs` File Read (`CVE-2025-30208`), FortiOS WebSocket `jsconsole` (`CVE-2024-55591`), FortiWeb `fwbcgi` Traversal (`CVE-2025-64446`), Ingress-NGINX (`CVE-2025-1974`), SharePoint ToolPane (`CVE-2025-53770`), MOVEit, Struts, Exchange ProxyShell/ProxyLogon, F5 BIG-IP, Confluence, Kubelet/etcd, Cisco IOS XE, vCenter, Grafana, Jira, Pulse/Ivanti, Drupalgeddon, ActiveMQ, FortiOS CMDB, GeoServer, TeamCity, OFBiz, Expedition, PaperCut, CrushFTP, Check Point MyCRL, ScreenConnect |
+| **`network_exploits`** | **30** | Exploit-DB remote vulnerabilities, n8n Ni8mare Webhook File Read (`CVE-2026-21858`), ComfyUI-Manager RCE (`CVE-2025-67303`), vLLM Runtime Control Plane & LoRA Loading (`CVE-2026-22778`), Mirai-class IoT worms, Cloud/Docker/K8s/YARN worms, Legacy Code Red/Nimda worms, Apache Path Normalization, Shellshock CGI, Tomcat Manager, WebLogic Console, Citrix NetScaler, Jenkins CLI, PHP-CGI, GitLab/DevOps, C2 HTTP fingerprints, Reverse HTTP proxy tunnels (`reGeorg`/`Chisel`), Exposed DB/Vault/Registry/SSH/ML (Ray/MLflow/Jupyter)/Observability/ICS/ArgoCD/Portainer/MinIO/Airflow/Nomad |
+| **`api_abuse`** | **23** | Auth brute-force, Security scanners (`Nikto`/`SQLMap`/`Nuclei`), Fuzzers (`ffuf`/`Gobuster`/`Feroxbuster`), DAST (`OWASP ZAP`/`Acunetix`/`Nessus`/`Qualys`), Recon path sweeps, GraphQL introspection & batching, BOLA/IDOR enumeration, Password reset floods, JWT `alg: none` & `jku`/`kid` tampering, Expensive endpoint throttling, OAST callbacks, Loopback IP spoofing, Mass Assignment, HTTP Parameter Pollution, gRPC reflection, Query secret leakage, OAuth2 device/token abuse & `redirect_uri` authority confusion bypass, Webhook SSRF obfuscated IP (IPv6-mapped/hex/decimal/octal) bypass, Swagger external spec, HTTP Method Override |
+| **`ai_llm_abuse`** | **20** | Prompt injection, System prompt extraction, Delimiter/tool-call hijacking, RAG document poisoning, MCP tool-description `<IMPORTANT>` poisoning, Exposed MCP server `tools/call`, Langflow `/api/v1/validate/code` RCE (`CVE-2025-3248`), LiteLLM `/mcp-rest/` RCE (`CVE-2026-42271`), Open WebUI `/api/v1/tools/create` RCE (`CVE-2026-0766`), Exposed Ollama/local LLM probing, AI model weights theft (`.gguf`/`.safetensors`/`.onnx`), Coding agent sandbox escape, LLM inference rate limit, AI crawlers (`GPTBot`/`ClaudeBot`/`PerplexityBot`), Headless agents (`Playwright`/`Firecrawl`/`Crawl4AI`), Autonomous offensive pentest frameworks (**ARTEX**, ScopeWeaver, AntiFox, PentAGI, HexStrike AI, CyberStrikeAI, CAIRN) |
+| **`system_correlated`** | **17** | Webshell + host process anomaly, Command injection + shell telemetry, Script upload + disk write, Internal SSRF + host egress, Admin API + identity change, HTTP exfil + secret read, ARTEX-class tooling + outbound LLM API traffic, Worm lateral HTTP sweep + port scanning, Cloud IMDS headers + IAM anomaly, Reverse tunnel + internal pivot, DB dump download + bulk export, CI/CD webhook + runner execution, ML kernel + GPU compute anomaly, Storage proxy + bulk object reads, Backup DELETE + ransomware telemetry, AI Agent/MCP tool execution + host secret read & egress, React Server Action + Node.js child process spawn |
+| **Total** | **160** | **800 native WAF rules compiled (`160 × 5 platforms`) · 0 exact primitive overlaps** |
 
 <details>
 <summary><strong>View example canonical YAML signature</strong> (<code>SCREAM-WEB-001</code>)</summary>
@@ -137,10 +137,10 @@ SCREAM scans production logs directly without external infrastructure and genera
 
 ## AI Model Specialization (`JSONL`)
 
-`scream export-jsonl` produces a balanced fine-tuning dataset combining **threat classification**, **5-WAF native rule synthesis**, and **100 benign hard-negative transactions** (`verdict: "benign"`, `recommended_waf_action: "allow"`) so fine-tuned models avoid over-alerting on normal traffic.
+`scream export-jsonl` produces a balanced fine-tuning dataset combining **threat classification**, **5-WAF native rule synthesis**, and **120 benign hard-negative transactions** (`verdict: "benign"`, `recommended_waf_action: "allow"`) so fine-tuned models avoid over-alerting on normal traffic.
 
 - **Formats**: `chat` (`messages: system / user / assistant`) or `instruction` (`instruction / input / output`).
-- **Outputs** (`940` records total):
+- **Outputs** (`1080` records total):
   - `dist/scream_training.jsonl` — Full balanced dataset
   - `dist/scream_training_train.jsonl` & `dist/scream_training_eval.jsonl` — Deterministic split via `--eval-ratio 0.15`
 
@@ -152,13 +152,13 @@ Measured via `python3 -m scream benchmark` and `python3 -m scream verify-coverag
 
 | Metric | Result |
 | :--- | :--- |
-| **Validated Signatures (Schema + RE2/ReDoS)** | `140 / 140` |
-| **Compiled WAF Rules Verified (`140 × 5`)** | `700 / 700` |
+| **Validated Signatures (Schema + RE2/ReDoS)** | `160 / 160` |
+| **Compiled WAF Rules Verified (`160 × 5`)** | `800 / 800` |
 | **Exact Primitive Overlaps** | `0` |
-| **False Positive Rate (`samples/benign_transactions.jsonl`)** | `0.00%` (`0 / 100` hard negatives · `100.00%` specificity) |
-| **Demo Attack Scan (`samples/demo_access.log`)** | `35 findings` across `35 unique signatures` |
-| **Scanner Throughput** | `~8,400+ entries/sec` across 140 rules (cached regexes) |
-| **Unit Test Suite** | `20 / 20 passing` |
+| **False Positive Rate (`samples/benign_transactions.jsonl`)** | `0.00%` (`0 / 120` hard negatives · `100.00%` specificity) |
+| **Demo Attack Scan (`samples/demo_access.log`)** | `43 findings` across `43 unique signatures` |
+| **Scanner Throughput** | `~7,000+ entries/sec` across 160 rules (cached regexes) |
+| **Unit Test Suite** | `21 / 21 passing` |
 
 ---
 
@@ -218,7 +218,7 @@ python3 -m unittest discover -s tests -v
 SCREAM/
 ├── schemas/
 │   └── signature.schema.json         # Strict JSON Schema (Draft 2020-12)
-├── signatures/                       # Versioned YAML catalog (140 signatures · 6 families)
+├── signatures/                       # Versioned YAML catalog (160 signatures · 6 families)
 │   ├── web_owasp/
 │   ├── cve/
 │   ├── api_abuse/
@@ -238,10 +238,10 @@ SCREAM/
 │   └── scan_logs.py                  # Direct log scan -> HTML/JSON report script
 ├── samples/
 │   ├── demo_access.log               # Sample mixed attack log (CLF + JSON)
-│   ├── benign_transactions.jsonl     # 100 normal/hard-negative transactions (FP regression)
+│   ├── benign_transactions.jsonl     # 120 normal/hard-negative transactions (FP regression)
 │   └── allowlist.example.yaml        # Per-environment allowlist template
 ├── tests/
-│   └── test_scream.py                # 20 unit tests covering validation, compilers, scanner & exports
+│   └── test_scream.py                # 21 unit tests covering validation, compilers, scanner & exports
 └── dist/                             # Generated WAF rulesets, JSONL datasets, HTML/JSON reports
 ```
 
@@ -283,7 +283,7 @@ python3 -m scream validate && python3 -m scream verify-coverage && python3 -m sc
 
 - [JSON Schema Specification](schemas/signature.schema.json)
 - [Demo Mixed Attack Log](samples/demo_access.log)
-- [Benign Hard-Negative Corpus (100 cases)](samples/benign_transactions.jsonl)
+- [Benign Hard-Negative Corpus (120 cases)](samples/benign_transactions.jsonl)
 - [Per-Environment Allowlist Template](samples/allowlist.example.yaml)
 
 ---

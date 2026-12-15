@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-015-ai_model_artifact_theft",
-  "Priority": 670,
+  "Priority": 760,
   "Action": {
     "Block": {}
   },

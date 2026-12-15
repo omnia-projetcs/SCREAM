@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-030-json_deep_nesting_dos",
-  "Priority": 1400,
+  "Priority": 1580,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-032",
+  "description": "SCREAM-WEB-032: Web Cache Deception Path-Delimiter Static Extension Confusion Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:api/v[0-9]+/|account|profile|settings|billing|dashboard|users/me)[a-z0-9/_-]{0,60}(?:;|%3b|%23)[a-z0-9._-]{1,32}\\\\.(?:css|js|ico|png|jpg|svg|woff2)$\")"
+}

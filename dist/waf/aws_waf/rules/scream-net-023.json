@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-023-exposed_observability_console_probe",
-  "Priority": 910,
+  "Priority": 1040,
   "Action": {
     "Block": {}
   },

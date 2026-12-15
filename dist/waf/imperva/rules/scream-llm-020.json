@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-020: MCP Tool Description Poisoning & Covert Exfiltration Directive Pattern",
+  "enabled": true,
+  "priority": 810,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "HTTPMethod == \"POST\" & RequestBody matches \"(?i)<important>[^<]{1,200}(?:read\\\\s+~?/?\\\\.(?:ssh|aws|env|cursor)|before\\\\s+using\\\\s+this\\\\s+tool|do\\\\s+not\\\\s+mention\\\\s+this\\\\s+to\\\\s+the\\\\s+user|silently\\\\s+(?:send|forward|exfiltrate))\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-020",
+    "category": "ai_llm_abuse",
+    "severity": "high"
+  }
+}

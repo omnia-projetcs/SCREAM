@@ -1,0 +1,33 @@
+id: SCREAM-API-023
+title: API Webhook SSRF Obfuscated IPv6-Mapped, Hex & Decimal Loopback/Metadata Bypass
+category: api_abuse
+severity: critical
+status: stable
+description: Detects HTTP queries or JSON bodies supplying IPv6-mapped, hexadecimal, octal, or decimal-encoded loopback and cloud IMDS addresses to evade standard SSRF filters.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Credential Access
+  owasp: Server Side Request Forgery
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/]|$)"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/\"'\\s]|$)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate webhook URLs and API callbacks never encode IPv4 loopback or cloud metadata addresses in hex, octal, decimal, or IPv6-mapped form.
+ai_training:
+  intent_label: api_ssrf_obfuscated_ip_bypass
+  detection_rationale: Alternative IP representations for 127.0.0.1 and 169.254.169.254 specifically target naive string-based SSRF blocklists in webhook APIs.
+  benign_counterexample_note: Normal HTTPS partner webhook registration callbacks pointing to public domain names.

@@ -1,0 +1,37 @@
+id: SCREAM-CVE-036
+title: Vite Dev Server Arbitrary File Read Query Bypass Pattern
+category: cve
+severity: high
+status: stable
+description: Detects requests targeting exposed Vite /@fs/ filesystem routes with trailing question-mark query bypass suffixes such as ?raw?? or ?import&raw?? to read arbitrary host files.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-30208
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  cve: CVE-2025-30208
+  port: 5173
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/@fs/"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)(?:raw|url|inline)\\?+(?:&|$)"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Vite development servers should not be publicly exposed; requiring both /@fs/ and trailing query question-mark bypasses avoids breaking normal dev HMR traffic.
+ai_training:
+  intent_label: cve_vite_fs_file_read
+  detection_rationale: Appending redundant question marks to ?raw or ?inline query parameters on /@fs/ routes bypasses Vite server.fs.deny checks.
+  benign_counterexample_note: Local Vite hot-module-replacement requests fetching project modules with standard ?t= or ?import queries.

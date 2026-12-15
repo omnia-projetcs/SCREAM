@@ -1,0 +1,36 @@
+id: SCREAM-WEB-031
+title: Craft CMS & Yii Framework Behavior Class Injection RCE Pattern
+category: web_owasp
+severity: critical
+status: stable
+description: Detects HTTP POST JSON payloads injecting Yii behavior keys alongside arbitrary PHP __class gadget instantiations exploited in Craft CMS pre-auth RCE.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2025-32432
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Software and Data Integrity Failures
+  cve: CVE-2025-32432
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"__class\"\\s*:\\s*\"[a-z0-9_\\\\]+(?:fnstream|phpmanager|behavi|session)\""
+    - field: body
+      operator: regex
+      values:
+        - "(?i)\"as\\s+[a-z0-9_-]{1,32}\"\\s*:\\s*\\{"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Legitimate web forms and Craft CMS asset transform requests never submit Yii "as <behavior>" objects paired with __class gadget overrides.
+ai_training:
+  intent_label: craft_cms_yii_class_injection
+  detection_rationale: Pairing Yii behavior attachment keys with __class gadget chains in a POST body indicates CVE-2025-32432 pre-auth RCE exploitation.
+  benign_counterexample_note: Normal Craft CMS asset transform POST requests containing numeric assetId and handle dimensions only.

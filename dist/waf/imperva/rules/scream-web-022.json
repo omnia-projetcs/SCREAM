@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-022: CSV & Spreadsheet Formula Injection Pattern",
   "enabled": true,
-  "priority": 1320,
+  "priority": 1500,
   "action": "RULE_ACTION_ALERT",
   "filter": "RequestBody matches \"(?i)[\\\"']\\\\s*[=+@-](?:cmd\\\\||hyperlink\\\\(|importxml\\\\(|webservice\\\\()\"",
   "metadata": {

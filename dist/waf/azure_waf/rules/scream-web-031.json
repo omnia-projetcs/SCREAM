@@ -1,0 +1,48 @@
+{
+  "name": "SCREAMWEB031",
+  "priority": 1590,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"__class\"\\s*:\\s*\"[a-z0-9_\\\\]+(?:fnstream|phpmanager|behavi|session)\""
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestBody"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)\"as\\s+[a-z0-9_-]{1,32}\"\\s*:\\s*\\{"
+      ],
+      "transforms": []
+    }
+  ]
+}

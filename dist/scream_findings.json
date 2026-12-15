@@ -1,24 +1,24 @@
 {
   "source": "samples/demo_access.log",
-  "scanned_at": "2026-12-15T03:18:04.305177+00:00",
-  "signatures_loaded": 140,
-  "total_lines": 34,
-  "parsed_entries": 34,
+  "scanned_at": "2026-12-15T03:29:34.548837+00:00",
+  "signatures_loaded": 160,
+  "total_lines": 42,
+  "parsed_entries": 42,
   "unparsed_lines": 0,
-  "total_findings": 35,
+  "total_findings": 43,
   "severity_counts": {
-    "critical": 11,
-    "high": 18,
+    "critical": 17,
+    "high": 20,
     "medium": 4,
     "low": 2
   },
   "category_counts": {
-    "web_owasp": 5,
-    "api_abuse": 7,
-    "cve": 5,
-    "system_correlated": 3,
-    "ai_llm_abuse": 10,
-    "network_exploits": 5
+    "web_owasp": 6,
+    "api_abuse": 8,
+    "cve": 8,
+    "system_correlated": 4,
+    "ai_llm_abuse": 11,
+    "network_exploits": 6
   },
   "signature_counts": {
     "SCREAM-WEB-001": 1,
@@ -55,7 +55,15 @@
     "SCREAM-LLM-013": 1,
     "SCREAM-API-017": 1,
     "SCREAM-LLM-015": 1,
-    "SCREAM-CVE-028": 1
+    "SCREAM-CVE-028": 1,
+    "SCREAM-CVE-032": 1,
+    "SCREAM-CVE-033": 1,
+    "SCREAM-CVE-034": 1,
+    "SCREAM-LLM-017": 1,
+    "SCREAM-WEB-032": 1,
+    "SCREAM-API-022": 1,
+    "SCREAM-NET-030": 1,
+    "SCREAM-SYS-016": 1
   },
   "top_source_ips": [
     {
@@ -1051,6 +1059,258 @@
           "operator": "contains",
           "pattern": "service=page/setupcompleted",
           "excerpt": "service=page/SetupCompleted"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-CVE-032",
+      "title": "React Server Components Flight Protocol Deserialization RCE (React2Shell)",
+      "category": "cve",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 35,
+      "timestamp": "2026-12-14T19:10:28Z",
+      "client_ip": "203.0.113.182",
+      "method": "POST",
+      "uri": "/app",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "curl/8.4.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "POST",
+          "excerpt": "POST"
+        },
+        {
+          "field": "body",
+          "operator": "regex",
+          "pattern": "(?i)\"status\"\\s*:\\s*\"resolved_model\"",
+          "excerpt": "{\"status\":\"resolved_model\",\"_prefix\":\"test_probe\"}"
+        },
+        {
+          "field": "body",
+          "operator": "regex",
+          "pattern": "(?i)(?:\"_prefix\"\\s*:|__proto__:then|\\$[0-9]+:constructor:constructor)",
+          "excerpt": "{\"status\":\"resolved_model\",\"_prefix\":\"test_probe\"}"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-CVE-033",
+      "title": "SAP NetWeaver Visual Composer Metadata Uploader RCE Probing",
+      "category": "cve",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 36,
+      "timestamp": "14/Dec/2026:19:10:36 +0000",
+      "client_ip": "203.0.113.183",
+      "method": "GET",
+      "uri": "/developmentserver/metadatauploader",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "python-requests/2.31.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)^/developmentserver/metadatauploader(?:/|$)",
+          "excerpt": "/developmentserver/metadatauploader"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-CVE-034",
+      "title": "Apache Tomcat Partial PUT Session File Overwrite RCE Pattern",
+      "category": "cve",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 37,
+      "timestamp": "2026-12-14T19:10:44Z",
+      "client_ip": "203.0.113.184",
+      "method": "PUT",
+      "uri": "/probe.session",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "curl/8.4.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "PUT",
+          "excerpt": "PUT"
+        },
+        {
+          "field": "header:Content-Range",
+          "operator": "starts_with",
+          "pattern": "bytes ",
+          "excerpt": "bytes 0-10/20"
+        },
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)\\.session$",
+          "excerpt": "/probe.session"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-LLM-017",
+      "title": "Langflow Unauthenticated Code Validation Endpoint RCE Probing",
+      "category": "ai_llm_abuse",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 38,
+      "timestamp": "2026-12-14T19:10:52Z",
+      "client_ip": "203.0.113.185",
+      "method": "POST",
+      "uri": "/api/v1/validate/code",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "python-httpx/0.27",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "POST",
+          "excerpt": "POST"
+        },
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)^/api/v[0-9]+/validate/code(?:/|$)",
+          "excerpt": "/api/v1/validate/code"
+        },
+        {
+          "field": "body",
+          "operator": "regex",
+          "pattern": "(?i)\"code\"\\s*:\\s*\"",
+          "excerpt": "{\"code\":\"def probe(): return 1\"}"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-WEB-032",
+      "title": "Web Cache Deception Path-Delimiter Static Extension Confusion Pattern",
+      "category": "web_owasp",
+      "severity": "high",
+      "recommended_action": "block",
+      "line_number": 39,
+      "timestamp": "14/Dec/2026:19:11:01 +0000",
+      "client_ip": "203.0.113.186",
+      "method": "GET",
+      "uri": "/api/v1/profile;cache.css",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "Mozilla/5.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)^/(?:api/v[0-9]+/|account|profile|settings|billing|dashboard|users/me)[a-z0-9/_-]{0,60}(?:;|%3b|%23)[a-z0-9._-]{1,32}\\.(?:css|js|ico|png|jpg|svg|woff2)$",
+          "excerpt": "/api/v1/profile;cache.css"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-API-022",
+      "title": "OAuth2 / OIDC Redirect URI Authority Confusion & Traversal Bypass Pattern",
+      "category": "api_abuse",
+      "severity": "high",
+      "recommended_action": "block",
+      "line_number": 40,
+      "timestamp": "14/Dec/2026:19:11:10 +0000",
+      "client_ip": "203.0.113.187",
+      "method": "GET",
+      "uri": "/oauth/authorize",
+      "query": "client_id=app&redirect_uri=https://trusted.example@untrusted.example/cb",
+      "status_code": 403,
+      "user_agent": "Mozilla/5.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)",
+          "excerpt": "/oauth/authorize"
+        },
+        {
+          "field": "query",
+          "operator": "regex",
+          "pattern": "(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\|%5c|\\.\\.%2f|\\.\\./)",
+          "excerpt": "client_id=app&redirect_uri=https://trusted.example@untrusted.example/cb"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-NET-030",
+      "title": "Exposed vLLM Runtime Control Plane & LoRA Adapter Loading Probing",
+      "category": "network_exploits",
+      "severity": "critical",
+      "recommended_action": "block",
+      "line_number": 41,
+      "timestamp": "14/Dec/2026:19:11:19 +0000",
+      "client_ip": "203.0.113.188",
+      "method": "POST",
+      "uri": "/v1/load_lora_adapter",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "curl/8.4.0",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "POST",
+          "excerpt": "POST"
+        },
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)^/(?:v1/load_lora_adapter|v1/unload_lora_adapter|collective_rpc|reset_prefix_cache|sleep)(?:/|$)",
+          "excerpt": "/v1/load_lora_adapter"
+        }
+      ]
+    },
+    {
+      "signature_id": "SCREAM-SYS-016",
+      "title": "AI Agent & MCP Tool Execution Correlated With Host Secret Read & Egress",
+      "category": "system_correlated",
+      "severity": "critical",
+      "recommended_action": "count",
+      "line_number": 42,
+      "timestamp": "2026-12-14T19:11:28Z",
+      "client_ip": "203.0.113.189",
+      "method": "POST",
+      "uri": "/api/v1/agents/execute",
+      "query": "",
+      "status_code": 403,
+      "user_agent": "python-httpx/0.27",
+      "rate_count": null,
+      "matched_conditions": [
+        {
+          "field": "method",
+          "operator": "equals",
+          "pattern": "POST",
+          "excerpt": "POST"
+        },
+        {
+          "field": "uri",
+          "operator": "regex",
+          "pattern": "(?i)^/(?:api/v[0-9]+/)?(?:agents?|workflows?|mcp|tools)/(?:execute|run|invoke|call)(?:/|$)",
+          "excerpt": "/api/v1/agents/execute"
+        },
+        {
+          "field": "body",
+          "operator": "regex",
+          "pattern": "(?i)(?:shell|bash|python|exec|command|terminal|filesystem)",
+          "excerpt": "{\"tool\":\"terminal\",\"action\":\"check\"}"
         }
       ]
     }

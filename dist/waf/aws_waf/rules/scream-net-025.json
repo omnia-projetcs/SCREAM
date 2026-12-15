@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-025-exposed_gitops_container_admin",
-  "Priority": 930,
+  "Priority": 1060,
   "Action": {
     "Block": {}
   },

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-004-ai_crawler_bot",
-  "Priority": 560,
+  "Priority": 650,
   "Action": {
     "Count": {}
   },

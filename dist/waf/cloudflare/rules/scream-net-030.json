@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-030",
+  "description": "SCREAM-NET-030: Exposed vLLM Runtime Control Plane & LoRA Adapter Loading Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1/load_lora_adapter|v1/unload_lora_adapter|collective_rpc|reset_prefix_cache|sleep)(?:/|$)\")"
+}

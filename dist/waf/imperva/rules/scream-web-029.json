@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-029: HTTP/2 Rapid Request Flood Baseline Rate Limit (CVE-2023-44487)",
   "enabled": true,
-  "priority": 1390,
+  "priority": 1570,
   "action": "RULE_ACTION_RATE_LIMIT",
   "filter": "(HTTPMethod == \"GET\" | HTTPMethod == \"POST\" | HTTPMethod == \"HEAD\")",
   "metadata": {

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-017",
+  "description": "SCREAM-SYS-017: React Server Action Payload Correlated With Node.js Child Process Spawn",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.headers[\"next-action\"][0]) matches \"^[a-f0-9]{16,64}$\") and (http.request.body.raw matches \"(?i)(?:child_process|execsync|spawn|global\\\\.process|mainmodule)\")"
+}

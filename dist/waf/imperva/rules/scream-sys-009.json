@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-009: Cloud IMDS Metadata Token Header Correlated With IAM Anomaly",
   "enabled": true,
-  "priority": 1040,
+  "priority": 1200,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(HeaderName == \"Metadata-Flavor\" & HeaderValue == \"Google\") | (HeaderName == \"X-aws-ec2-metadata-token-ttl-seconds\" & HeaderValue matches \"^[0-9]+$\") | (QueryString matches \"(?i)metadata=true&[^\\\\s]{0,120}api-version=2018-02-01\" | QueryString matches \"(?i)api-version=2018-02-01&[^\\\\s]{0,120}metadata=true\")",
   "metadata": {

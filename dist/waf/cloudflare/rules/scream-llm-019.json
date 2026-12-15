@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-019",
+  "description": "SCREAM-LLM-019: Open WebUI Arbitrary Python Tool Creation RCE Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v1/tools/create(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"content\\\"\\\\s*:\\\\s*\\\"[^\\\"]{0,400}(?:import\\\\s+(?:os|subprocess|socket)|__import__|eval\\\\(|exec\\\\()\")"
+}

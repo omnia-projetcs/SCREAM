@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-020",
+  "description": "SCREAM-LLM-020: MCP Tool Description Poisoning & Covert Exfiltration Directive Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (http.request.body.raw matches \"(?i)<important>[^<]{1,200}(?:read\\\\s+~?/?\\\\.(?:ssh|aws|env|cursor)|before\\\\s+using\\\\s+this\\\\s+tool|do\\\\s+not\\\\s+mention\\\\s+this\\\\s+to\\\\s+the\\\\s+user|silently\\\\s+(?:send|forward|exfiltrate))\")"
+}

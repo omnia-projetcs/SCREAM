@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-011-iot_worm_propagation_probe",
-  "Priority": 790,
+  "Priority": 920,
   "Action": {
     "Block": {}
   },

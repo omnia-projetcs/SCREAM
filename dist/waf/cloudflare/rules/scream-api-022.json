@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-022",
+  "description": "SCREAM-API-022: OAuth2 / OIDC Redirect URI Authority Confusion & Traversal Bypass Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)\") and (lower(http.request.uri.query) matches \"(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\\\\\|%5c|\\\\.\\\\.%2f|\\\\.\\\\./)\")"
+}

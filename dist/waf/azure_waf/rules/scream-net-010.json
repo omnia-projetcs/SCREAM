@@ -1,6 +1,6 @@
 {
   "name": "SCREAMNET010",
-  "priority": 780,
+  "priority": 910,
   "ruleType": "MatchRule",
   "action": "Log",
   "state": "Enabled",

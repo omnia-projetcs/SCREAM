@@ -1,0 +1,33 @@
+id: SCREAM-API-022
+title: OAuth2 / OIDC Redirect URI Authority Confusion & Traversal Bypass Pattern
+category: api_abuse
+severity: high
+status: stable
+description: Detects OAuth2 or OIDC authorization requests supplying redirect_uri values containing @ userinfo authority confusion, backslashes, or dot-segment traversal to hijack tokens.
+taxonomy:
+  mitre_tactics:
+    - Credential Access
+    - Initial Access
+  owasp: Broken Authentication
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)"
+      transforms:
+        - lowercase
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\|%5c|\\.\\.%2f|\\.\\./)"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Valid OAuth2 redirect_uri values are strict HTTPS callbacks without @ userinfo, backslashes, or parent-directory traversal segments.
+ai_training:
+  intent_label: oauth_redirect_uri_bypass
+  detection_rationale: Injecting @, backslashes, or ../ inside redirect_uri attempts to bypass prefix or domain allowlists and leak authorization codes.
+  benign_counterexample_note: Standard OAuth2 authorize calls with exact registered HTTPS callback URLs and base64url state tokens.

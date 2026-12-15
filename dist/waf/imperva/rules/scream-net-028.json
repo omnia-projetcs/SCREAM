@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-028: n8n Workflow Webhook Content-Type Confusion File Read Probing (Ni8mare)",
+  "enabled": true,
+  "priority": 1090,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:webhook|webhook-test|form|form-test)/[a-z0-9/_-]+\" & RequestBody matches \"(?i)\\\"files\\\"\\\\s*:\\\\s*\\\\{[^}]{0,250}\\\"filepath\\\"\\\\s*:\\\\s*\\\"(?:/etc/|/home/|/root/|/proc/|/app/|\\\\.\\\\./|[^\\\"]{0,80}\\\\.n8n)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-028",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

@@ -1,0 +1,31 @@
+id: SCREAM-CVE-037
+title: FortiOS WebSocket jsconsole Authentication Bypass Probing
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP or WebSocket upgrade requests targeting the Fortinet FortiOS and FortiProxy /ws/cli/open administrative console endpoint.
+references:
+  - https://www.cve.org/CVERecord?id=CVE-2024-55591
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Privilege Escalation
+  cve: CVE-2024-55591
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/ws/cli/open(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Block /ws/cli/open on all untrusted public interfaces and restrict firewall GUI and jsconsole access to private management VLANs.
+ai_training:
+  intent_label: cve_fortios_ws_cli_bypass
+  detection_rationale: External access attempts against /ws/cli/open target the Node.js WebSocket module authentication bypass exploited in CVE-2024-55591.
+  benign_counterexample_note: Authenticated network engineers opening an interactive FortiGate web CLI session from an isolated management subnet.

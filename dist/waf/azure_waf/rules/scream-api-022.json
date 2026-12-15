@@ -1,0 +1,39 @@
+{
+  "name": "SCREAMAPI022",
+  "priority": 220,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\|%5c|\\.\\.%2f|\\.\\./)"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ]
+}

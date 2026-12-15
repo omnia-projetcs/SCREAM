@@ -32,3 +32,11 @@
 203.0.113.177 - - [14/Dec/2026:19:09:58 +0000] "POST /grpc.reflection.v1.ServerReflection/ServerReflectionInfo HTTP/2.0" 403 140 "-" "grpc-go/1.64.0"
 203.0.113.180 - - [14/Dec/2026:19:10:08 +0000] "GET /models/proprietary-v2.safetensors HTTP/1.1" 403 180 "-" "curl/8.4.0"
 203.0.113.181 - - [14/Dec/2026:19:10:19 +0000] "GET /app?service=page/SetupCompleted HTTP/1.1" 403 205 "-" "Mozilla/5.0"
+{"timestamp": "2026-12-14T19:10:28Z", "client_ip": "203.0.113.182", "method": "POST", "uri": "/app", "headers": {"Next-Action": "7f3a9c12b4e8d015a6c7e2f4b8d9a012"}, "body": "{\"status\":\"resolved_model\",\"_prefix\":\"test_probe\"}", "status": 403, "user_agent": "curl/8.4.0"}
+203.0.113.183 - - [14/Dec/2026:19:10:36 +0000] "GET /developmentserver/metadatauploader HTTP/1.1" 403 190 "-" "python-requests/2.31.0"
+{"timestamp": "2026-12-14T19:10:44Z", "client_ip": "203.0.113.184", "method": "PUT", "uri": "/probe.session", "headers": {"Content-Range": "bytes 0-10/20"}, "status": 403, "user_agent": "curl/8.4.0"}
+{"timestamp": "2026-12-14T19:10:52Z", "client_ip": "203.0.113.185", "method": "POST", "uri": "/api/v1/validate/code", "body": "{\"code\":\"def probe(): return 1\"}", "status": 403, "user_agent": "python-httpx/0.27"}
+203.0.113.186 - - [14/Dec/2026:19:11:01 +0000] "GET /api/v1/profile;cache.css HTTP/1.1" 403 175 "-" "Mozilla/5.0"
+203.0.113.187 - - [14/Dec/2026:19:11:10 +0000] "GET /oauth/authorize?client_id=app&redirect_uri=https://trusted.example@untrusted.example/cb HTTP/1.1" 403 185 "-" "Mozilla/5.0"
+203.0.113.188 - - [14/Dec/2026:19:11:19 +0000] "POST /v1/load_lora_adapter HTTP/1.1" 403 160 "-" "curl/8.4.0"
+{"timestamp": "2026-12-14T19:11:28Z", "client_ip": "203.0.113.189", "method": "POST", "uri": "/api/v1/agents/execute", "body": "{\"tool\":\"terminal\",\"action\":\"check\"}", "status": 403, "user_agent": "python-httpx/0.27"}

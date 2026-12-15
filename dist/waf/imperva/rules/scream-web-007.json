@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-007: XML External Entity Declaration Pattern",
   "enabled": true,
-  "priority": 1170,
+  "priority": 1350,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b[^>]{0,120}(?:\\\\[|\\\\bsystem\\\\b|\\\\bpublic\\\\b)\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
   "metadata": {

@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-LLM-018: LiteLLM Proxy Exposed MCP REST Tool-Test Endpoint Probing",
+  "enabled": true,
+  "priority": 790,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/mcp-rest/(?:tools/call|test|preview|servers)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-LLM-018",
+    "category": "ai_llm_abuse",
+    "severity": "critical"
+  }
+}

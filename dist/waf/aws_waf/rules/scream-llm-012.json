@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-012-mcp_unauthenticated_tool_probe",
-  "Priority": 640,
+  "Priority": 730,
   "Action": {
     "Count": {}
   },

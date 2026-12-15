@@ -1,0 +1,52 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI023Cond1",
+      "priority": 230,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/]|$)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI023Cond2",
+      "priority": 231,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)https?://(?:\\[::ffff:(?:169\\.254\\.169\\.254|127\\.0\\.0\\.1)\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\.0\\.0\\.1|0251\\.0376\\.0251\\.0376)(?:[:/\"'\\s]|$)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    }
+  ]
+}

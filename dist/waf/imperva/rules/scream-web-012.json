@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-012: LDAP Filter Injection Boolean Operator Pattern",
   "enabled": true,
-  "priority": 1220,
+  "priority": 1400,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString matches \"\\\\)\\\\([|&!]\\\\(\" | QueryString matches \"\\\\*\\\\)\\\\((?:uid|cn|objectclass)=\") | RequestBody matches \"\\\\)\\\\([|&!]\\\\(\"",
   "metadata": {

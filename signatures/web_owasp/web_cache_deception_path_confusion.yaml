@@ -1,0 +1,27 @@
+id: SCREAM-WEB-032
+title: Web Cache Deception Path-Delimiter Static Extension Confusion Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects path-delimiter confusion sequences appending static file extensions via semicolon or encoded fragment delimiters onto dynamic account or API routes to poison CDN caches.
+taxonomy:
+  mitre_tactics:
+    - Collection
+    - Credential Access
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/v[0-9]+/|account|profile|settings|billing|dashboard|users/me)[a-z0-9/_-]{0,60}(?:;|%3b|%23)[a-z0-9._-]{1,32}\\.(?:css|js|ico|png|jpg|svg|woff2)$"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Requiring path delimiters (;, %3b, %23) before static extensions on sensitive routes prevents false positives on normal static assets.
+ai_training:
+  intent_label: web_cache_deception_delimiter
+  detection_rationale: Appending ;fake.css or %23static.js to authenticated profile or API paths exploits origin-vs-CDN path parsing differences to cache private responses.
+  benign_counterexample_note: Legitimate static asset requests such as /assets/app.bundle.js or /dashboard/logo.svg without delimiter confusion.

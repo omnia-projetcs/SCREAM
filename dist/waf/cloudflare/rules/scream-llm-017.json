@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-017",
+  "description": "SCREAM-LLM-017: Langflow Unauthenticated Code Validation Endpoint RCE Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v[0-9]+/validate/code(?:/|$)\") and (http.request.body.raw matches \"(?i)\\\"code\\\"\\\\s*:\\\\s*\\\"\")"
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-023",
+  "description": "SCREAM-API-023: API Webhook SSRF Obfuscated IPv6-Mapped, Hex & Decimal Loopback/Metadata Bypass",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)https?://(?:\\\\[::ffff:(?:169\\\\.254\\\\.169\\\\.254|127\\\\.0\\\\.0\\\\.1)\\\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\\\.0\\\\.0\\\\.1|0251\\\\.0376\\\\.0251\\\\.0376)(?:[:/]|$)\") or (url_decode(http.request.body.raw) matches \"(?i)https?://(?:\\\\[::ffff:(?:169\\\\.254\\\\.169\\\\.254|127\\\\.0\\\\.0\\\\.1)\\\\]|0xa9fea9fe|2852039166|0x7f000001|2130706433|0177\\\\.0\\\\.0\\\\.1|0251\\\\.0376\\\\.0251\\\\.0376)(?:[:/\\\"'\\\\s]|$)\")"
+}

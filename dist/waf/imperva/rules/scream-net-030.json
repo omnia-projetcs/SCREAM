@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-030: Exposed vLLM Runtime Control Plane & LoRA Adapter Loading Probing",
+  "enabled": true,
+  "priority": 1110,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:v1/load_lora_adapter|v1/unload_lora_adapter|collective_rpc|reset_prefix_cache|sleep)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-030",
+    "category": "network_exploits",
+    "severity": "critical"
+  }
+}

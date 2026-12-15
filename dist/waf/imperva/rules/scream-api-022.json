@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-022: OAuth2 / OIDC Redirect URI Authority Confusion & Traversal Bypass Pattern",
+  "enabled": true,
+  "priority": 220,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)/(?:oauth2?/|oidc/|auth/)?(?:authorize|login|callback)(?:/|$)\" & QueryString matches \"(?i)(?:^|&)redirect_uri=https?://[^&]{1,120}(?:@|%40|\\\\\\\\|%5c|\\\\.\\\\.%2f|\\\\.\\\\./)\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-022",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

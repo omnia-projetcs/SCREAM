@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-008: JavaScript Prototype Pollution Key Pattern",
   "enabled": true,
-  "priority": 1180,
+  "priority": 1360,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(QueryString contains \"__proto__\" | QueryString contains \"constructor.prototype\" | QueryString contains \"constructor[prototype]\") | (RequestBody matches \"(?i)\\\"__proto__\\\"\\\\s*:\" | RequestBody matches \"(?i)\\\"constructor\\\"\\\\s*:\\\\s*\\\\{\\\\s*\\\"prototype\\\"\")",
   "metadata": {
