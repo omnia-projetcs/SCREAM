@@ -1,0 +1,63 @@
+{
+  "name": "SCREAMLLM010",
+  "priority": 310,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestMethod"
+        }
+      ],
+      "operator": "Equal",
+      "negationCondition": false,
+      "matchValues": [
+        "POST",
+        "PUT",
+        "PATCH"
+      ],
+      "transforms": []
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/api/",
+        "/v1/",
+        "/v2/"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "User-Agent"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "go-http-client",
+        "python-",
+        "curl/",
+        "headlesschrome",
+        "playwright"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 2,
+  "rateLimitThreshold": 100
+}

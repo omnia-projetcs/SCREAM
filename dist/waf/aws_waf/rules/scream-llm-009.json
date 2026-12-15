@@ -1,0 +1,94 @@
+{
+  "Name": "SCREAM-LLM-009-agentic_console_exposure",
+  "Priority": 300,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "ByteMatchStatement": {
+            "SearchString": "/api/intents",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "STARTS_WITH"
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "/api/exploration-graph",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "STARTS_WITH"
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "/api/asset-graph",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "STARTS_WITH"
+          }
+        },
+        {
+          "ByteMatchStatement": {
+            "SearchString": "/api/campaigns/workers",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              },
+              {
+                "Priority": 1,
+                "Type": "LOWERCASE"
+              }
+            ],
+            "PositionalConstraint": "STARTS_WITH"
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-009"
+  }
+}

@@ -1,0 +1,36 @@
+id: SCREAM-WEB-012
+title: LDAP Filter Injection Boolean Operator Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects unescaped LDAP search filter metacharacter sequences inside HTTP query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Credential Access
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "\\)\\([|&!]\\("
+        - "\\*\\)\\((?:uid|cn|objectclass)="
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "\\)\\([|&!]\\("
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude internal directory administration tools that allow authorized operators to submit raw LDAP filter queries.
+ai_training:
+  intent_label: ldap_injection
+  detection_rationale: Parenthesized LDAP boolean logic tokens in untrusted HTTP fields indicate attempted directory query manipulation.
+  benign_counterexample_note: Authorized IAM administration portals where administrators author custom LDAP search filters.

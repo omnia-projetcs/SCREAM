@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-005-ai_agent_headless_scan",
-  "Priority": 210,
+  "Priority": 260,
   "Action": {
     "Challenge": {}
   },

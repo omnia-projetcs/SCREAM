@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-007",
+  "description": "SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"scopeweaver\") or (lower(http.user_agent) contains \"antifox\") or (lower(http.user_agent) contains \"pentagi\") or (lower(http.user_agent) contains \"hexstrike\") or (lower(http.user_agent) contains \"cyberstrikeai\") or (lower(http.user_agent) contains \"cairn\") or (lower(http.user_agent) contains \"pentestgpt\")) or (http.request.headers[\"x-agent-intent\"][0] matches \".+\") or (http.request.headers[\"x-artex-task\"][0] matches \".+\")"
+}

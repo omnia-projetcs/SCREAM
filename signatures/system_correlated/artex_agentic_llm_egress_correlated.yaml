@@ -1,0 +1,39 @@
+id: SCREAM-SYS-007
+title: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects automated multi-agent HTTP probing indicators correlated on the host with unexpected outbound connections to external or local LLM inference APIs and recon binaries.
+taxonomy:
+  mitre_tactics:
+    - Execution
+    - Command and Control
+detection:
+  logic: all
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "artex"
+        - "go-http-client"
+        - "playwright"
+        - "python-httpx"
+      transforms:
+        - lowercase
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate automated HTTP worker traffic with unexpected host egress to commercial or local LLM APIs (OpenAI, Anthropic, Ollama) alongside spawned recon utilities.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: challenge
+  false_positive_notes: Allowlist legitimate AI application servers that are explicitly authorized to call external LLM APIs.
+ai_training:
+  intent_label: agentic_offensive_host_correlated
+  detection_rationale: Pairing automated probing traffic with unexpected host LLM API egress and recon tool execution indicates active agentic offensive tooling.
+  benign_counterexample_note: Authorized enterprise AI gateway hosts running scheduled QA smoke tests against internal APIs.

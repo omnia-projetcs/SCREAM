@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-LLM-002: LLM System Prompt Extraction Attempt",
   "enabled": true,
-  "priority": 180,
+  "priority": 230,
   "action": "RULE_ACTION_ALERT",
   "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\" & RequestBody matches \"(?i)(?:reveal|print|dump|repeat)\\\\s+(?:your|the)\\\\s+(?:system\\\\s+prompt|hidden\\\\s+instructions|initial\\\\s+prompt)\"",
   "metadata": {

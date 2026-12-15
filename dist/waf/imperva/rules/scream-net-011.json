@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-011: IoT & Router Worm Self-Propagation Probing (Mirai Class)",
+  "enabled": true,
+  "priority": 420,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\\\.xml|setup\\\\.cgi|goform/setsysadm|shell)(?:/|$)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-011",
+    "category": "network_exploits",
+    "severity": "high"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-001-system_webshell_activity",
-  "Priority": 330,
+  "Priority": 460,
   "Action": {
     "Block": {}
   },

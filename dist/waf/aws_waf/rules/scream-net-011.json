@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-011-iot_worm_propagation_probe",
+  "Priority": 420,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setup\\.cgi|goform/setsysadm|shell)(?:/|$)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-011"
+  }
+}

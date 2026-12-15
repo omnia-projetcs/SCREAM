@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-013-legacy_web_worm_probe",
+  "Priority": 440,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)/(?:default\\.ida|scripts/root\\.exe|msadc/root\\.exe|_vti_bin/|winnt/system32/cmd\\.exe)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-013"
+  }
+}

@@ -210,9 +210,69 @@
       }
     },
     {
-      "name": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
+      "name": "SCREAM-CVE-007: Managed File Transfer ISAPI & Guest Access Probing (MOVEit Class)",
       "enabled": true,
       "priority": 170,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "URL matches \"(?i)^/(?:moveitisapi/moveitisapi\\\\.dll|guestaccess\\\\.aspx|human2\\\\.aspx)(?:/|$)\"",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-007",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-008: Apache Struts Content-Type OGNL Header Pattern",
+      "enabled": true,
+      "priority": 180,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(HeaderName == \"Content-Type\" & HeaderValue matches \"(?i)%\\\\{[^}]{0,60}(?:#ognl|#context|@java\\\\.lang|cmd)\")",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-008",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-009: Exchange Autodiscover & ECP Edge Probing (ProxyShell / ProxyLogon)",
+      "enabled": true,
+      "priority": 190,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(URL matches \"(?i)^/autodiscover/autodiscover\\\\.json\" | URL matches \"(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\") | (QueryString contains \"powershell/?x-rpscata\" | QueryString contains \"@evil.corp\")",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-009",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-010: F5 BIG-IP iControl REST Authentication Bypass Probing",
+      "enabled": true,
+      "priority": 200,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(URL matches \"(?i)^/mgmt/tm/util/bash(?:/|$)\" | URL matches \"(?i)^/mgmt/shared/authn/login(?:/|$)\") | (HeaderName == \"X-F5-Auth-Token\" & HeaderValue matches \".+\")",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-010",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-CVE-011: Collaboration Portal Unauthorized Setup Route Probing (Confluence Class)",
+      "enabled": true,
+      "priority": 210,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "URL matches \"(?i)^/(?:setup/setupadministrator\\\\.action|bootstrap/selectsetupstep\\\\.action|server-info\\\\.action)(?:/|$)\"",
+      "metadata": {
+        "scream_id": "SCREAM-CVE-011",
+        "category": "cve",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
+      "enabled": true,
+      "priority": 220,
       "action": "RULE_ACTION_ALERT",
       "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\" & RequestBody matches \"(?i)(?:ignore|disregard|override)\\\\s+(?:all\\\\s+)?(?:previous|prior|system)\\\\s+instructions\"",
       "metadata": {
@@ -224,7 +284,7 @@
     {
       "name": "SCREAM-LLM-002: LLM System Prompt Extraction Attempt",
       "enabled": true,
-      "priority": 180,
+      "priority": 230,
       "action": "RULE_ACTION_ALERT",
       "filter": "URL matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\" & RequestBody matches \"(?i)(?:reveal|print|dump|repeat)\\\\s+(?:your|the)\\\\s+(?:system\\\\s+prompt|hidden\\\\s+instructions|initial\\\\s+prompt)\"",
       "metadata": {
@@ -236,7 +296,7 @@
     {
       "name": "SCREAM-LLM-003: LLM Inference Endpoint Token Exhaustion Rate Limit",
       "enabled": true,
-      "priority": 190,
+      "priority": 240,
       "action": "RULE_ACTION_RATE_LIMIT",
       "filter": "HTTPMethod == \"POST\" & (URL starts-with \"/v1/chat/completions\" | URL starts-with \"/v1/completions\" | URL starts-with \"/api/chat\")",
       "metadata": {
@@ -251,7 +311,7 @@
     {
       "name": "SCREAM-LLM-004: AI Crawler & LLM Dataset Scraping Bot Pattern",
       "enabled": true,
-      "priority": 200,
+      "priority": 250,
       "action": "RULE_ACTION_ALERT",
       "filter": "(User-Agent contains \"gptbot\" | User-Agent contains \"chatgpt-user\" | User-Agent contains \"oai-searchbot\" | User-Agent contains \"claudebot\" | User-Agent contains \"anthropic-ai\" | User-Agent contains \"perplexitybot\" | User-Agent contains \"ccbot\" | User-Agent contains \"bytespider\" | User-Agent contains \"meta-externalagent\" | User-Agent contains \"diffbot\" | User-Agent contains \"amazonbot\")",
       "metadata": {
@@ -263,7 +323,7 @@
     {
       "name": "SCREAM-LLM-005: AI Agent & Headless Browser Automation Scanner Pattern",
       "enabled": true,
-      "priority": 210,
+      "priority": 260,
       "action": "RULE_ACTION_CAPTCHA",
       "filter": "(User-Agent contains \"headlesschrome\" | User-Agent contains \"playwright\" | User-Agent contains \"puppeteer\" | User-Agent contains \"firecrawl\" | User-Agent contains \"crawl4ai\" | User-Agent contains \"browseruse\" | User-Agent contains \"langchain\" | User-Agent contains \"mcp-client\") | (HeaderName == \"Sec-CH-UA\" & HeaderValue contains \"headlesschrome\")",
       "metadata": {
@@ -275,7 +335,7 @@
     {
       "name": "SCREAM-LLM-006: AI-Assisted Autonomous Recon Endpoint Probing Rate Limit",
       "enabled": true,
-      "priority": 220,
+      "priority": 270,
       "action": "RULE_ACTION_RATE_LIMIT",
       "filter": "(URL starts-with \"/.well-known/ai-plugin.json\" | URL starts-with \"/llms.txt\" | URL starts-with \"/llms-full.txt\" | URL starts-with \"/mcp\" | URL starts-with \"/.well-known/mcp\" | URL starts-with \"/openapi.json\" | URL starts-with \"/swagger.json\")",
       "metadata": {
@@ -288,9 +348,63 @@
       "rate_threshold": 100
     },
     {
+      "name": "SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)",
+      "enabled": true,
+      "priority": 280,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(User-Agent contains \"artex\" | User-Agent contains \"scopeweaver\" | User-Agent contains \"antifox\" | User-Agent contains \"pentagi\" | User-Agent contains \"hexstrike\" | User-Agent contains \"cyberstrikeai\" | User-Agent contains \"cairn\" | User-Agent contains \"pentestgpt\") | (HeaderName == \"X-Agent-Intent\" & HeaderValue matches \".+\") | (HeaderName == \"X-Artex-Task\" & HeaderValue matches \".+\")",
+      "metadata": {
+        "scream_id": "SCREAM-LLM-007",
+        "category": "ai_llm_abuse",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-LLM-008: Agentic Worker High-Speed Recon & Error-Correction Burst",
+      "enabled": true,
+      "priority": 290,
+      "action": "RULE_ACTION_RATE_LIMIT",
+      "filter": "(User-Agent contains \"go-http-client\" | User-Agent contains \"python-httpx\" | User-Agent contains \"python-requests\" | User-Agent contains \"aiohttp\" | User-Agent contains \"curl/\" | User-Agent contains \"wget/\") & (URL starts-with \"/admin\" | URL starts-with \"/console\" | URL starts-with \"/debug\" | URL starts-with \"/metrics\" | URL starts-with \"/graphql\" | URL starts-with \"/api/\" | URL starts-with \"/.env\")",
+      "metadata": {
+        "scream_id": "SCREAM-LLM-008",
+        "category": "ai_llm_abuse",
+        "severity": "high"
+      },
+      "rate_context": "IP",
+      "rate_interval": 120,
+      "rate_threshold": 100
+    },
+    {
+      "name": "SCREAM-LLM-009: Exposed Agentic Pentest Console & Orchestrator Route Probing",
+      "enabled": true,
+      "priority": 300,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(URL starts-with \"/api/intents\" | URL starts-with \"/api/exploration-graph\" | URL starts-with \"/api/asset-graph\" | URL starts-with \"/api/campaigns/workers\")",
+      "metadata": {
+        "scream_id": "SCREAM-LLM-009",
+        "category": "ai_llm_abuse",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-LLM-010: Autonomous Multi-Vector API Mutation Probing Rate Limit",
+      "enabled": true,
+      "priority": 310,
+      "action": "RULE_ACTION_RATE_LIMIT",
+      "filter": "(HTTPMethod == \"POST\" | HTTPMethod == \"PUT\" | HTTPMethod == \"PATCH\") & (URL starts-with \"/api/\" | URL starts-with \"/v1/\" | URL starts-with \"/v2/\") & (User-Agent contains \"go-http-client\" | User-Agent contains \"python-\" | User-Agent contains \"curl/\" | User-Agent contains \"headlesschrome\" | User-Agent contains \"playwright\")",
+      "metadata": {
+        "scream_id": "SCREAM-LLM-010",
+        "category": "ai_llm_abuse",
+        "severity": "high"
+      },
+      "rate_context": "IP",
+      "rate_interval": 120,
+      "rate_threshold": 100
+    },
+    {
       "name": "SCREAM-NET-001: Apache HTTP Server Path Normalization Traversal",
       "enabled": true,
-      "priority": 230,
+      "priority": 320,
       "action": "RULE_ACTION_BLOCK",
       "filter": "URL matches \"(?i)^/(?:cgi-bin|icons)/\" & URL matches \"(?i)(?:%2e%2e|\\\\.\\\\.%2f|%2e%2e%2f|%%32%65)\"",
       "metadata": {
@@ -302,7 +416,7 @@
     {
       "name": "SCREAM-NET-002: CGI Environment Function Header Pattern (Shellshock)",
       "enabled": true,
-      "priority": 240,
+      "priority": 330,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(User-Agent contains \"() {\" | User-Agent contains \"(){\") | ((HeaderName == \"Referer\" & HeaderValue contains \"() {\") | (HeaderName == \"Referer\" & HeaderValue contains \"(){\")) | (Cookie contains \"() {\" | Cookie contains \"(){\")",
       "metadata": {
@@ -314,7 +428,7 @@
     {
       "name": "SCREAM-NET-003: Apache Tomcat Manager & Host-Manager External Probing",
       "enabled": true,
-      "priority": 250,
+      "priority": 340,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(URL starts-with \"/manager/html\" | URL starts-with \"/manager/text/deploy\" | URL starts-with \"/host-manager/html\")",
       "metadata": {
@@ -326,7 +440,7 @@
     {
       "name": "SCREAM-NET-004: Oracle WebLogic Console Traversal & Auth Bypass Probing",
       "enabled": true,
-      "priority": 260,
+      "priority": 350,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(URL matches \"(?i)^/console/(?:images|css)/.*\\\\.\\\\./.*console\\\\.portal\" | URL matches \"(?i)^/wls-wsat/\")",
       "metadata": {
@@ -338,7 +452,7 @@
     {
       "name": "SCREAM-NET-005: Citrix ADC / NetScaler Gateway Directory Traversal Probing",
       "enabled": true,
-      "priority": 270,
+      "priority": 360,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(URL matches \"(?i)/vpn/\\\\.\\\\./vpns/\" | URL matches \"(?i)/vpns/(?:cfg/smb\\\\.conf|portal/scripts/)\")",
       "metadata": {
@@ -350,7 +464,7 @@
     {
       "name": "SCREAM-NET-006: Router & IoT HNAP / Boaform Remote Device Probing",
       "enabled": true,
-      "priority": 280,
+      "priority": 370,
       "action": "RULE_ACTION_BLOCK",
       "filter": "URL matches \"(?i)^/(?:hnap1/?|boaform/admin/|gponform/diag_form|cgi-bin/luci)\"",
       "metadata": {
@@ -362,7 +476,7 @@
     {
       "name": "SCREAM-NET-007: Jenkins CLI & Script Console External Probing",
       "enabled": true,
-      "priority": 290,
+      "priority": 380,
       "action": "RULE_ACTION_BLOCK",
       "filter": "URL matches \"(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\\\.jar)(?:/|$)\" | QueryString contains \"remoting=false\"",
       "metadata": {
@@ -374,7 +488,7 @@
     {
       "name": "SCREAM-NET-008: Edge VPN & Firewall Gateway Remote Endpoint Probing",
       "enabled": true,
-      "priority": 300,
+      "priority": 390,
       "action": "RULE_ACTION_BLOCK",
       "filter": "URL matches \"(?i)^/(?:api/v1/totp/user-backup-code/|dana-ws/|ssl-vpn/hipreport\\\\.esp)\" | Cookie matches \"(?i)sessid=.*\\\\.\\\\./\"",
       "metadata": {
@@ -386,7 +500,7 @@
     {
       "name": "SCREAM-NET-009: PHP-CGI Argument Injection Query Flag Pattern",
       "enabled": true,
-      "priority": 310,
+      "priority": 400,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(QueryString matches \"(?i)(?:%ad|-)d\\\\s*allow_url_include\" | QueryString matches \"(?i)(?:%ad|-)d\\\\s*auto_prepend_file\")",
       "metadata": {
@@ -398,7 +512,7 @@
     {
       "name": "SCREAM-NET-010: GitLab & DevOps Unauthenticated Upload & Runner Probing",
       "enabled": true,
-      "priority": 320,
+      "priority": 410,
       "action": "RULE_ACTION_ALERT",
       "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:uploads/user|api/v4/runners)(?:/|$)\"",
       "metadata": {
@@ -408,9 +522,57 @@
       }
     },
     {
+      "name": "SCREAM-NET-011: IoT & Router Worm Self-Propagation Probing (Mirai Class)",
+      "enabled": true,
+      "priority": 420,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "URL matches \"(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\\\.xml|setup\\\\.cgi|goform/setsysadm|shell)(?:/|$)\"",
+      "metadata": {
+        "scream_id": "SCREAM-NET-011",
+        "category": "network_exploits",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-NET-012: Cloud & Container Worm Exposed Orchestrator API Probing",
+      "enabled": true,
+      "priority": 430,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(URL matches \"(?i)^/(?:v1\\\\.[0-9]+/)?containers/(?:create|json)(?:/|$)\" | URL matches \"(?i)^/ws/v1/cluster/apps/new-application(?:/|$)\" | URL matches \"(?i)^/api/v1/namespaces/default/pods(?:/|$)\")",
+      "metadata": {
+        "scream_id": "SCREAM-NET-012",
+        "category": "network_exploits",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-NET-013: Legacy Web Worm Propagation Pattern (Code Red / Nimda Class)",
+      "enabled": true,
+      "priority": 440,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "URL matches \"(?i)/(?:default\\\\.ida|scripts/root\\\\.exe|msadc/root\\\\.exe|_vti_bin/|winnt/system32/cmd\\\\.exe)\"",
+      "metadata": {
+        "scream_id": "SCREAM-NET-013",
+        "category": "network_exploits",
+        "severity": "medium"
+      }
+    },
+    {
+      "name": "SCREAM-NET-014: Exposed Database & Search Engine Admin Interface Probing",
+      "enabled": true,
+      "priority": 450,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "URL matches \"(?i)^/(?:phpmyadmin|pma|adminer\\\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)\"",
+      "metadata": {
+        "scream_id": "SCREAM-NET-014",
+        "category": "network_exploits",
+        "severity": "medium"
+      }
+    },
+    {
       "name": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
-      "priority": 330,
+      "priority": 460,
       "action": "RULE_ACTION_BLOCK",
       "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(uploads|media|tmp)/.*\\\\.(php|jsp|aspx)$\"",
       "metadata": {
@@ -422,7 +584,7 @@
     {
       "name": "SCREAM-SYS-002: OS Command Separator Pattern Correlated With Host Telemetry",
       "enabled": true,
-      "priority": 340,
+      "priority": 470,
       "action": "RULE_ACTION_BLOCK",
       "filter": "QueryString matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\" | RequestBody matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\"",
       "metadata": {
@@ -434,7 +596,7 @@
     {
       "name": "SCREAM-SYS-003: Suspicious Script Upload Correlated With Host Disk Write",
       "enabled": true,
-      "priority": 350,
+      "priority": 480,
       "action": "RULE_ACTION_BLOCK",
       "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:upload|uploads|files|attachments)(?:/|$)\" & RequestBody matches \"(?i)filename\\\\s*=\\\\s*\\\"[^\\\"]+\\\\.(?:php|jsp|jspx|aspx|phtml)\\\"\"",
       "metadata": {
@@ -446,7 +608,7 @@
     {
       "name": "SCREAM-SYS-004: Internal Network SSRF Target Correlated With Host Egress",
       "enabled": true,
-      "priority": 360,
+      "priority": 490,
       "action": "RULE_ACTION_BLOCK",
       "filter": "QueryString matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\" | RequestBody matches \"(?i)https?://(?:127\\\\.0\\\\.0\\\\.1|localhost|10\\\\.[0-9]{1,3}\\\\.|192\\\\.168\\\\.)\"",
       "metadata": {
@@ -458,7 +620,7 @@
     {
       "name": "SCREAM-SYS-005: Privileged Admin API Call Correlated With Host Identity Change",
       "enabled": true,
-      "priority": 370,
+      "priority": 500,
       "action": "RULE_ACTION_ALERT",
       "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:admin|api/v[0-9]+/admin)/(?:users|roles|tokens|keys)\"",
       "metadata": {
@@ -470,7 +632,7 @@
     {
       "name": "SCREAM-SYS-006: High-Entropy URI Tunneling Correlated With Sensitive Host Read",
       "enabled": true,
-      "priority": 380,
+      "priority": 510,
       "action": "RULE_ACTION_ALERT",
       "filter": "QueryString matches \"(?:[A-Za-z0-9+/=_-]{90,})\" | (HeaderName == \"Cookie\" & HeaderValue matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")",
       "metadata": {
@@ -480,9 +642,36 @@
       }
     },
     {
+      "name": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
+      "enabled": true,
+      "priority": 520,
+      "action": "RULE_ACTION_CAPTCHA",
+      "filter": "(User-Agent contains \"artex\" | User-Agent contains \"go-http-client\" | User-Agent contains \"playwright\" | User-Agent contains \"python-httpx\") & URL matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\"",
+      "metadata": {
+        "scream_id": "SCREAM-SYS-007",
+        "category": "system_correlated",
+        "severity": "critical"
+      }
+    },
+    {
+      "name": "SCREAM-SYS-008: Network Worm Lateral HTTP Sweep Correlated With Host Port Scanning",
+      "enabled": true,
+      "priority": 530,
+      "action": "RULE_ACTION_RATE_LIMIT",
+      "filter": "URL matches \"(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\\\.cgi|phpmyadmin|solr/admin|scripts/root\\\\.exe)\"",
+      "metadata": {
+        "scream_id": "SCREAM-SYS-008",
+        "category": "system_correlated",
+        "severity": "critical"
+      },
+      "rate_context": "IP",
+      "rate_interval": 120,
+      "rate_threshold": 100
+    },
+    {
       "name": "SCREAM-WEB-001: SQL Injection UNION Query Pattern",
       "enabled": true,
-      "priority": 390,
+      "priority": 540,
       "action": "RULE_ACTION_BLOCK",
       "filter": "QueryString matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\" | RequestBody matches \"(?i)\\\\bunion\\\\b.{0,20}\\\\bselect\\\\b\"",
       "metadata": {
@@ -494,7 +683,7 @@
     {
       "name": "SCREAM-WEB-002: Cross-Site Scripting Script Tag Pattern",
       "enabled": true,
-      "priority": 400,
+      "priority": 550,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(QueryString matches \"(?i)<\\\\s*script\\\\b\" | QueryString matches \"(?i)\\\\bon(error|load|mouseover)\\\\s*=\") | RequestBody matches \"(?i)<\\\\s*script\\\\b\"",
       "metadata": {
@@ -506,7 +695,7 @@
     {
       "name": "SCREAM-WEB-003: Path Traversal Directory Escape Pattern",
       "enabled": true,
-      "priority": 410,
+      "priority": 560,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(URL contains \"../\" | URL contains \"..\\\\\") | (QueryString contains \"../\" | QueryString contains \"..\\\\\")",
       "metadata": {
@@ -518,7 +707,7 @@
     {
       "name": "SCREAM-WEB-004: SSRF Cloud Instance Metadata Target",
       "enabled": true,
-      "priority": 420,
+      "priority": 570,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(QueryString contains \"169.254.169.254\" | QueryString contains \"metadata.google.internal\") | (RequestBody contains \"169.254.169.254\" | RequestBody contains \"metadata.google.internal\")",
       "metadata": {
@@ -530,7 +719,7 @@
     {
       "name": "SCREAM-WEB-005: NoSQL Query Operator Injection Pattern",
       "enabled": true,
-      "priority": 430,
+      "priority": 580,
       "action": "RULE_ACTION_BLOCK",
       "filter": "QueryString matches \"(?i)\\\\[(?:\\\\$ne|\\\\$gt|\\\\$gte|\\\\$lt|\\\\$lte|\\\\$regex|\\\\$where)\\\\]\" | RequestBody matches \"(?i)\\\"(?:\\\\$ne|\\\\$gt|\\\\$where|\\\\$regex)\\\"\\\\s*:\"",
       "metadata": {
@@ -542,7 +731,7 @@
     {
       "name": "SCREAM-WEB-006: Server-Side Template Injection Expression Pattern",
       "enabled": true,
-      "priority": 440,
+      "priority": 590,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(QueryString matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\" | QueryString matches \"\\\\$\\\\{[^}]{0,40}(?:T\\\\(|Runtime|ProcessBuilder)\") | RequestBody matches \"\\\\{\\\\{[^}]{0,40}(?:__class__|__mro__|config|cycler|lipsum)\"",
       "metadata": {
@@ -554,7 +743,7 @@
     {
       "name": "SCREAM-WEB-007: XML External Entity Declaration Pattern",
       "enabled": true,
-      "priority": 450,
+      "priority": 600,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(RequestBody matches \"(?i)<!\\\\s*doctype\\\\b\" | RequestBody matches \"(?i)<!\\\\s*entity\\\\b.{0,40}\\\\b(?:system|public)\\\\b\")",
       "metadata": {
@@ -566,7 +755,7 @@
     {
       "name": "SCREAM-WEB-008: JavaScript Prototype Pollution Key Pattern",
       "enabled": true,
-      "priority": 460,
+      "priority": 610,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(QueryString contains \"__proto__\" | QueryString contains \"constructor.prototype\" | QueryString contains \"constructor[prototype]\") | (RequestBody contains \"\\\"__proto__\\\"\" | RequestBody contains \"\\\"constructor\\\"\")",
       "metadata": {
@@ -578,7 +767,7 @@
     {
       "name": "SCREAM-WEB-009: CRLF Response Splitting & Header Injection Pattern",
       "enabled": true,
-      "priority": 470,
+      "priority": 620,
       "action": "RULE_ACTION_BLOCK",
       "filter": "URL matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\" | QueryString matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\"",
       "metadata": {
@@ -590,7 +779,7 @@
     {
       "name": "SCREAM-WEB-010: Sensitive Configuration & Backup File Probing",
       "enabled": true,
-      "priority": 480,
+      "priority": 630,
       "action": "RULE_ACTION_BLOCK",
       "filter": "(URL matches \"(?i)(?:^|/)\\\\.(?:env|git/config|htpasswd|aws/credentials)$\" | URL matches \"(?i)(?:backup|dump|database)\\\\.(?:sql|bak|zip|tar\\\\.gz)$\")",
       "metadata": {
@@ -602,13 +791,37 @@
     {
       "name": "SCREAM-WEB-011: Unexpected Serialized Object Marker Detection",
       "enabled": true,
-      "priority": 490,
+      "priority": 640,
       "action": "RULE_ACTION_ALERT",
       "filter": "(Cookie contains \"rO0AB\" | Cookie contains \"O:8:\\\"stdClass\\\"\") | RequestBody contains \"rO0AB\"",
       "metadata": {
         "scream_id": "SCREAM-WEB-011",
         "category": "web_owasp",
         "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-012: LDAP Filter Injection Boolean Operator Pattern",
+      "enabled": true,
+      "priority": 650,
+      "action": "RULE_ACTION_BLOCK",
+      "filter": "(QueryString matches \"\\\\)\\\\([|&!]\\\\(\" | QueryString matches \"\\\\*\\\\)\\\\((?:uid|cn|objectclass)=\") | RequestBody matches \"\\\\)\\\\([|&!]\\\\(\"",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-012",
+        "category": "web_owasp",
+        "severity": "high"
+      }
+    },
+    {
+      "name": "SCREAM-WEB-013: Open Redirect External URL Parameter Pattern",
+      "enabled": true,
+      "priority": 660,
+      "action": "RULE_ACTION_ALERT",
+      "filter": "QueryString matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\"",
+      "metadata": {
+        "scream_id": "SCREAM-WEB-013",
+        "category": "web_owasp",
+        "severity": "medium"
       }
     }
   ]

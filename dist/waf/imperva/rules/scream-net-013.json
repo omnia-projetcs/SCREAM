@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-NET-013: Legacy Web Worm Propagation Pattern (Code Red / Nimda Class)",
+  "enabled": true,
+  "priority": 440,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "URL matches \"(?i)/(?:default\\\\.ida|scripts/root\\\\.exe|msadc/root\\\\.exe|_vti_bin/|winnt/system32/cmd\\\\.exe)\"",
+  "metadata": {
+    "scream_id": "SCREAM-NET-013",
+    "category": "network_exploits",
+    "severity": "medium"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "Name": "SCREAM-NET-014-exposed_db_admin_probe",
+  "Priority": 450,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)^/(?:phpmyadmin|pma|adminer\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)",
+      "FieldToMatch": {
+        "UriPath": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        },
+        {
+          "Priority": 1,
+          "Type": "LOWERCASE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-014"
+  }
+}

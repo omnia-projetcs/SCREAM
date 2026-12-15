@@ -1,0 +1,27 @@
+{
+  "name": "SCREAMSYS008",
+  "priority": 530,
+  "ruleType": "RateLimitRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\.cgi|phpmyadmin|solr/admin|scripts/root\\.exe)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ],
+  "rateLimitDurationInMinutes": 2,
+  "rateLimitThreshold": 100
+}

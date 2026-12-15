@@ -1,0 +1,37 @@
+{
+  "Name": "SCREAM-SYS-008-network_worm_lateral_correlated",
+  "Priority": 530,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "RateBasedStatement": {
+      "Limit": 100,
+      "EvaluationWindowSec": 120,
+      "AggregateKeyType": "IP",
+      "ScopeDownStatement": {
+        "RegexMatchStatement": {
+          "RegexString": "(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\.cgi|phpmyadmin|solr/admin|scripts/root\\.exe)",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "URL_DECODE"
+            },
+            {
+              "Priority": 1,
+              "Type": "LOWERCASE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-SYS-008"
+  }
+}

@@ -1,0 +1,27 @@
+id: SCREAM-CVE-008
+title: Apache Struts Content-Type OGNL Header Pattern
+category: cve
+severity: critical
+status: stable
+description: Detects OGNL expression delimiters injected inside the HTTP Content-Type header associated with Apache Struts multipart parser vulnerabilities.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2017-5638
+  exploitdb_id: EDB-41570
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: Content-Type
+      operator: regex
+      values:
+        - "(?i)%\\{[^}]{0,60}(?:#ognl|#context|@java\\.lang|cmd)"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Valid MIME Content-Type headers never contain OGNL %{...} evaluation tokens; safe to enforce in block mode.
+ai_training:
+  intent_label: cve_struts_content_type_ognl
+  detection_rationale: Expression language syntax inside Content-Type headers indicates attempted remote code execution via multipart parsing.
+  benign_counterexample_note: Standard multipart/form-data or application/json headers never include OGNL expression delimiters.

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-010-sensitive_file_exposure",
-  "Priority": 480,
+  "Priority": 630,
   "Action": {
     "Block": {}
   },

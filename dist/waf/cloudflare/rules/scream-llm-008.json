@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-LLM-008",
+  "description": "SCREAM-LLM-008: Agentic Worker High-Speed Recon & Error-Correction Burst",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"python-httpx\") or (lower(http.user_agent) contains \"python-requests\") or (lower(http.user_agent) contains \"aiohttp\") or (lower(http.user_agent) contains \"curl/\") or (lower(http.user_agent) contains \"wget/\")) and (starts_with(lower(http.request.uri.path), \"/admin\") or starts_with(lower(http.request.uri.path), \"/console\") or starts_with(lower(http.request.uri.path), \"/debug\") or starts_with(lower(http.request.uri.path), \"/metrics\") or starts_with(lower(http.request.uri.path), \"/graphql\") or starts_with(lower(http.request.uri.path), \"/api/\") or starts_with(lower(http.request.uri.path), \"/.env\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 120,
+    "requests_per_period": 100,
+    "mitigation_timeout": 120
+  }
+}

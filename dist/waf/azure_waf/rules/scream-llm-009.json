@@ -1,0 +1,28 @@
+{
+  "name": "SCREAMLLM009",
+  "priority": 300,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "BeginsWith",
+      "negationCondition": false,
+      "matchValues": [
+        "/api/intents",
+        "/api/exploration-graph",
+        "/api/asset-graph",
+        "/api/campaigns/workers"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

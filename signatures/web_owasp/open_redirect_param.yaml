@@ -1,0 +1,27 @@
+id: SCREAM-WEB-013
+title: Open Redirect External URL Parameter Pattern
+category: web_owasp
+severity: medium
+status: stable
+description: Detects external HTTP or protocol-relative URLs supplied inside common navigation redirect query parameters.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Broken Access Control
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Start in count mode and exclude legitimate OAuth/OIDC authorization routes that validate allowlisted redirect_uri domains.
+ai_training:
+  intent_label: open_redirect
+  detection_rationale: Supplying absolute external URLs in redirect query parameters can abuse trusted domains for phishing redirection.
+  benign_counterexample_note: Standards-compliant OAuth2 authorize endpoints enforcing strict server-side redirect_uri allowlists.

@@ -1,0 +1,44 @@
+{
+  "name": "SCREAMSYS007",
+  "priority": 520,
+  "ruleType": "MatchRule",
+  "action": "JSChallenge",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestHeaders",
+          "selector": "User-Agent"
+        }
+      ],
+      "operator": "Contains",
+      "negationCondition": false,
+      "matchValues": [
+        "artex",
+        "go-http-client",
+        "playwright",
+        "python-httpx"
+      ],
+      "transforms": [
+        "Lowercase"
+      ]
+    },
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

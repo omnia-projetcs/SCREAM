@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-005: Citrix ADC / NetScaler Gateway Directory Traversal Probing",
   "enabled": true,
-  "priority": 270,
+  "priority": 360,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL matches \"(?i)/vpn/\\\\.\\\\./vpns/\" | URL matches \"(?i)/vpns/(?:cfg/smb\\\\.conf|portal/scripts/)\")",
   "metadata": {

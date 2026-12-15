@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-011",
+  "description": "SCREAM-NET-011: IoT & Router Worm Self-Propagation Probing (Mirai Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\\\.xml|setup\\\\.cgi|goform/setsysadm|shell)(?:/|$)\")"
+}

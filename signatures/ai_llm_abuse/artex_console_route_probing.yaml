@@ -1,0 +1,32 @@
+id: SCREAM-LLM-009
+title: Exposed Agentic Pentest Console & Orchestrator Route Probing
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects external HTTP access or probing of self-hosted agentic pentest orchestrator routes (exploration graphs, worker intents, and campaign APIs such as ARTEX consoles).
+taxonomy:
+  mitre_tactics:
+    - Discovery
+    - Command and Control
+  owasp: Security Misconfiguration
+  port: 8787
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/api/intents"
+        - "/api/exploration-graph"
+        - "/api/asset-graph"
+        - "/api/campaigns/workers"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Self-hosted assessment consoles must never be exposed publicly; restrict behind mTLS or corporate VPN.
+ai_training:
+  intent_label: agentic_console_exposure
+  detection_rationale: Traffic targeting orchestrator graph and intent APIs indicates either unauthorized access to or exposure of an autonomous pentest console.
+  benign_counterexample_note: Authorized internal security engineering tools running on isolated lab VLANs.

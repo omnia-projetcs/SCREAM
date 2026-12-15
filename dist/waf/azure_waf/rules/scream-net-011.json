@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET011",
+  "priority": 420,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\.xml|setup\\.cgi|goform/setsysadm|shell)(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

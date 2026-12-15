@@ -1,0 +1,48 @@
+id: SCREAM-LLM-008
+title: Agentic Worker High-Speed Recon & Error-Correction Burst
+category: ai_llm_abuse
+severity: high
+status: stable
+description: Detects rapid automated reconnaissance bursts from programmatic HTTP worker clients (Go, Python, curl, wget) probing sensitive admin, debug, and API surfaces typical of ARTEX worker loops.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Discovery
+  owasp: Automated Threats
+detection:
+  logic: all
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "go-http-client"
+        - "python-httpx"
+        - "python-requests"
+        - "aiohttp"
+        - "curl/"
+        - "wget/"
+      transforms:
+        - lowercase
+    - field: uri
+      operator: starts_with
+      values:
+        - "/admin"
+        - "/console"
+        - "/debug"
+        - "/metrics"
+        - "/graphql"
+        - "/api/"
+        - "/.env"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 120
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Allowlist trusted backend microservices, observability scrapers, and CI/CD webhooks using Go or Python HTTP clients.
+ai_training:
+  intent_label: agentic_worker_recon_burst
+  detection_rationale: High-velocity bursts from CLI or Go/Python HTTP clients across admin and API paths reflect automated multi-agent discovery loops.
+  benign_counterexample_note: Internal Prometheus scrapers or authorized backend integration jobs calling /metrics or /api/.

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-007: Jenkins CLI & Script Console External Probing",
   "enabled": true,
-  "priority": 290,
+  "priority": 380,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:cli|script|scripttext|jnlpjars/jenkins-cli\\\\.jar)(?:/|$)\" | QueryString contains \"remoting=false\"",
   "metadata": {

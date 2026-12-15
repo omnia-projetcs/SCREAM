@@ -10,24 +10,24 @@ from scream.compilers import COMPILERS, list_vendors
 from scream.scanner import Finding, ScanResult
 
 _SEVERITY_LABELS = {
-    "critical": "Critique",
-    "high": "Élevée",
-    "medium": "Moyenne",
-    "low": "Faible",
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
 }
 
 _CATEGORY_LABELS = {
     "web_owasp": "Web / OWASP",
     "cve": "CVE & Exploits",
-    "api_abuse": "Abus API & Bots",
-    "system_correlated": "Corrélation Système",
-    "ai_llm_abuse": "IA / LLM",
-    "network_exploits": "Exploits Réseau (EDB)",
+    "api_abuse": "API Abuse & Bots",
+    "system_correlated": "System Correlated",
+    "ai_llm_abuse": "AI / LLM Abuse",
+    "network_exploits": "Network Exploits (EDB)",
 }
 
 _ACTION_LABELS = {
-    "block": "Blocage",
-    "count": "Détection (Count)",
+    "block": "Block",
+    "count": "Detect (Count)",
     "challenge": "Challenge",
     "rate_limit": "Rate Limit",
 }
@@ -39,14 +39,14 @@ def _esc(val: object) -> str:
 
 def _overall_posture(result: ScanResult) -> tuple[str, str]:
     if result.severity_counts.get("critical", 0) > 0:
-        return "Risque Critique", "critical"
+        return "Critical Risk", "critical"
     if result.severity_counts.get("high", 0) > 0:
-        return "Risque Élevé", "high"
+        return "High Risk", "high"
     if result.severity_counts.get("medium", 0) > 0:
-        return "Risque Modéré", "medium"
+        return "Medium Risk", "medium"
     if result.severity_counts.get("low", 0) > 0:
-        return "Risque Faible", "low"
-    return "Aucune menace détectée", "clean"
+        return "Low Risk", "low"
+    return "No Threats Detected", "clean"
 
 
 def _render_donut_svg(severity_counts: dict[str, int]) -> str:
@@ -55,10 +55,10 @@ def _render_donut_svg(severity_counts: dict[str, int]) -> str:
     circumference = 2 * math.pi * radius
     if total == 0:
         return (
-            '<svg class="donut-svg" viewBox="0 0 140 140" role="img" aria-label="Aucune détection">'
+            '<svg class="donut-svg" viewBox="0 0 140 140" role="img" aria-label="No findings">'
             '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--border)" stroke-width="14"/>'
             '<text x="70" y="68" text-anchor="middle" class="donut-value">0</text>'
-            '<text x="70" y="86" text-anchor="middle" class="donut-sub">alertes</text>'
+            '<text x="70" y="86" text-anchor="middle" class="donut-sub">findings</text>'
             "</svg>"
         )
 
@@ -84,11 +84,11 @@ def _render_donut_svg(severity_counts: dict[str, int]) -> str:
 
     return (
         '<svg class="donut-svg" viewBox="0 0 140 140" role="img" '
-        f'aria-label="Répartition de {total} détections par sévérité">'
+        f'aria-label="Distribution of {total} findings by severity">'
         '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--surface-muted)" stroke-width="14"/>'
         + "".join(segments)
         + f'<text x="70" y="68" text-anchor="middle" class="donut-value">{total}</text>'
-        + '<text x="70" y="86" text-anchor="middle" class="donut-sub">détections</text>'
+        + '<text x="70" y="86" text-anchor="middle" class="donut-sub">findings</text>'
         + "</svg>"
     )
 
@@ -117,14 +117,14 @@ def _render_category_bars(result: ScanResult) -> str:
 
 def _render_top_ips(result: ScanResult) -> str:
     if not result.top_source_ips:
-        return '<p class="empty-note">Aucune adresse IP source suspecte identifiée.</p>'
+        return '<p class="empty-note">No suspicious source IP addresses identified.</p>'
     max_hits = result.top_source_ips[0][1]
     items: list[str] = []
     for ip, count in result.top_source_ips[:6]:
         pct = (count / max_hits) * 100 if max_hits else 0
         items.append(
             f"""
-            <button type="button" class="ip-row" data-filter-ip="{_esc(ip)}" title="Filtrer par {_esc(ip)}">
+            <button type="button" class="ip-row" data-filter-ip="{_esc(ip)}" title="Filter by {_esc(ip)}">
               <span class="mono ip-addr">{_esc(ip)}</span>
               <span class="ip-bar-wrap"><span class="ip-bar" style="width:{pct:.1f}%"></span></span>
               <span class="ip-count">{count}</span>
@@ -154,7 +154,7 @@ def _render_finding_row(idx: int, finding: Finding) -> str:
           <span class="mono tag-subtle">{_esc(mc.field)}</span>
           <span class="mono op-badge">{_esc(mc.operator)}</span>
           <code class="inline-code">{_esc(mc.pattern)}</code>
-          <div class="excerpt-line">Valeur capturée : <code class="inline-code">{_esc(mc.excerpt)}</code></div>
+          <div class="excerpt-line">Matched value: <code class="inline-code">{_esc(mc.excerpt)}</code></div>
         </li>
         """
         for mc in finding.matched_conditions
@@ -165,7 +165,7 @@ def _render_finding_row(idx: int, finding: Finding) -> str:
         sc = sig.detection.system_correlation
         corr_block = f"""
         <div class="detail-callout">
-          <strong>Corrélation système ({sc.correlation_window_seconds}s)</strong>
+          <strong>System Correlation ({sc.correlation_window_seconds}s)</strong>
           <p>{_esc(sc.signal_summary)}</p>
         </div>
         """
@@ -174,7 +174,7 @@ def _render_finding_row(idx: int, finding: Finding) -> str:
     if finding.rate_count is not None and sig.detection.rate_limit:
         rl = sig.detection.rate_limit
         rate_badge = (
-            f'<span class="meta-pill">Seuil atteint : {finding.rate_count} req / '
+            f'<span class="meta-pill">Threshold reached: {finding.rate_count} req / '
             f'{rl.window_seconds}s</span>'
         )
 
@@ -217,28 +217,28 @@ def _render_finding_row(idx: int, finding: Finding) -> str:
       <div class="finding-body">
         <div class="detail-grid">
           <div class="detail-col">
-            <h4>Contexte de l'événement</h4>
+            <h4>Event Context</h4>
             <dl class="kv-list">
-              <dt>Horodatage</dt><dd class="mono">{_esc(finding.timestamp_raw)}</dd>
-              <dt>IP source</dt><dd class="mono">{_esc(finding.client_ip)}</dd>
-              <dt>Statut HTTP</dt><dd class="mono">{_esc(status_txt)}</dd>
+              <dt>Timestamp</dt><dd class="mono">{_esc(finding.timestamp_raw)}</dd>
+              <dt>Source IP</dt><dd class="mono">{_esc(finding.client_ip)}</dd>
+              <dt>HTTP Status</dt><dd class="mono">{_esc(status_txt)}</dd>
               <dt>User-Agent</dt><dd class="mono break-all">{_esc(finding.user_agent)}</dd>
-              <dt>Action WAF conseillée</dt><dd>{_esc(action_label)}</dd>
+              <dt>Recommended WAF</dt><dd>{_esc(action_label)}</dd>
             </dl>
             {rate_badge}
           </div>
           <div class="detail-col">
-            <h4>Conditions déclenchées</h4>
+            <h4>Triggered Conditions</h4>
             <ul class="cond-list">{cond_items}</ul>
           </div>
         </div>
         {corr_block}
         <div class="detail-notes">
-          <div><strong>Analyse :</strong> {_esc(sig.description)}</div>
-          <div><strong>Tuning / Faux positifs :</strong> {_esc(sig.waf_recommendation.false_positive_notes)}</div>
+          <div><strong>Summary:</strong> {_esc(sig.description)}</div>
+          <div><strong>Tuning / False Positives:</strong> {_esc(sig.waf_recommendation.false_positive_notes)}</div>
         </div>
         <div class="raw-log-block">
-          <span class="raw-label">Ligne brute #{finding.line_number}</span>
+          <span class="raw-label">Raw log line #{finding.line_number}</span>
           <pre class="code-box"><code>{_esc(finding.raw_excerpt)}</code></pre>
         </div>
       </div>
@@ -250,7 +250,7 @@ def _render_waf_recommendations(result: ScanResult) -> str:
     if not result.triggered_signatures:
         return (
             '<div class="empty-card">'
-            "Aucune signature n'a été déclenchée sur ce fichier de log : aucune règle WAF prioritaire à générer."
+            "No signatures were triggered on this log file; no priority WAF rules need to be deployed."
             "</div>"
         )
 
@@ -282,10 +282,10 @@ def _render_waf_recommendations(result: ScanResult) -> str:
                 f"""
                 <div class="waf-panel" id="{_esc(panel_id)}" role="tabpanel"{panel_hidden}>
                   <div class="code-toolbar">
-                    <span class="mono muted">{_esc(compiler.display_name)} · natif ({_esc(compiler.file_extension)})</span>
-                    <button type="button" class="copy-btn" data-copy-from="{_esc(panel_id)}-code" aria-label="Copier la règle">
+                    <span class="mono muted">{_esc(compiler.display_name)} · native ({_esc(compiler.file_extension)})</span>
+                    <button type="button" class="copy-btn" data-copy-from="{_esc(panel_id)}-code" aria-label="Copy rule">
                       <svg class="icon" aria-hidden="true"><use href="#ic-copy"/></svg>
-                      <span>Copier</span>
+                      <span>Copy</span>
                     </button>
                   </div>
                   <pre class="code-box"><code id="{_esc(panel_id)}-code">{_esc(rendered)}</code></pre>
@@ -303,17 +303,17 @@ def _render_waf_recommendations(result: ScanResult) -> str:
                 </div>
                 <div class="waf-card-badges">
                   <span class="cat-pill">{_esc(cat_label)}</span>
-                  <span class="hits-pill">{hits} détection{'s' if hits > 1 else ''}</span>
+                  <span class="hits-pill">{hits} finding{'s' if hits > 1 else ''}</span>
                 </div>
               </header>
               <p class="waf-card-desc">{_esc(sig.description)}</p>
               <div class="tax-strip">
-                <span><strong>Tactiques :</strong> {_esc(tactics)}</span>
-                {f'<span><strong>Référence :</strong> {_esc(extra_tax)}</span>' if extra_tax else ''}
-                <span><strong>Tuning :</strong> {_esc(sig.waf_recommendation.false_positive_notes)}</span>
+                <span><strong>Tactics:</strong> {_esc(tactics)}</span>
+                {f'<span><strong>Reference:</strong> {_esc(extra_tax)}</span>' if extra_tax else ''}
+                <span><strong>Tuning:</strong> {_esc(sig.waf_recommendation.false_positive_notes)}</span>
               </div>
               <div class="waf-tabs-container">
-                <div class="waf-tabs" role="tablist" aria-label="Propositions WAF pour {_esc(sig.id)}">
+                <div class="waf-tabs" role="tablist" aria-label="WAF rule proposals for {_esc(sig.id)}">
                   {''.join(tab_buttons)}
                 </div>
                 {''.join(tab_panels)}
@@ -341,7 +341,7 @@ def generate_html_report(result: ScanResult) -> str:
     findings_html = (
         "".join(_render_finding_row(i, f) for i, f in enumerate(result.findings))
         if result.findings
-        else '<div class="empty-card">Aucune signature déclenchée sur les entrées analysées.</div>'
+        else '<div class="empty-card">No signatures were triggered across the analyzed log entries.</div>'
     )
 
     cat_options = "".join(
@@ -361,11 +361,11 @@ def generate_html_report(result: ScanResult) -> str:
     )
 
     return f"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCREAM — Rapport d'analyse sécurité ({_esc(result.source_path.name)})</title>
+  <title>SCREAM — Security Log Analysis Report ({_esc(result.source_path.name)})</title>
   <style>
     :root {{
       --bg: #f6f7f9;
@@ -547,7 +547,7 @@ def generate_html_report(result: ScanResult) -> str:
     .ip-bar {{ display: block; height: 100%; background: var(--sev-high); border-radius: 999px; }}
     .ip-count {{ width: 32px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }}
 
-    /* Section headings & sticky nav */
+    /* Section headings */
     .section-header {{
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin: 28px 0 14px;
@@ -759,92 +759,92 @@ def generate_html_report(result: ScanResult) -> str:
       <div class="brand-group">
         <div class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg></div>
         <div>
-          <h1 class="report-title">SCREAM — Rapport d'analyse de logs</h1>
+          <h1 class="report-title">SCREAM — Security Log Analysis Report</h1>
           <div class="report-meta">
-            <span>Fichier : <strong class="mono">{_esc(result.source_path.name)}</strong></span>
+            <span>File: <strong class="mono">{_esc(result.source_path.name)}</strong></span>
             <span class="meta-sep"></span>
             <span class="mono">{_esc(scanned_utc)}</span>
             <span class="meta-sep"></span>
-            <span>{result.signatures_loaded} signatures chargées</span>
+            <span>{result.signatures_loaded} signatures loaded</span>
           </div>
         </div>
       </div>
       <div class="header-actions">
         <span class="posture-pill posture-{posture_level}">{_esc(posture_label)}</span>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Basculer le thème">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme">
           <svg class="icon" aria-hidden="true"><use href="#ic-contrast"/></svg>
-          <span>Thème</span>
+          <span>Theme</span>
         </button>
-        <button type="button" class="icon-btn" id="printBtn" aria-label="Imprimer ou exporter en PDF">
+        <button type="button" class="icon-btn" id="printBtn" aria-label="Print or export to PDF">
           <svg class="icon" aria-hidden="true"><use href="#ic-print"/></svg>
-          <span>Imprimer / PDF</span>
+          <span>Print / PDF</span>
         </button>
       </div>
     </header>
 
-    <section class="kpi-grid" aria-label="Indicateurs clés">
+    <section class="kpi-grid" aria-label="Key metrics">
       <div class="kpi-card">
-        <div class="kpi-label">Détections totales</div>
+        <div class="kpi-label">Total Findings</div>
         <div class="kpi-value">{len(result.findings)}</div>
-        <div class="kpi-sub">{high_plus_crit} critique(s) / élevée(s)</div>
+        <div class="kpi-sub">{high_plus_crit} critical / high</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Signatures déclenchées</div>
+        <div class="kpi-label">Triggered Signatures</div>
         <div class="kpi-value">{len(result.triggered_signatures)} <span class="muted" style="font-size:15px">/ {result.signatures_loaded}</span></div>
-        <div class="kpi-sub">{len(result.category_counts)} famille(s) active(s)</div>
+        <div class="kpi-sub">{len(result.category_counts)} active family(ies)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Entrées analysées</div>
+        <div class="kpi-label">Analyzed Entries</div>
         <div class="kpi-value">{result.parsed_entries}</div>
-        <div class="kpi-sub">{parse_pct:.1f}% parsées ({result.unparsed_lines} ignorée(s))</div>
+        <div class="kpi-sub">{parse_pct:.1f}% parsed ({result.unparsed_lines} skipped)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Sources IP distinctes</div>
+        <div class="kpi-label">Distinct Source IPs</div>
         <div class="kpi-value">{unique_ips}</div>
-        <div class="kpi-sub">Impliquées dans les alertes</div>
+        <div class="kpi-sub">Involved in alerts</div>
       </div>
     </section>
 
-    <section class="analytics-grid" aria-label="Synthèse visuelle">
+    <section class="analytics-grid" aria-label="Visual summary">
       <div class="panel-card">
-        <h2 class="panel-title">Répartition par sévérité</h2>
+        <h2 class="panel-title">Severity Breakdown</h2>
         <div class="donut-layout">
           {_render_donut_svg(result.severity_counts)}
           <div class="legend-list">{sev_legend}</div>
         </div>
       </div>
       <div class="panel-card">
-        <h2 class="panel-title">Répartition par famille d'attaque</h2>
+        <h2 class="panel-title">Findings by Attack Family</h2>
         {_render_category_bars(result)}
       </div>
       <div class="panel-card">
-        <h2 class="panel-title">Top IP sources (cliquer pour filtrer)</h2>
+        <h2 class="panel-title">Top Source IPs (click to filter)</h2>
         {_render_top_ips(result)}
       </div>
     </section>
 
     <section aria-labelledby="sec-findings">
       <div class="section-header">
-        <h2 class="section-title" id="sec-findings">Événements détectés</h2>
+        <h2 class="section-title" id="sec-findings">Detected Events</h2>
       </div>
       <div class="filter-bar" role="search">
         <div class="search-wrap">
           <svg class="icon muted" aria-hidden="true"><use href="#ic-search"/></svg>
-          <input type="search" id="findingSearch" placeholder="Filtrer par ID, IP, URI, méthode ou mot-clé..." aria-label="Rechercher dans les détections">
+          <input type="search" id="findingSearch" placeholder="Filter by ID, IP, URI, method, or keyword..." aria-label="Search findings">
         </div>
         <span class="filter-sep" aria-hidden="true"></span>
-        <select id="severityFilter" class="filter-select" aria-label="Filtrer par sévérité">
-          <option value="">Toutes sévérités</option>
-          <option value="critical">Critique</option>
-          <option value="high">Élevée</option>
-          <option value="medium">Moyenne</option>
-          <option value="low">Faible</option>
+        <select id="severityFilter" class="filter-select" aria-label="Filter by severity">
+          <option value="">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
         </select>
-        <select id="categoryFilter" class="filter-select" aria-label="Filtrer par famille">
-          <option value="">Toutes familles</option>
+        <select id="categoryFilter" class="filter-select" aria-label="Filter by family">
+          <option value="">All families</option>
           {cat_options}
         </select>
-        <button type="button" class="icon-btn" id="resetFilters">Réinitialiser</button>
+        <button type="button" class="icon-btn" id="resetFilters">Reset</button>
         <span class="filter-count" id="visibleCount">{len(result.findings)} / {len(result.findings)}</span>
       </div>
 
@@ -855,15 +855,15 @@ def generate_html_report(result: ScanResult) -> str:
 
     <section aria-labelledby="sec-waf">
       <div class="section-header">
-        <h2 class="section-title" id="sec-waf">Propositions de règles WAF prêtes à déployer</h2>
+        <h2 class="section-title" id="sec-waf">Ready-to-Deploy WAF Rule Proposals</h2>
         <span class="muted" style="font-size:12.5px">AWS WAF v2 · Azure WAF · Imperva · ModSecurity · Cloudflare</span>
       </div>
       {_render_waf_recommendations(result)}
     </section>
 
     <footer class="report-footer">
-      <span>Généré par <strong>SCREAM</strong> — Signature Correlation &amp; Real-time Event Alerting Module</span>
-      <span class="mono">Source : {_esc(result.source_path)}</span>
+      <span>Generated by <strong>SCREAM</strong> — Signature Correlation &amp; Real-time Event Alerting Module</span>
+      <span class="mono">Source: {_esc(result.source_path)}</span>
     </footer>
   </main>
 
@@ -947,7 +947,7 @@ def generate_html_report(result: ScanResult) -> str:
             await navigator.clipboard.writeText(codeEl.textContent || "");
             const span = btn.querySelector("span");
             const prev = span.textContent;
-            span.textContent = "Copié";
+            span.textContent = "Copied";
             setTimeout(() => {{ span.textContent = prev; }}, 1400);
           }} catch (_) {{}}
         }});

@@ -158,6 +158,41 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:xmlrpc\\\\.php|dana-na/|remote/fgt_lang|vpn/index\\\\.html)\")"
     },
     {
+      "ref": "SCREAM-CVE-007",
+      "description": "SCREAM-CVE-007: Managed File Transfer ISAPI & Guest Access Probing (MOVEit Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:moveitisapi/moveitisapi\\\\.dll|guestaccess\\\\.aspx|human2\\\\.aspx)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-008",
+      "description": "SCREAM-CVE-008: Apache Struts Content-Type OGNL Header Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.headers[\"content-type\"][0] matches \"(?i)%\\\\{[^}]{0,60}(?:#ognl|#context|@java\\\\.lang|cmd)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-009",
+      "description": "SCREAM-CVE-009: Exchange Autodiscover & ECP Edge Probing (ProxyShell / ProxyLogon)",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/autodiscover/autodiscover\\\\.json\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\\\.js$\")) or ((lower(url_decode(http.request.uri.query)) contains \"powershell/?x-rpscata\") or (lower(url_decode(http.request.uri.query)) contains \"@evil.corp\"))"
+    },
+    {
+      "ref": "SCREAM-CVE-010",
+      "description": "SCREAM-CVE-010: F5 BIG-IP iControl REST Authentication Bypass Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/mgmt/tm/util/bash(?:/|$)\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/mgmt/shared/authn/login(?:/|$)\")) or (http.request.headers[\"x-f5-auth-token\"][0] matches \".+\")"
+    },
+    {
+      "ref": "SCREAM-CVE-011",
+      "description": "SCREAM-CVE-011: Collaboration Portal Unauthorized Setup Route Probing (Confluence Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:setup/setupadministrator\\\\.action|bootstrap/selectsetupstep\\\\.action|server-info\\\\.action)(?:/|$)\")"
+    },
+    {
       "ref": "SCREAM-LLM-001",
       "description": "SCREAM-LLM-001: LLM Prompt Injection Instruction Override Pattern",
       "enabled": true,
@@ -213,6 +248,50 @@
         "period": 300,
         "requests_per_period": 100,
         "mitigation_timeout": 300
+      }
+    },
+    {
+      "ref": "SCREAM-LLM-007",
+      "description": "SCREAM-LLM-007: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"scopeweaver\") or (lower(http.user_agent) contains \"antifox\") or (lower(http.user_agent) contains \"pentagi\") or (lower(http.user_agent) contains \"hexstrike\") or (lower(http.user_agent) contains \"cyberstrikeai\") or (lower(http.user_agent) contains \"cairn\") or (lower(http.user_agent) contains \"pentestgpt\")) or (http.request.headers[\"x-agent-intent\"][0] matches \".+\") or (http.request.headers[\"x-artex-task\"][0] matches \".+\")"
+    },
+    {
+      "ref": "SCREAM-LLM-008",
+      "description": "SCREAM-LLM-008: Agentic Worker High-Speed Recon & Error-Correction Burst",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"python-httpx\") or (lower(http.user_agent) contains \"python-requests\") or (lower(http.user_agent) contains \"aiohttp\") or (lower(http.user_agent) contains \"curl/\") or (lower(http.user_agent) contains \"wget/\")) and (starts_with(lower(http.request.uri.path), \"/admin\") or starts_with(lower(http.request.uri.path), \"/console\") or starts_with(lower(http.request.uri.path), \"/debug\") or starts_with(lower(http.request.uri.path), \"/metrics\") or starts_with(lower(http.request.uri.path), \"/graphql\") or starts_with(lower(http.request.uri.path), \"/api/\") or starts_with(lower(http.request.uri.path), \"/.env\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 120,
+        "requests_per_period": 100,
+        "mitigation_timeout": 120
+      }
+    },
+    {
+      "ref": "SCREAM-LLM-009",
+      "description": "SCREAM-LLM-009: Exposed Agentic Pentest Console & Orchestrator Route Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(starts_with(lower(url_decode(http.request.uri.path)), \"/api/intents\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/exploration-graph\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/asset-graph\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/campaigns/workers\"))"
+    },
+    {
+      "ref": "SCREAM-LLM-010",
+      "description": "SCREAM-LLM-010: Autonomous Multi-Vector API Mutation Probing Rate Limit",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.request.method eq \"POST\") or (http.request.method eq \"PUT\") or (http.request.method eq \"PATCH\")) and (starts_with(lower(http.request.uri.path), \"/api/\") or starts_with(lower(http.request.uri.path), \"/v1/\") or starts_with(lower(http.request.uri.path), \"/v2/\")) and ((lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"python-\") or (lower(http.user_agent) contains \"curl/\") or (lower(http.user_agent) contains \"headlesschrome\") or (lower(http.user_agent) contains \"playwright\"))",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 120,
+        "requests_per_period": 100,
+        "mitigation_timeout": 120
       }
     },
     {
@@ -286,6 +365,34 @@
       "expression": "(http.request.method eq \"POST\") and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:uploads/user|api/v4/runners)(?:/|$)\")"
     },
     {
+      "ref": "SCREAM-NET-011",
+      "description": "SCREAM-NET-011: IoT & Router Worm Self-Propagation Probing (Mirai Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ctrlt/deviceupgrade_1|picsdesc\\\\.xml|setup\\\\.cgi|goform/setsysadm|shell)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-NET-012",
+      "description": "SCREAM-NET-012: Cloud & Container Worm Exposed Orchestrator API Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1\\\\.[0-9]+/)?containers/(?:create|json)(?:/|$)\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/ws/v1/cluster/apps/new-application(?:/|$)\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v1/namespaces/default/pods(?:/|$)\"))"
+    },
+    {
+      "ref": "SCREAM-NET-013",
+      "description": "SCREAM-NET-013: Legacy Web Worm Propagation Pattern (Code Red / Nimda Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:default\\\\.ida|scripts/root\\\\.exe|msadc/root\\\\.exe|_vti_bin/|winnt/system32/cmd\\\\.exe)\")"
+    },
+    {
+      "ref": "SCREAM-NET-014",
+      "description": "SCREAM-NET-014: Exposed Database & Search Engine Admin Interface Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:phpmyadmin|pma|adminer\\\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)\")"
+    },
+    {
       "ref": "SCREAM-SYS-001",
       "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
@@ -326,6 +433,28 @@
       "enabled": true,
       "action": "log",
       "expression": "(http.request.uri.query matches \"(?:[A-Za-z0-9+/=_-]{90,})\") or (http.request.headers[\"cookie\"][0] matches \"(?:exfil|tunnel|chunk)=[A-Za-z0-9+/=]{60,}\")"
+    },
+    {
+      "ref": "SCREAM-SYS-007",
+      "description": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
+      "enabled": true,
+      "action": "managed_challenge",
+      "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"playwright\") or (lower(http.user_agent) contains \"python-httpx\")) and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-SYS-008",
+      "description": "SCREAM-SYS-008: Network Worm Lateral HTTP Sweep Correlated With Host Port Scanning",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\\\.cgi|phpmyadmin|solr/admin|scripts/root\\\\.exe)\")",
+      "ratelimit": {
+        "characteristics": [
+          "ip.src"
+        ],
+        "period": 120,
+        "requests_per_period": 100,
+        "mitigation_timeout": 120
+      }
     },
     {
       "ref": "SCREAM-WEB-001",
@@ -403,6 +532,20 @@
       "enabled": true,
       "action": "log",
       "expression": "((url_decode(http.cookie) contains \"rO0AB\") or (url_decode(http.cookie) contains \"O:8:\\\"stdClass\\\"\")) or (url_decode(http.request.body.raw) contains \"rO0AB\")"
+    },
+    {
+      "ref": "SCREAM-WEB-012",
+      "description": "SCREAM-WEB-012: LDAP Filter Injection Boolean Operator Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.query)) matches \"\\\\)\\\\([|&!]\\\\(\") or (lower(url_decode(http.request.uri.query)) matches \"\\\\*\\\\)\\\\((?:uid|cn|objectclass)=\")) or (lower(url_decode(http.request.body.raw)) matches \"\\\\)\\\\([|&!]\\\\(\")"
+    },
+    {
+      "ref": "SCREAM-WEB-013",
+      "description": "SCREAM-WEB-013: Open Redirect External URL Parameter Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\")"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-010: Sensitive Configuration & Backup File Probing",
   "enabled": true,
-  "priority": 480,
+  "priority": 630,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL matches \"(?i)(?:^|/)\\\\.(?:env|git/config|htpasswd|aws/credentials)$\" | URL matches \"(?i)(?:backup|dump|database)\\\\.(?:sql|bak|zip|tar\\\\.gz)$\")",
   "metadata": {

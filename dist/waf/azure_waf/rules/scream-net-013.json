@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET013",
+  "priority": 440,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)/(?:default\\.ida|scripts/root\\.exe|msadc/root\\.exe|_vti_bin/|winnt/system32/cmd\\.exe)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

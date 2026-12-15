@@ -1,0 +1,44 @@
+id: SCREAM-LLM-007
+title: Autonomous Offensive AI Framework Fingerprint (ARTEX Class)
+category: ai_llm_abuse
+severity: critical
+status: stable
+description: Detects HTTP User-Agent strings or custom automation headers linked to ARTEX-class autonomous LLM penetration testing frameworks and derivatives.
+taxonomy:
+  mitre_tactics:
+    - Reconnaissance
+    - Initial Access
+  owasp: Automated Threats
+detection:
+  logic: any
+  conditions:
+    - field: user_agent
+      operator: contains
+      values:
+        - "artex"
+        - "scopeweaver"
+        - "antifox"
+        - "pentagi"
+        - "hexstrike"
+        - "cyberstrikeai"
+        - "cairn"
+        - "pentestgpt"
+      transforms:
+        - lowercase
+    - field: header
+      header_name: X-Agent-Intent
+      operator: regex
+      values:
+        - ".+"
+    - field: header
+      header_name: X-Artex-Task
+      operator: regex
+      values:
+        - ".+"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exempt authorized internal red-team egress IP ranges during explicitly scoped engagements.
+ai_training:
+  intent_label: agentic_offensive_ai_framework
+  detection_rationale: Direct framework identifiers or task-orchestration headers indicate automated offensive probing by ARTEX-class AI agents.
+  benign_counterexample_note: Authorized purple-team exercises running self-hosted assessment frameworks from allowlisted subnets.

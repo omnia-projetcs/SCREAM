@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-002-edb_shellshock_cgi",
-  "Priority": 240,
+  "Priority": 330,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-009",
+  "description": "SCREAM-LLM-009: Exposed Agentic Pentest Console & Orchestrator Route Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(starts_with(lower(url_decode(http.request.uri.path)), \"/api/intents\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/exploration-graph\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/asset-graph\") or starts_with(lower(url_decode(http.request.uri.path)), \"/api/campaigns/workers\"))"
+}

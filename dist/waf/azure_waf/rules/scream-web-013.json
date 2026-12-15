@@ -1,0 +1,24 @@
+{
+  "name": "SCREAMWEB013",
+  "priority": 660,
+  "ruleType": "MatchRule",
+  "action": "Log",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "QueryString"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)"
+      ],
+      "transforms": [
+        "UrlDecode"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-007",
+  "description": "SCREAM-SYS-007: Agentic Offensive Tooling Correlated With Outbound LLM API Traffic",
+  "enabled": true,
+  "action": "managed_challenge",
+  "expression": "((lower(http.user_agent) contains \"artex\") or (lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"playwright\") or (lower(http.user_agent) contains \"python-httpx\")) and (lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:api/intents|admin|graphql|actuator|console)(?:/|$)\")"
+}

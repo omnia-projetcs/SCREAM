@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-014",
+  "description": "SCREAM-NET-014: Exposed Database & Search Engine Admin Interface Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:phpmyadmin|pma|adminer\\\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)\")"
+}

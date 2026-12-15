@@ -1,0 +1,82 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMLLM007Cond1",
+      "priority": 280,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "artex",
+            "scopeweaver",
+            "antifox",
+            "pentagi",
+            "hexstrike",
+            "cyberstrikeai",
+            "cairn",
+            "pentestgpt"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMLLM007Cond2",
+      "priority": 281,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Agent-Intent"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            ".+"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMLLM007Cond3",
+      "priority": 282,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Artex-Task"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            ".+"
+          ],
+          "transforms": []
+        }
+      ]
+    }
+  ]
+}

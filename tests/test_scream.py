@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SIGNATURES_DIR = ROOT / "signatures"
 SCHEMA_PATH = ROOT / "schemas" / "signature.schema.json"
 DEMO_LOG = ROOT / "samples" / "demo_access.log"
+BENIGN_JSONL = ROOT / "samples" / "benign_transactions.jsonl"
 
 
 class TestScreamValidation(unittest.TestCase):
@@ -41,7 +42,7 @@ class TestScreamValidation(unittest.TestCase):
                 "network_exploits",
             },
         )
-        self.assertGreaterEqual(len(sigs), 49)
+        self.assertGreaterEqual(len(sigs), 66)
 
     def test_invalid_regex_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,6 +179,14 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         self.assertIn("SCREAM-API-008", result.signature_counts)
         self.assertIn("SCREAM-LLM-004", result.signature_counts)
         self.assertIn("SCREAM-LLM-005", result.signature_counts)
+        # ARTEX / agentic offensive AI framework detections trigger cleanly
+        self.assertIn("SCREAM-LLM-007", result.signature_counts)
+        self.assertIn("SCREAM-LLM-009", result.signature_counts)
+        self.assertIn("SCREAM-SYS-007", result.signature_counts)
+        # Network worm & high-profile known attack detections trigger cleanly
+        self.assertIn("SCREAM-NET-011", result.signature_counts)
+        self.assertIn("SCREAM-NET-012", result.signature_counts)
+        self.assertIn("SCREAM-CVE-009", result.signature_counts)
 
         report_html = generate_html_report(result)
         self.assertIn("<!DOCTYPE html>", report_html)
@@ -185,6 +194,19 @@ class TestScannerAndHtmlReport(unittest.TestCase):
         self.assertIn("SCREAM-LLM-001", report_html)
         # Ensure raw XSS-like log content is safely escaped
         self.assertNotIn("<script>test", report_html)
+
+    def test_benign_jsonl_triggers_zero_false_positives(self) -> None:
+        result = scan_log_file(BENIGN_JSONL, self.signatures)
+        self.assertEqual(result.total_lines, 50)
+        self.assertEqual(result.parsed_entries, 50)
+        self.assertEqual(result.unparsed_lines, 0)
+        self.assertEqual(
+            result.findings,
+            [],
+            f"Unexpected false positives on benign corpus: "
+            f"{[(f.line_number, f.signature.id, f.uri) for f in result.findings]}",
+        )
+        self.assertEqual(main(["test-fp", str(BENIGN_JSONL)]), 0)
 
     def test_rate_limit_rule_triggers_when_threshold_reached(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

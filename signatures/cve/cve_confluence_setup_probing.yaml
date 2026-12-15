@@ -1,0 +1,29 @@
+id: SCREAM-CVE-011
+title: Collaboration Portal Unauthorized Setup Route Probing (Confluence Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external probing of post-installation setup and administrator bootstrap routes on enterprise collaboration servers.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2023-22515
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:setup/setupadministrator\\.action|bootstrap/selectsetupstep\\.action|server-info\\.action)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Setup and bootstrap actions should always be blocked at the reverse proxy or WAF once initial installation is complete.
+ai_training:
+  intent_label: cve_confluence_setup_bypass
+  detection_rationale: External requests to setupadministrator.action or server-info.action indicate attempted broken-access privilege creation.
+  benign_counterexample_note: Initial first-boot installation of a self-hosted Confluence instance inside an isolated staging subnet.

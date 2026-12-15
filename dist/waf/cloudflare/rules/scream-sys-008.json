@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-SYS-008",
+  "description": "SCREAM-SYS-008: Network Worm Lateral HTTP Sweep Correlated With Host Port Scanning",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\\\.cgi|phpmyadmin|solr/admin|scripts/root\\\\.exe)\")",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 120,
+    "requests_per_period": 100,
+    "mitigation_timeout": 120
+  }
+}

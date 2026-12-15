@@ -1,0 +1,39 @@
+id: SCREAM-CVE-009
+title: Exchange Autodiscover & ECP Edge Probing (ProxyShell / ProxyLogon)
+category: cve
+severity: critical
+status: stable
+description: Detects suspicious HTTP probing targeting Exchange Autodiscover JSON paths and ECP backend routing anomalies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2021-34473
+  exploitdb_id: EDB-50347
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/autodiscover/autodiscover\\.json"
+        - "(?i)^/(?:ecp|owa/auth)/[a-z0-9_-]+\\.js$"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: query
+      operator: contains
+      values:
+        - "powershell/?x-rpscata"
+        - "@evil.corp"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Validate legitimate OWA static script paths before enforcing the /ecp/*.js branch on active Exchange servers.
+ai_training:
+  intent_label: cve_exchange_proxyshell_probe
+  detection_rationale: Probing /autodiscover/autodiscover.json or crafted ECP paths indicates remote Exchange pre-auth exploitation attempts.
+  benign_counterexample_note: Standard Outlook desktop clients contacting /autodiscover/autodiscover.xml over authenticated sessions.

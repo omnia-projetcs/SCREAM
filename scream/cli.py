@@ -152,6 +152,52 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_test_fp(args: argparse.Namespace) -> int:
+    log_path = Path(args.benign_file)
+    if not log_path.is_file():
+        print(f"[ERROR] Benign transactions file not found: {log_path}", file=sys.stderr)
+        return 1
+
+    sig_dir = Path(args.signatures)
+    schema_path = Path(args.schema)
+    errors = validate_directory(sig_dir, schema_path)
+    if errors:
+        for err in errors:
+            print(f"[ERROR] {err.path}: {err.message}", file=sys.stderr)
+        return 1
+
+    sigs = load_signatures(sig_dir)
+    if args.category:
+        sigs = [s for s in sigs if s.category == args.category]
+
+    result = scan_log_file(log_path, sigs)
+    fp_count = len(result.findings)
+    fp_rate = (fp_count / result.parsed_entries * 100.0) if result.parsed_entries else 0.0
+
+    if args.out:
+        out_path = write_html_report(result, Path(args.out))
+        print(f"[HTML] False-positive audit report written to {out_path}")
+
+    if fp_count == 0:
+        print(
+            f"[PASS] 0 false positive(s) across {result.parsed_entries} normal transaction(s) "
+            f"and {len(sigs)} signature(s) (FP rate: 0.00%)."
+        )
+        return 0
+
+    print(
+        f"[FAIL] {fp_count} false positive(s) detected across {result.parsed_entries} normal "
+        f"transaction(s) (FP rate: {fp_rate:.2f}%):",
+        file=sys.stderr,
+    )
+    for f in result.findings:
+        print(
+            f"  - L.{f.line_number} {f.signature.id} ({f.signature.title}) on {f.method} {f.uri}",
+            file=sys.stderr,
+        )
+    return 1
+
+
 def _cmd_import_exploitdb(args: argparse.Namespace) -> int:
     if args.csv:
         csv_path = Path(args.csv)
@@ -264,6 +310,29 @@ def build_parser() -> argparse.ArgumentParser:
         help="Override rate-limit rule threshold for short log excerpts.",
     )
     p_scan.set_defaults(func=_cmd_scan)
+
+    p_fp = sub.add_parser(
+        "test-fp",
+        help="Run all signatures against a benign transactions JSONL/log file to detect false positives.",
+    )
+    p_fp.add_argument(
+        "benign_file",
+        nargs="?",
+        default=str(DEFAULT_ROOT / "samples" / "benign_transactions.jsonl"),
+        help="Path to the benign transactions JSONL file (default: samples/benign_transactions.jsonl).",
+    )
+    p_fp.add_argument(
+        "--category",
+        choices=CATEGORY_CHOICES,
+        help="Restrict false-positive check to a single signature category.",
+    )
+    p_fp.add_argument(
+        "-o",
+        "--out",
+        default=None,
+        help="Optional output HTML report path for inspecting false positives.",
+    )
+    p_fp.set_defaults(func=_cmd_test_fp)
 
     p_edb = sub.add_parser(
         "import-exploitdb",

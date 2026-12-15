@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-013",
+  "description": "SCREAM-NET-013: Legacy Web Worm Propagation Pattern (Code Red / Nimda Class)",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)/(?:default\\\\.ida|scripts/root\\\\.exe|msadc/root\\\\.exe|_vti_bin/|winnt/system32/cmd\\\\.exe)\")"
+}

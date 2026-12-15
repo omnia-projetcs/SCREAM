@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-008-prototype_pollution",
-  "Priority": 460,
+  "Priority": 610,
   "Action": {
     "Block": {}
   },

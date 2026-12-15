@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-012",
+  "description": "SCREAM-WEB-012: LDAP Filter Injection Boolean Operator Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.query)) matches \"\\\\)\\\\([|&!]\\\\(\") or (lower(url_decode(http.request.uri.query)) matches \"\\\\*\\\\)\\\\((?:uid|cn|objectclass)=\")) or (lower(url_decode(http.request.body.raw)) matches \"\\\\)\\\\([|&!]\\\\(\")"
+}

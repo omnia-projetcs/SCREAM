@@ -1,0 +1,26 @@
+{
+  "Name": "SCREAM-WEB-013-open_redirect",
+  "Priority": 660,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "RegexMatchStatement": {
+      "RegexString": "(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)",
+      "FieldToMatch": {
+        "QueryString": {}
+      },
+      "TextTransformations": [
+        {
+          "Priority": 0,
+          "Type": "URL_DECODE"
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-013"
+  }
+}

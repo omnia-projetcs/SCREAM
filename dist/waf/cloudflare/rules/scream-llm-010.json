@@ -1,0 +1,15 @@
+{
+  "ref": "SCREAM-LLM-010",
+  "description": "SCREAM-LLM-010: Autonomous Multi-Vector API Mutation Probing Rate Limit",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.method eq \"POST\") or (http.request.method eq \"PUT\") or (http.request.method eq \"PATCH\")) and (starts_with(lower(http.request.uri.path), \"/api/\") or starts_with(lower(http.request.uri.path), \"/v1/\") or starts_with(lower(http.request.uri.path), \"/v2/\")) and ((lower(http.user_agent) contains \"go-http-client\") or (lower(http.user_agent) contains \"python-\") or (lower(http.user_agent) contains \"curl/\") or (lower(http.user_agent) contains \"headlesschrome\") or (lower(http.user_agent) contains \"playwright\"))",
+  "ratelimit": {
+    "characteristics": [
+      "ip.src"
+    ],
+    "period": 120,
+    "requests_per_period": 100,
+    "mitigation_timeout": 120
+  }
+}

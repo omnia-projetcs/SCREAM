@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-003: Apache Tomcat Manager & Host-Manager External Probing",
   "enabled": true,
-  "priority": 250,
+  "priority": 340,
   "action": "RULE_ACTION_BLOCK",
   "filter": "(URL starts-with \"/manager/html\" | URL starts-with \"/manager/text/deploy\" | URL starts-with \"/host-manager/html\")",
   "metadata": {

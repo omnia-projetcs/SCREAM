@@ -1,0 +1,27 @@
+{
+  "name": "SCREAMNET012",
+  "priority": 430,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:v1\\.[0-9]+/)?containers/(?:create|json)(?:/|$)",
+        "(?i)^/ws/v1/cluster/apps/new-application(?:/|$)",
+        "(?i)^/api/v1/namespaces/default/pods(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+id: SCREAM-SYS-008
+title: Network Worm Lateral HTTP Sweep Correlated With Host Port Scanning
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects automated HTTP worm propagation sweeps against management or container endpoints correlated with anomalous outbound host lateral port scanning.
+taxonomy:
+  mitre_tactics:
+    - Lateral Movement
+    - Discovery
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:containers/create|mgmt/tm/util/bash|setup\\.cgi|phpmyadmin|solr/admin|scripts/root\\.exe)"
+      transforms:
+        - url_decode
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 120
+    scope: ip
+  system_correlation:
+    signal_summary: Correlate repetitive HTTP worm propagation requests with host network telemetry showing rapid outbound sweeps across internal SMB, SSH, or HTTP subnets.
+    correlation_window_seconds: 60
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Combine edge throttling with internal east-west microsegmentation to contain lateral worm propagation immediately.
+ai_training:
+  intent_label: network_worm_lateral_correlated
+  detection_rationale: High-frequency HTTP propagation probes paired with internal host subnet scanning strongly indicate active network worm spread.
+  benign_counterexample_note: Authorized internal vulnerability discovery appliances running scheduled asset inventories.

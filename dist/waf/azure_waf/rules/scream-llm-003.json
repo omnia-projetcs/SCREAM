@@ -1,6 +1,6 @@
 {
   "name": "SCREAMLLM003",
-  "priority": 190,
+  "priority": 240,
   "ruleType": "RateLimitRule",
   "action": "Block",
   "state": "Enabled",

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-006-ssti",
-  "Priority": 440,
+  "Priority": 590,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-012",
+  "description": "SCREAM-NET-012: Cloud & Container Worm Exposed Orchestrator API Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1\\\\.[0-9]+/)?containers/(?:create|json)(?:/|$)\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/ws/v1/cluster/apps/new-application(?:/|$)\") or (lower(url_decode(http.request.uri.path)) matches \"(?i)^/api/v1/namespaces/default/pods(?:/|$)\"))"
+}

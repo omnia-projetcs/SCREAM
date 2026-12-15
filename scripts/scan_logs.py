@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone script to scan an HTTP/WAF log file against SCREAM signatures and build a pro HTML report."""
+"""Standalone script to scan an HTTP/WAF log file against SCREAM signatures and build a professional HTML report."""
 
 from __future__ import annotations
 
@@ -19,24 +19,27 @@ from scream.validator import validate_directory
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Analyse un fichier de log avec les signatures SCREAM et génère un rapport HTML professionnel."
+        description="Scan a log file using SCREAM detection signatures and generate a standalone HTML report."
     )
-    parser.add_argument("log_file", help="Chemin du fichier de log à analyser (CLF, JSON/NDJSON ou key=value).")
+    parser.add_argument(
+        "log_file",
+        help="Path to the log file to analyze (Apache/Nginx CLF, JSON/NDJSON, or key=value).",
+    )
     parser.add_argument(
         "-o",
         "--out",
         default=str(ROOT / "dist" / "scream_report.html"),
-        help="Chemin du rapport HTML de sortie (défaut: dist/scream_report.html).",
+        help="Output HTML report path (default: dist/scream_report.html).",
     )
     parser.add_argument(
         "--signatures",
         default=str(ROOT / "signatures"),
-        help="Répertoire des signatures YAML.",
+        help="Directory containing YAML signatures.",
     )
     parser.add_argument(
         "--schema",
         default=str(ROOT / "schemas" / "signature.schema.json"),
-        help="Chemin du schéma JSON de validation.",
+        help="Path to the JSON Schema validation file.",
     )
     parser.add_argument(
         "--category",
@@ -48,19 +51,19 @@ def main(argv: list[str] | None = None) -> int:
             "ai_llm_abuse",
             "network_exploits",
         ],
-        help="Limiter l'analyse à une seule famille de signatures.",
+        help="Restrict scanning to a single signature family.",
     )
     parser.add_argument(
         "--rate-threshold",
         type=int,
         default=None,
-        help="Surcharger le seuil des règles rate-limit (utile pour des extraits de logs courts).",
+        help="Override rate-limit rule threshold (useful for short log excerpts).",
     )
     args = parser.parse_args(argv)
 
     log_path = Path(args.log_file)
     if not log_path.is_file():
-        print(f"[ERROR] Fichier de log introuvable : {log_path}", file=sys.stderr)
+        print(f"[ERROR] Log file not found: {log_path}", file=sys.stderr)
         return 1
 
     sig_dir = Path(args.signatures)
@@ -83,16 +86,16 @@ def main(argv: list[str] | None = None) -> int:
     out_path = write_html_report(result, Path(args.out))
 
     print(
-        f"[SCAN] {result.parsed_entries}/{result.total_lines} lignes analysées | "
-        f"{len(result.findings)} détection(s) sur {len(result.triggered_signatures)} signature(s)"
+        f"[SCAN] {result.parsed_entries}/{result.total_lines} lines parsed | "
+        f"{len(result.findings)} finding(s) across {len(result.triggered_signatures)} signature(s)"
     )
     print(
-        f"       Critique: {result.severity_counts['critical']} | "
-        f"Élevée: {result.severity_counts['high']} | "
-        f"Moyenne: {result.severity_counts['medium']} | "
-        f"Faible: {result.severity_counts['low']}"
+        f"       Critical: {result.severity_counts['critical']} | "
+        f"High: {result.severity_counts['high']} | "
+        f"Medium: {result.severity_counts['medium']} | "
+        f"Low: {result.severity_counts['low']}"
     )
-    print(f"[HTML] Rapport généré : {out_path}")
+    print(f"[HTML] Report written to: {out_path}")
     return 0
 
 

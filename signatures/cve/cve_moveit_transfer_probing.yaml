@@ -1,0 +1,29 @@
+id: SCREAM-CVE-007
+title: Managed File Transfer ISAPI & Guest Access Probing (MOVEit Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests targeting MOVEit Transfer ISAPI, guest-access, and known anomalous ASPX handler paths.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  cve: CVE-2023-34362
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:moveitisapi/moveitisapi\\.dll|guestaccess\\.aspx|human2\\.aspx)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Scope exclusions carefully if an organization legitimately operates a patched MOVEit Transfer instance on this host.
+ai_training:
+  intent_label: cve_mft_isapi_probing
+  detection_rationale: Requests targeting MOVEit ISAPI or unauthorized ASPX handler paths indicate probing for managed file transfer exploitation.
+  benign_counterexample_note: Authorized partner file transfers reaching patched MOVEit guest routes on dedicated MFT hostnames.

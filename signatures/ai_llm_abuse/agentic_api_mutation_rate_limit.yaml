@@ -1,0 +1,49 @@
+id: SCREAM-LLM-010
+title: Autonomous Multi-Vector API Mutation Probing Rate Limit
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Throttles rapid sequential POST/PUT/PATCH mutation loops from non-browser HTTP clients targeting API routes, mitigating autonomous AI vulnerability chaining and iterative exploit refinement.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Automated Threats
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+        - "PUT"
+        - "PATCH"
+    - field: uri
+      operator: starts_with
+      values:
+        - "/api/"
+        - "/v1/"
+        - "/v2/"
+      transforms:
+        - lowercase
+    - field: user_agent
+      operator: contains
+      values:
+        - "go-http-client"
+        - "python-"
+        - "curl/"
+        - "headlesschrome"
+        - "playwright"
+      transforms:
+        - lowercase
+  rate_limit:
+    threshold: 100
+    window_seconds: 120
+    scope: ip
+waf_recommendation:
+  default_action: rate_limit
+  false_positive_notes: Exempt authenticated B2B API partner IPs or webhook delivery gateways before switching from count to block.
+ai_training:
+  intent_label: agentic_api_mutation_loop
+  detection_rationale: Rapid non-browser API write bursts indicate iterative automated probing typical of LLM-driven exploit-refinement loops.
+  benign_counterexample_note: High-volume partner ETL pipelines or CI/CD API clients operating from dedicated egress ranges.

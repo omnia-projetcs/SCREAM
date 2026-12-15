@@ -17,3 +17,7 @@
 198.51.100.120 - - [14/Dec/2026:19:07:02 +0000] "GET /FUZZ HTTP/1.1" 404 150 "-" "Fuzz Faster U Fool v2.1.0 ffuf"
 198.51.100.121 - - [14/Dec/2026:19:07:15 +0000] "GET /api/v1/catalog HTTP/1.1" 200 1204 "-" "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"
 {"timestamp": "2026-12-14T19:07:30Z", "client_ip": "198.51.100.122", "method": "GET", "uri": "/openapi.json", "headers": {"Sec-CH-UA": "\"HeadlessChrome\";v=\"131\"", "User-Agent": "Firecrawl-Agent/1.0"}, "status": 200}
+{"timestamp": "2026-12-14T19:08:05Z", "client_ip": "203.0.113.150", "method": "GET", "uri": "/api/intents", "headers": {"User-Agent": "ARTEX-Worker/1.2 (Go-http-client/1.1)", "X-Agent-Intent": "recon-graph"}, "status": 403}
+203.0.113.160 - - [14/Dec/2026:19:08:20 +0000] "POST /containers/create HTTP/1.1" 403 185 "-" "Go-http-client/1.1"
+203.0.113.161 - - [14/Dec/2026:19:08:28 +0000] "GET /autodiscover/autodiscover.json HTTP/1.1" 403 210 "-" "python-requests/2.31.0"
+203.0.113.162 - - [14/Dec/2026:19:08:35 +0000] "GET /ctrlt/DeviceUpgrade_1 HTTP/1.1" 404 162 "-" "curl/8.4.0"
