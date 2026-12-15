@@ -1,0 +1,346 @@
+{
+  "Name": "SCREAM-API-012-oast_callback_probing",
+  "Priority": 120,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.pro",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.live",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.site",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".interact.sh",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".burpcollaborator.net",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".dnslog.cn",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".ceye.io",
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.pro",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.live",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.site",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".interact.sh",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".burpcollaborator.net",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".dnslog.cn",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".oast.",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".interact.sh",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": ".burpcollaborator.net",
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "user-agent"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-API-012"
+  }
+}

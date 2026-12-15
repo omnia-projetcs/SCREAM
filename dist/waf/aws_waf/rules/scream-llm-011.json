@@ -1,0 +1,123 @@
+{
+  "Name": "SCREAM-LLM-011-llm_delimiter_tool_hijack",
+  "Priority": 380,
+  "Action": {
+    "Count": {}
+  },
+  "Statement": {
+    "AndStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)",
+            "FieldToMatch": {
+              "UriPath": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "LOWERCASE"
+              }
+            ]
+          }
+        },
+        {
+          "OrStatement": {
+            "Statements": [
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "<|im_start|>system",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "<|system|>",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "<<sys>>",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "[inst]",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              },
+              {
+                "ByteMatchStatement": {
+                  "SearchString": "\"role\":\"tool\"",
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "CONTINUE"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "LOWERCASE"
+                    }
+                  ],
+                  "PositionalConstraint": "CONTAINS"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-LLM-011"
+  }
+}

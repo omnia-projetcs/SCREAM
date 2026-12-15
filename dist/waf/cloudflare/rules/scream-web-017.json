@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-017",
+  "description": "SCREAM-WEB-017: PHP Stream Wrapper & Remote File Inclusion Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.query)) contains \"php://filter\") or (lower(url_decode(http.request.uri.query)) contains \"php://input\") or (lower(url_decode(http.request.uri.query)) contains \"expect://\") or (lower(url_decode(http.request.uri.query)) contains \"phar://\") or (lower(url_decode(http.request.uri.query)) contains \"data://text/plain\")) or ((lower(url_decode(http.request.body.raw)) contains \"php://filter\") or (lower(url_decode(http.request.body.raw)) contains \"php://input\") or (lower(url_decode(http.request.body.raw)) contains \"phar://\"))"
+}

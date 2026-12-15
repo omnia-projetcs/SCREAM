@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-015",
+  "description": "SCREAM-NET-015: Remote Payload Staging Downloader Command Pattern in HTTP",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\")"
+}

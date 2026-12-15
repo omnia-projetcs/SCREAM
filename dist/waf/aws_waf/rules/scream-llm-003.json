@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-003-llm_unbounded_consumption",
-  "Priority": 240,
+  "Priority": 300,
   "Action": {
     "Block": {}
   },

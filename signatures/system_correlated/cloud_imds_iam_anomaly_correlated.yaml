@@ -1,0 +1,42 @@
+id: SCREAM-SYS-009
+title: Cloud IMDS Metadata Token Header Correlated With IAM Anomaly
+category: system_correlated
+severity: critical
+status: experimental
+description: Detects untrusted HTTP inputs referencing cloud instance metadata headers or parameters when correlated with anomalous cloud IAM temporary credential usage.
+taxonomy:
+  mitre_tactics:
+    - Credential Access
+    - Lateral Movement
+  owasp: Server-Side Request Forgery
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: Metadata-Flavor
+      operator: equals
+      values:
+        - "Google"
+    - field: header
+      header_name: X-aws-ec2-metadata-token-ttl-seconds
+      operator: regex
+      values:
+        - "^[0-9]+$"
+    - field: query
+      operator: contains
+      values:
+        - "metadata=true"
+        - "api-version=2018-02-01"
+      transforms:
+        - url_decode
+        - lowercase
+  system_correlation:
+    signal_summary: Correlate external requests carrying cloud IMDS headers or query flags with cloud IAM audit telemetry showing role credentials used from outside expected compute subnets.
+    correlation_window_seconds: 120
+waf_recommendation:
+  default_action: block
+  false_positive_notes: External internet clients have no legitimate reason to send cloud IMDS metadata headers through public edge WAFs.
+ai_training:
+  intent_label: cloud_imds_iam_correlated
+  detection_rationale: Cloud IMDS headers forwarded from external requests paired with off-host IAM usage confirm credential theft via SSRF.
+  benign_counterexample_note: Internal compute nodes querying local link-local metadata endpoints directly without traversing edge WAFs.

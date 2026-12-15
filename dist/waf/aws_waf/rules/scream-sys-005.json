@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-005-admin_api_privilege_correlated",
-  "Priority": 500,
+  "Priority": 590,
   "Action": {
     "Count": {}
   },

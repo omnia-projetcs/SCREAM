@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-015",
+  "description": "SCREAM-WEB-015: Host Header Override & Web Cache Poisoning Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.headers[\"x-forwarded-host\"][0] matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\") or (http.request.headers[\"x-host\"][0] matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\")"
+}

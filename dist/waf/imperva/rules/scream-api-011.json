@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-011: GraphQL Query Batching & Alias Flooding Pattern",
+  "enabled": true,
+  "priority": 110,
+  "action": "RULE_ACTION_ALERT",
+  "filter": "HTTPMethod == \"POST\" & URL contains \"/graphql\" & RequestBody matches \"^\\\\s*\\\\[\\\\s*\\\\{.*\\\\},\\\\s*\\\\{\"",
+  "metadata": {
+    "scream_id": "SCREAM-API-011",
+    "category": "api_abuse",
+    "severity": "medium"
+  }
+}

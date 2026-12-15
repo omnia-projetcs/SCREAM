@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-006-ai_autonomous_recon_sweep",
-  "Priority": 270,
+  "Priority": 330,
   "Action": {
     "Block": {}
   },

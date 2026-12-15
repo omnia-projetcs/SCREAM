@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-002: OS Command Separator Pattern Correlated With Host Telemetry",
   "enabled": true,
-  "priority": 470,
+  "priority": 560,
   "action": "RULE_ACTION_BLOCK",
   "filter": "QueryString matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\" | RequestBody matches \"(;|\\\\|\\\\||&&)\\\\s*(whoami|id|uname)\\\\b\"",
   "metadata": {

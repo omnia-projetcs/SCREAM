@@ -1,0 +1,41 @@
+id: SCREAM-WEB-017
+title: PHP Stream Wrapper & Remote File Inclusion Pattern
+category: web_owasp
+severity: critical
+status: stable
+description: Detects PHP stream wrapper URI schemes in query parameters or request bodies associated with local source disclosure and remote file inclusion.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: contains
+      values:
+        - "php://filter"
+        - "php://input"
+        - "expect://"
+        - "phar://"
+        - "data://text/plain"
+      transforms:
+        - url_decode
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "php://filter"
+        - "php://input"
+        - "phar://"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Safe to enforce in block mode outside PHP technical forums or developer code-review platforms.
+ai_training:
+  intent_label: php_wrapper_rfi
+  detection_rationale: PHP stream wrapper protocols in HTTP inputs indicate attempts to read application source code or execute included streams.
+  benign_counterexample_note: PHP documentation wikis discussing stream wrappers in authenticated editorial payloads.

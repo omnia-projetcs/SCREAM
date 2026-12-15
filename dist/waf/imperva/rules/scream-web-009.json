@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-WEB-009: CRLF Response Splitting & Header Injection Pattern",
   "enabled": true,
-  "priority": 620,
+  "priority": 720,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\" | QueryString matches \"(?i)(?:%0d%0a|\\\\r\\\\n)\\\\s*(?:set-cookie|location|content-length)\\\\s*:\"",
   "metadata": {

@@ -1,0 +1,48 @@
+{
+  "Name": "SCREAM-NET-015-http_remote_stager_command",
+  "Priority": 530,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b",
+            "FieldToMatch": {
+              "QueryString": {}
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b",
+            "FieldToMatch": {
+              "Body": {
+                "OversizeHandling": "CONTINUE"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "URL_DECODE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-NET-015"
+  }
+}

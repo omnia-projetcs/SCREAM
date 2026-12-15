@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-003-edb_tomcat_manager_probing",
-  "Priority": 340,
+  "Priority": 410,
   "Action": {
     "Block": {}
   },

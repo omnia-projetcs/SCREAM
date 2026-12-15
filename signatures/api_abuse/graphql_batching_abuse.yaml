@@ -1,0 +1,35 @@
+id: SCREAM-API-011
+title: GraphQL Query Batching & Alias Flooding Pattern
+category: api_abuse
+severity: medium
+status: experimental
+description: Detects batched JSON array payloads targeting GraphQL endpoints to amplify backend load or bypass per-request rate limits.
+taxonomy:
+  mitre_tactics:
+    - Impact
+    - Credential Access
+  owasp: Unrestricted Resource Consumption
+detection:
+  logic: all
+  conditions:
+    - field: method
+      operator: equals
+      values:
+        - "POST"
+    - field: uri
+      operator: contains
+      values:
+        - "/graphql"
+      transforms:
+        - lowercase
+    - field: body
+      operator: regex
+      values:
+        - "^\\s*\\[\\s*\\{.*\\},\\s*\\{"
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Verify whether frontend Apollo or Relay clients legitimately batch GraphQL operations before switching to block.
+ai_training:
+  intent_label: graphql_batching_abuse
+  detection_rationale: Multi-operation JSON arrays sent to /graphql can multiply resolver cost or mask brute-force attempts within one HTTP call.
+  benign_counterexample_note: Legitimate SPA clients configured with Apollo BatchHttpLink sending small bounded query batches.

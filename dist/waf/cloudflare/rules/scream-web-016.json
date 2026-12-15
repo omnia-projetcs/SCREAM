@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-016",
+  "description": "SCREAM-WEB-016: XPath Expression Injection Pattern",
+  "enabled": true,
+  "action": "block",
+  "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\(|normalize-space\\\\()\") or (url_decode(http.request.body.raw) matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\()\")"
+}

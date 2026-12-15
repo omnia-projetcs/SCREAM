@@ -1,0 +1,92 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMAPI012Cond1",
+      "priority": 120,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.pro",
+            ".oast.live",
+            ".oast.site",
+            ".interact.sh",
+            ".burpcollaborator.net",
+            ".dnslog.cn",
+            ".ceye.io"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI012Cond2",
+      "priority": 121,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.pro",
+            ".oast.live",
+            ".oast.site",
+            ".interact.sh",
+            ".burpcollaborator.net",
+            ".dnslog.cn"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI012Cond3",
+      "priority": 122,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.",
+            ".interact.sh",
+            ".burpcollaborator.net"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    }
+  ]
+}

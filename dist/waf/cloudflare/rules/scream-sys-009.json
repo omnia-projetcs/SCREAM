@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-SYS-009",
+  "description": "SCREAM-SYS-009: Cloud IMDS Metadata Token Header Correlated With IAM Anomaly",
+  "enabled": true,
+  "action": "block",
+  "expression": "(http.request.headers[\"metadata-flavor\"][0] eq \"Google\") or (http.request.headers[\"x-aws-ec2-metadata-token-ttl-seconds\"][0] matches \"^[0-9]+$\") or ((lower(url_decode(http.request.uri.query)) contains \"metadata=true\") or (lower(url_decode(http.request.uri.query)) contains \"api-version=2018-02-01\"))"
+}

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-001-edb_apache_path_traversal",
-  "Priority": 320,
+  "Priority": 390,
   "Action": {
     "Block": {}
   },

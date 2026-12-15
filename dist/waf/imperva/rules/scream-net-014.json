@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-NET-014: Exposed Database & Search Engine Admin Interface Probing",
   "enabled": true,
-  "priority": 450,
+  "priority": 520,
   "action": "RULE_ACTION_BLOCK",
   "filter": "URL matches \"(?i)^/(?:phpmyadmin|pma|adminer\\\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)\"",
   "metadata": {

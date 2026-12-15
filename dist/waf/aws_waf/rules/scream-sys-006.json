@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-006-http_exfiltration_correlated",
-  "Priority": 510,
+  "Priority": 600,
   "Action": {
     "Count": {}
   },

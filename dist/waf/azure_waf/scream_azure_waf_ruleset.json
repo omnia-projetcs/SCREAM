@@ -426,8 +426,146 @@
       "rateLimitThreshold": 100
     },
     {
-      "name": "SCREAMCVE001Cond1",
+      "name": "SCREAMAPI011",
       "priority": 115,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestMethod"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "POST"
+          ],
+          "transforms": []
+        },
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "/graphql"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        },
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "^\\s*\\[\\s*\\{.*\\},\\s*\\{"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI012Cond1",
+      "priority": 125,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.pro",
+            ".oast.live",
+            ".oast.site",
+            ".interact.sh",
+            ".burpcollaborator.net",
+            ".dnslog.cn",
+            ".ceye.io"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI012Cond2",
+      "priority": 126,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.pro",
+            ".oast.live",
+            ".oast.site",
+            ".interact.sh",
+            ".burpcollaborator.net",
+            ".dnslog.cn"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMAPI012Cond3",
+      "priority": 127,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "User-Agent"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            ".oast.",
+            ".interact.sh",
+            ".burpcollaborator.net"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMCVE001Cond1",
+      "priority": 140,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -453,7 +591,7 @@
     },
     {
       "name": "SCREAMCVE001Cond2",
-      "priority": 116,
+      "priority": 141,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -478,7 +616,7 @@
     },
     {
       "name": "SCREAMCVE001Cond3",
-      "priority": 117,
+      "priority": 142,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -504,7 +642,7 @@
     },
     {
       "name": "SCREAMCVE002Cond1",
-      "priority": 130,
+      "priority": 155,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -529,7 +667,7 @@
     },
     {
       "name": "SCREAMCVE002Cond2",
-      "priority": 131,
+      "priority": 156,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -554,7 +692,7 @@
     },
     {
       "name": "SCREAMCVE003",
-      "priority": 140,
+      "priority": 165,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -579,7 +717,7 @@
     },
     {
       "name": "SCREAMCVE004Cond1",
-      "priority": 150,
+      "priority": 175,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -603,7 +741,7 @@
     },
     {
       "name": "SCREAMCVE004Cond2",
-      "priority": 151,
+      "priority": 176,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -627,7 +765,7 @@
     },
     {
       "name": "SCREAMCVE005Cond1",
-      "priority": 160,
+      "priority": 185,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -650,7 +788,7 @@
     },
     {
       "name": "SCREAMCVE005Cond2",
-      "priority": 161,
+      "priority": 186,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -673,7 +811,7 @@
     },
     {
       "name": "SCREAMCVE005Cond3",
-      "priority": 162,
+      "priority": 187,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -698,7 +836,7 @@
     },
     {
       "name": "SCREAMCVE006",
-      "priority": 175,
+      "priority": 200,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -723,7 +861,7 @@
     },
     {
       "name": "SCREAMCVE007",
-      "priority": 185,
+      "priority": 210,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -748,7 +886,7 @@
     },
     {
       "name": "SCREAMCVE008",
-      "priority": 195,
+      "priority": 220,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -771,7 +909,7 @@
     },
     {
       "name": "SCREAMCVE009Cond1",
-      "priority": 205,
+      "priority": 230,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -797,7 +935,7 @@
     },
     {
       "name": "SCREAMCVE009Cond2",
-      "priority": 206,
+      "priority": 231,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -823,7 +961,7 @@
     },
     {
       "name": "SCREAMCVE010Cond1",
-      "priority": 215,
+      "priority": 240,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -849,7 +987,7 @@
     },
     {
       "name": "SCREAMCVE010Cond2",
-      "priority": 216,
+      "priority": 241,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -872,7 +1010,7 @@
     },
     {
       "name": "SCREAMCVE011",
-      "priority": 225,
+      "priority": 250,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -896,8 +1034,121 @@
       ]
     },
     {
+      "name": "SCREAMCVE012",
+      "priority": 260,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMCVE013",
+      "priority": 270,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:webui/logoutconfirm\\.html|%25/webui/|level/15/exec/)"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMCVE014",
+      "priority": 280,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:ui/vropspluginui/rest/services/uploadova|analytics/telemetry/ph/api/hyper/send)(?:/|$)"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMCVE015",
+      "priority": 290,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "BeginsWith",
+          "negationCondition": false,
+          "matchValues": [
+            "/public/plugins/"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        },
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:\\.\\./|\\.\\.%2f|%2e%2e|%252e)"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
       "name": "SCREAMLLM001",
-      "priority": 235,
+      "priority": 300,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -936,7 +1187,7 @@
     },
     {
       "name": "SCREAMLLM002",
-      "priority": 245,
+      "priority": 310,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -975,7 +1226,7 @@
     },
     {
       "name": "SCREAMLLM003",
-      "priority": 255,
+      "priority": 320,
       "ruleType": "RateLimitRule",
       "action": "Block",
       "state": "Enabled",
@@ -1016,7 +1267,7 @@
     },
     {
       "name": "SCREAMLLM004",
-      "priority": 265,
+      "priority": 330,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -1051,7 +1302,7 @@
     },
     {
       "name": "SCREAMLLM005Cond1",
-      "priority": 275,
+      "priority": 340,
       "ruleType": "MatchRule",
       "action": "JSChallenge",
       "state": "Enabled",
@@ -1083,7 +1334,7 @@
     },
     {
       "name": "SCREAMLLM005Cond2",
-      "priority": 276,
+      "priority": 341,
       "ruleType": "MatchRule",
       "action": "JSChallenge",
       "state": "Enabled",
@@ -1108,7 +1359,7 @@
     },
     {
       "name": "SCREAMLLM006",
-      "priority": 285,
+      "priority": 350,
       "ruleType": "RateLimitRule",
       "action": "Block",
       "state": "Enabled",
@@ -1140,7 +1391,7 @@
     },
     {
       "name": "SCREAMLLM007Cond1",
-      "priority": 295,
+      "priority": 360,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1172,7 +1423,7 @@
     },
     {
       "name": "SCREAMLLM007Cond2",
-      "priority": 296,
+      "priority": 361,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1195,7 +1446,7 @@
     },
     {
       "name": "SCREAMLLM007Cond3",
-      "priority": 297,
+      "priority": 362,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1218,7 +1469,7 @@
     },
     {
       "name": "SCREAMLLM008",
-      "priority": 310,
+      "priority": 375,
       "ruleType": "RateLimitRule",
       "action": "Block",
       "state": "Enabled",
@@ -1271,7 +1522,7 @@
     },
     {
       "name": "SCREAMLLM009",
-      "priority": 320,
+      "priority": 385,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1299,7 +1550,7 @@
     },
     {
       "name": "SCREAMLLM010",
-      "priority": 330,
+      "priority": 395,
       "ruleType": "RateLimitRule",
       "action": "Block",
       "state": "Enabled",
@@ -1361,8 +1612,51 @@
       "rateLimitThreshold": 100
     },
     {
+      "name": "SCREAMLLM011",
+      "priority": 405,
+      "ruleType": "MatchRule",
+      "action": "Log",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)"
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        },
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "<|im_start|>system",
+            "<|system|>",
+            "<<sys>>",
+            "[inst]",
+            "\"role\":\"tool\""
+          ],
+          "transforms": [
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
       "name": "SCREAMNET001",
-      "priority": 340,
+      "priority": 415,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1397,7 +1691,7 @@
     },
     {
       "name": "SCREAMNET002Cond1",
-      "priority": 350,
+      "priority": 425,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1421,7 +1715,7 @@
     },
     {
       "name": "SCREAMNET002Cond2",
-      "priority": 351,
+      "priority": 426,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1445,7 +1739,7 @@
     },
     {
       "name": "SCREAMNET002Cond3",
-      "priority": 352,
+      "priority": 427,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1468,7 +1762,7 @@
     },
     {
       "name": "SCREAMNET003",
-      "priority": 365,
+      "priority": 440,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1495,7 +1789,7 @@
     },
     {
       "name": "SCREAMNET004",
-      "priority": 375,
+      "priority": 450,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1520,7 +1814,7 @@
     },
     {
       "name": "SCREAMNET005",
-      "priority": 385,
+      "priority": 460,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1545,7 +1839,7 @@
     },
     {
       "name": "SCREAMNET006",
-      "priority": 395,
+      "priority": 470,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1570,7 +1864,7 @@
     },
     {
       "name": "SCREAMNET007Cond1",
-      "priority": 405,
+      "priority": 480,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1595,7 +1889,7 @@
     },
     {
       "name": "SCREAMNET007Cond2",
-      "priority": 406,
+      "priority": 481,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1619,7 +1913,7 @@
     },
     {
       "name": "SCREAMNET008Cond1",
-      "priority": 415,
+      "priority": 490,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1644,7 +1938,7 @@
     },
     {
       "name": "SCREAMNET008Cond2",
-      "priority": 416,
+      "priority": 491,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1668,7 +1962,7 @@
     },
     {
       "name": "SCREAMNET009",
-      "priority": 425,
+      "priority": 500,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1693,7 +1987,7 @@
     },
     {
       "name": "SCREAMNET010",
-      "priority": 435,
+      "priority": 510,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -1731,7 +2025,7 @@
     },
     {
       "name": "SCREAMNET011",
-      "priority": 445,
+      "priority": 520,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1756,7 +2050,7 @@
     },
     {
       "name": "SCREAMNET012",
-      "priority": 455,
+      "priority": 530,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1783,7 +2077,7 @@
     },
     {
       "name": "SCREAMNET013",
-      "priority": 465,
+      "priority": 540,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1808,7 +2102,7 @@
     },
     {
       "name": "SCREAMNET014",
-      "priority": 475,
+      "priority": 550,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1832,8 +2126,81 @@
       ]
     },
     {
+      "name": "SCREAMNET015Cond1",
+      "priority": 560,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET015Cond2",
+      "priority": 561,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET016",
+      "priority": 570,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestUri"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)^/(?:v1/sys/seal-status|v1/agent/self|v2/_catalog|\\.svn/entries|\\.hg/requires)(?:/|$)"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
       "name": "SCREAMSYS001",
-      "priority": 485,
+      "priority": 580,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1871,7 +2238,7 @@
     },
     {
       "name": "SCREAMSYS002Cond1",
-      "priority": 495,
+      "priority": 590,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1896,7 +2263,7 @@
     },
     {
       "name": "SCREAMSYS002Cond2",
-      "priority": 496,
+      "priority": 591,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1921,7 +2288,7 @@
     },
     {
       "name": "SCREAMSYS003",
-      "priority": 505,
+      "priority": 600,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1971,7 +2338,7 @@
     },
     {
       "name": "SCREAMSYS004Cond1",
-      "priority": 515,
+      "priority": 610,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -1995,7 +2362,7 @@
     },
     {
       "name": "SCREAMSYS004Cond2",
-      "priority": 516,
+      "priority": 611,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2019,7 +2386,7 @@
     },
     {
       "name": "SCREAMSYS005",
-      "priority": 525,
+      "priority": 620,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2056,7 +2423,7 @@
     },
     {
       "name": "SCREAMSYS006Cond1",
-      "priority": 535,
+      "priority": 630,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2078,7 +2445,7 @@
     },
     {
       "name": "SCREAMSYS006Cond2",
-      "priority": 536,
+      "priority": 631,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2101,7 +2468,7 @@
     },
     {
       "name": "SCREAMSYS007",
-      "priority": 545,
+      "priority": 640,
       "ruleType": "MatchRule",
       "action": "JSChallenge",
       "state": "Enabled",
@@ -2145,7 +2512,7 @@
     },
     {
       "name": "SCREAMSYS008",
-      "priority": 555,
+      "priority": 650,
       "ruleType": "RateLimitRule",
       "action": "Block",
       "state": "Enabled",
@@ -2171,8 +2538,80 @@
       "rateLimitThreshold": 100
     },
     {
+      "name": "SCREAMSYS009Cond1",
+      "priority": 660,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Metadata-Flavor"
+            }
+          ],
+          "operator": "Equal",
+          "negationCondition": false,
+          "matchValues": [
+            "Google"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMSYS009Cond2",
+      "priority": 661,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-aws-ec2-metadata-token-ttl-seconds"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "^[0-9]+$"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMSYS009Cond3",
+      "priority": 662,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "metadata=true",
+            "api-version=2018-02-01"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
       "name": "SCREAMWEB001Cond1",
-      "priority": 565,
+      "priority": 675,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2197,7 +2636,7 @@
     },
     {
       "name": "SCREAMWEB001Cond2",
-      "priority": 566,
+      "priority": 676,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2222,7 +2661,7 @@
     },
     {
       "name": "SCREAMWEB002Cond1",
-      "priority": 575,
+      "priority": 685,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2248,7 +2687,7 @@
     },
     {
       "name": "SCREAMWEB002Cond2",
-      "priority": 576,
+      "priority": 686,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2273,7 +2712,7 @@
     },
     {
       "name": "SCREAMWEB003Cond1",
-      "priority": 585,
+      "priority": 695,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2298,7 +2737,7 @@
     },
     {
       "name": "SCREAMWEB003Cond2",
-      "priority": 586,
+      "priority": 696,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2323,7 +2762,7 @@
     },
     {
       "name": "SCREAMWEB004Cond1",
-      "priority": 595,
+      "priority": 705,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2349,7 +2788,7 @@
     },
     {
       "name": "SCREAMWEB004Cond2",
-      "priority": 596,
+      "priority": 706,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2375,7 +2814,7 @@
     },
     {
       "name": "SCREAMWEB005Cond1",
-      "priority": 605,
+      "priority": 715,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2399,7 +2838,7 @@
     },
     {
       "name": "SCREAMWEB005Cond2",
-      "priority": 606,
+      "priority": 716,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2423,7 +2862,7 @@
     },
     {
       "name": "SCREAMWEB006Cond1",
-      "priority": 615,
+      "priority": 725,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2448,7 +2887,7 @@
     },
     {
       "name": "SCREAMWEB006Cond2",
-      "priority": 616,
+      "priority": 726,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2472,7 +2911,7 @@
     },
     {
       "name": "SCREAMWEB007",
-      "priority": 625,
+      "priority": 735,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2497,7 +2936,7 @@
     },
     {
       "name": "SCREAMWEB008Cond1",
-      "priority": 635,
+      "priority": 745,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2524,7 +2963,7 @@
     },
     {
       "name": "SCREAMWEB008Cond2",
-      "priority": 636,
+      "priority": 746,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2549,7 +2988,7 @@
     },
     {
       "name": "SCREAMWEB009Cond1",
-      "priority": 645,
+      "priority": 755,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2571,7 +3010,7 @@
     },
     {
       "name": "SCREAMWEB009Cond2",
-      "priority": 646,
+      "priority": 756,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2593,7 +3032,7 @@
     },
     {
       "name": "SCREAMWEB010",
-      "priority": 655,
+      "priority": 765,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2619,7 +3058,7 @@
     },
     {
       "name": "SCREAMWEB011Cond1",
-      "priority": 665,
+      "priority": 775,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2644,7 +3083,7 @@
     },
     {
       "name": "SCREAMWEB011Cond2",
-      "priority": 666,
+      "priority": 776,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2668,7 +3107,7 @@
     },
     {
       "name": "SCREAMWEB012Cond1",
-      "priority": 675,
+      "priority": 785,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2694,7 +3133,7 @@
     },
     {
       "name": "SCREAMWEB012Cond2",
-      "priority": 676,
+      "priority": 786,
       "ruleType": "MatchRule",
       "action": "Block",
       "state": "Enabled",
@@ -2719,7 +3158,7 @@
     },
     {
       "name": "SCREAMWEB013",
-      "priority": 685,
+      "priority": 795,
       "ruleType": "MatchRule",
       "action": "Log",
       "state": "Enabled",
@@ -2737,6 +3176,180 @@
           ],
           "transforms": [
             "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB014",
+      "priority": 805,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "Transfer-Encoding"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:chunked\\s*,\\s*chunked|x-chunked|chunked\\s+identity|identity\\s*,\\s*chunked)",
+            "(?i)^\\s+chunked|\\tchunked"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB015Cond1",
+      "priority": 815,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Forwarded-Host"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:@|https?://|\\s|<|>|['\"])"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB015Cond2",
+      "priority": 816,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestHeaders",
+              "selector": "X-Host"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:@|https?://|\\s|<|>|['\"])"
+          ],
+          "transforms": []
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB016Cond1",
+      "priority": 825,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:\\]//\\*|count\\(//|string-length\\(|normalize-space\\()"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB016Cond2",
+      "priority": 826,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:\\]//\\*|count\\(//|string-length\\()"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB017Cond1",
+      "priority": 835,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "php://filter",
+            "php://input",
+            "expect://",
+            "phar://",
+            "data://text/plain"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMWEB017Cond2",
+      "priority": 836,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Contains",
+          "negationCondition": false,
+          "matchValues": [
+            "php://filter",
+            "php://input",
+            "phar://"
+          ],
+          "transforms": [
+            "UrlDecode",
+            "Lowercase"
           ]
         }
       ]

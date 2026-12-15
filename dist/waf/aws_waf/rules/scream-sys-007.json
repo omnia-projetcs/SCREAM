@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-007-agentic_offensive_host_correlated",
-  "Priority": 520,
+  "Priority": 610,
   "Action": {
     "Challenge": {}
   },

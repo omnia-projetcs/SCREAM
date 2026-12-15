@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-011",
+  "description": "SCREAM-API-011: GraphQL Query Batching & Alias Flooding Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) contains \"/graphql\") and (http.request.body.raw matches \"^\\\\s*\\\\[\\\\s*\\\\{.*\\\\},\\\\s*\\\\{\")"
+}

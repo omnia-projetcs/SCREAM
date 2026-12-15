@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-WEB-016: XPath Expression Injection Pattern",
+  "enabled": true,
+  "priority": 790,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "QueryString matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\(|normalize-space\\\\()\" | RequestBody matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\()\"",
+  "metadata": {
+    "scream_id": "SCREAM-WEB-016",
+    "category": "web_owasp",
+    "severity": "high"
+  }
+}

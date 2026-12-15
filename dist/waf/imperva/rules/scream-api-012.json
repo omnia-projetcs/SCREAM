@@ -1,0 +1,12 @@
+{
+  "name": "SCREAM-API-012: Out-of-Band Security Testing (OAST) Callback Domain Probing",
+  "enabled": true,
+  "priority": 120,
+  "action": "RULE_ACTION_BLOCK",
+  "filter": "(QueryString contains \".oast.pro\" | QueryString contains \".oast.live\" | QueryString contains \".oast.site\" | QueryString contains \".interact.sh\" | QueryString contains \".burpcollaborator.net\" | QueryString contains \".dnslog.cn\" | QueryString contains \".ceye.io\") | (RequestBody contains \".oast.pro\" | RequestBody contains \".oast.live\" | RequestBody contains \".oast.site\" | RequestBody contains \".interact.sh\" | RequestBody contains \".burpcollaborator.net\" | RequestBody contains \".dnslog.cn\") | (User-Agent contains \".oast.\" | User-Agent contains \".interact.sh\" | User-Agent contains \".burpcollaborator.net\")",
+  "metadata": {
+    "scream_id": "SCREAM-API-012",
+    "category": "api_abuse",
+    "severity": "high"
+  }
+}

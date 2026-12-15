@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-API-012",
+  "description": "SCREAM-API-012: Out-of-Band Security Testing (OAST) Callback Domain Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "((lower(url_decode(http.request.uri.query)) contains \".oast.pro\") or (lower(url_decode(http.request.uri.query)) contains \".oast.live\") or (lower(url_decode(http.request.uri.query)) contains \".oast.site\") or (lower(url_decode(http.request.uri.query)) contains \".interact.sh\") or (lower(url_decode(http.request.uri.query)) contains \".burpcollaborator.net\") or (lower(url_decode(http.request.uri.query)) contains \".dnslog.cn\") or (lower(url_decode(http.request.uri.query)) contains \".ceye.io\")) or ((lower(url_decode(http.request.body.raw)) contains \".oast.pro\") or (lower(url_decode(http.request.body.raw)) contains \".oast.live\") or (lower(url_decode(http.request.body.raw)) contains \".oast.site\") or (lower(url_decode(http.request.body.raw)) contains \".interact.sh\") or (lower(url_decode(http.request.body.raw)) contains \".burpcollaborator.net\") or (lower(url_decode(http.request.body.raw)) contains \".dnslog.cn\")) or ((lower(http.user_agent) contains \".oast.\") or (lower(http.user_agent) contains \".interact.sh\") or (lower(http.user_agent) contains \".burpcollaborator.net\"))"
+}

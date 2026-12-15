@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-WEB-014",
+  "description": "SCREAM-WEB-014: HTTP Request Smuggling Transfer-Encoding Header Anomaly",
+  "enabled": true,
+  "action": "block",
+  "expression": "((http.request.headers[\"transfer-encoding\"][0] matches \"(?i)(?:chunked\\\\s*,\\\\s*chunked|x-chunked|chunked\\\\s+identity|identity\\\\s*,\\\\s*chunked)\") or (http.request.headers[\"transfer-encoding\"][0] matches \"(?i)^\\\\s+chunked|\\\\tchunked\"))"
+}

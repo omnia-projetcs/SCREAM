@@ -1,0 +1,27 @@
+id: SCREAM-WEB-014
+title: HTTP Request Smuggling Transfer-Encoding Header Anomaly
+category: web_owasp
+severity: critical
+status: stable
+description: Detects obfuscated or malformed Transfer-Encoding header directives indicative of HTTP request smuggling and proxy desynchronization probing.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Defense Evasion
+  owasp: Security Misconfiguration
+detection:
+  logic: any
+  conditions:
+    - field: header
+      header_name: Transfer-Encoding
+      operator: regex
+      values:
+        - "(?i)(?:chunked\\s*,\\s*chunked|x-chunked|chunked\\s+identity|identity\\s*,\\s*chunked)"
+        - "(?i)^\\s+chunked|\\tchunked"
+waf_recommendation:
+  default_action: block
+  false_positive_notes: RFC-compliant clients never send duplicate or obfuscated Transfer-Encoding values; safe to enforce in block mode.
+ai_training:
+  intent_label: http_request_smuggling
+  detection_rationale: Malformed or duplicated Transfer-Encoding directives attempt to desynchronize front-end proxies and back-end HTTP parsers.
+  benign_counterexample_note: Standard chunked HTTP/1.1 uploads send a single clean Transfer-Encoding value of chunked.

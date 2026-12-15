@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-NET-016",
+  "description": "SCREAM-NET-016: Exposed Secret Vault, Registry & VCS Metadata Probing",
+  "enabled": true,
+  "action": "block",
+  "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1/sys/seal-status|v1/agent/self|v2/_catalog|\\\\.svn/entries|\\\\.hg/requires)(?:/|$)\")"
+}

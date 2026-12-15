@@ -1,0 +1,28 @@
+id: SCREAM-CVE-012
+title: Kubernetes Kubelet & etcd Control Plane External Probing
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests probing Kubernetes Kubelet execution APIs or unauthenticated etcd key-value store endpoints.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  port: 10250
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Kubelet and etcd endpoints must never be routed through public edge WAF listeners; block unconditionally.
+ai_training:
+  intent_label: k8s_etcd_control_plane_probe
+  detection_rationale: Requests targeting Kubelet pod-execution or etcd key-enumeration routes signal container orchestration takeover attempts.
+  benign_counterexample_note: Private cluster control-plane traffic running strictly inside isolated Kubernetes node networks.

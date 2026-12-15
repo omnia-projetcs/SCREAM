@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-NET-013-legacy_web_worm_probe",
-  "Priority": 440,
+  "Priority": 510,
   "Action": {
     "Block": {}
   },

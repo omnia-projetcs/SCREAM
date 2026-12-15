@@ -1,0 +1,25 @@
+{
+  "name": "SCREAMNET016",
+  "priority": 540,
+  "ruleType": "MatchRule",
+  "action": "Block",
+  "state": "Enabled",
+  "matchConditions": [
+    {
+      "matchVariables": [
+        {
+          "variableName": "RequestUri"
+        }
+      ],
+      "operator": "Regex",
+      "negationCondition": false,
+      "matchValues": [
+        "(?i)^/(?:v1/sys/seal-status|v1/agent/self|v2/_catalog|\\.svn/entries|\\.hg/requires)(?:/|$)"
+      ],
+      "transforms": [
+        "UrlDecode",
+        "Lowercase"
+      ]
+    }
+  ]
+}

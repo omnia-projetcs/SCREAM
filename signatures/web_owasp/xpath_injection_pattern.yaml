@@ -1,0 +1,33 @@
+id: SCREAM-WEB-016
+title: XPath Expression Injection Pattern
+category: web_owasp
+severity: high
+status: stable
+description: Detects XPath axis traversal and boolean predicate manipulation functions inside HTTP query strings or request bodies.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  owasp: Injection
+detection:
+  logic: any
+  conditions:
+    - field: query
+      operator: regex
+      values:
+        - "(?i)(?:\\]//\\*|count\\(//|string-length\\(|normalize-space\\()"
+      transforms:
+        - url_decode
+    - field: body
+      operator: regex
+      values:
+        - "(?i)(?:\\]//\\*|count\\(//|string-length\\()"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Exclude developer documentation or XML query playgrounds that legitimately submit XPath expressions.
+ai_training:
+  intent_label: xpath_injection
+  detection_rationale: XPath evaluation functions and wildcard axis selectors in untrusted HTTP inputs indicate XML datastore query injection.
+  benign_counterexample_note: Internal XML authoring tools or XSLT validators restricted to authenticated engineers.

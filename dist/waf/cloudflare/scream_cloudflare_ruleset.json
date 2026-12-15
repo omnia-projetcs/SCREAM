@@ -116,6 +116,20 @@
       }
     },
     {
+      "ref": "SCREAM-API-011",
+      "description": "SCREAM-API-011: GraphQL Query Batching & Alias Flooding Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "(http.request.method eq \"POST\") and (lower(http.request.uri.path) contains \"/graphql\") and (http.request.body.raw matches \"^\\\\s*\\\\[\\\\s*\\\\{.*\\\\},\\\\s*\\\\{\")"
+    },
+    {
+      "ref": "SCREAM-API-012",
+      "description": "SCREAM-API-012: Out-of-Band Security Testing (OAST) Callback Domain Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.query)) contains \".oast.pro\") or (lower(url_decode(http.request.uri.query)) contains \".oast.live\") or (lower(url_decode(http.request.uri.query)) contains \".oast.site\") or (lower(url_decode(http.request.uri.query)) contains \".interact.sh\") or (lower(url_decode(http.request.uri.query)) contains \".burpcollaborator.net\") or (lower(url_decode(http.request.uri.query)) contains \".dnslog.cn\") or (lower(url_decode(http.request.uri.query)) contains \".ceye.io\")) or ((lower(url_decode(http.request.body.raw)) contains \".oast.pro\") or (lower(url_decode(http.request.body.raw)) contains \".oast.live\") or (lower(url_decode(http.request.body.raw)) contains \".oast.site\") or (lower(url_decode(http.request.body.raw)) contains \".interact.sh\") or (lower(url_decode(http.request.body.raw)) contains \".burpcollaborator.net\") or (lower(url_decode(http.request.body.raw)) contains \".dnslog.cn\")) or ((lower(http.user_agent) contains \".oast.\") or (lower(http.user_agent) contains \".interact.sh\") or (lower(http.user_agent) contains \".burpcollaborator.net\"))"
+    },
+    {
       "ref": "SCREAM-CVE-001",
       "description": "SCREAM-CVE-001: JNDI Lookup Expression Pattern",
       "enabled": true,
@@ -191,6 +205,34 @@
       "enabled": true,
       "action": "block",
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:setup/setupadministrator\\\\.action|bootstrap/selectsetupstep\\\\.action|server-info\\\\.action)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-012",
+      "description": "SCREAM-CVE-012: Kubernetes Kubelet & etcd Control Plane External Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:runningpods|run/[^/]+/[^/]+|v2/keys|v3/kv/range)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-013",
+      "description": "SCREAM-CVE-013: Network Device Web UI Auth Bypass Probing (Cisco IOS XE Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:webui/logoutconfirm\\\\.html|%25/webui/|level/15/exec/)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-014",
+      "description": "SCREAM-CVE-014: Virtualization Management Console Upload Probing (vCenter Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:ui/vropspluginui/rest/services/uploadova|analytics/telemetry/ph/api/hyper/send)(?:/|$)\")"
+    },
+    {
+      "ref": "SCREAM-CVE-015",
+      "description": "SCREAM-CVE-015: Observability Dashboard Plugin Path Traversal (Grafana Class)",
+      "enabled": true,
+      "action": "block",
+      "expression": "starts_with(lower(http.request.uri.path), \"/public/plugins/\") and (url_decode(http.request.uri.path) matches \"(?i)(?:\\\\.\\\\./|\\\\.\\\\.%2f|%2e%2e|%252e)\")"
     },
     {
       "ref": "SCREAM-LLM-001",
@@ -295,6 +337,13 @@
       }
     },
     {
+      "ref": "SCREAM-LLM-011",
+      "description": "SCREAM-LLM-011: LLM Prompt Delimiter Injection & Tool-Call Hijack Pattern",
+      "enabled": true,
+      "action": "log",
+      "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and ((lower(http.request.body.raw) contains \"<|im_start|>system\") or (lower(http.request.body.raw) contains \"<|system|>\") or (lower(http.request.body.raw) contains \"<<sys>>\") or (lower(http.request.body.raw) contains \"[inst]\") or (lower(http.request.body.raw) contains \"\\\"role\\\":\\\"tool\\\"\"))"
+    },
+    {
       "ref": "SCREAM-NET-001",
       "description": "SCREAM-NET-001: Apache HTTP Server Path Normalization Traversal",
       "enabled": true,
@@ -393,6 +442,20 @@
       "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:phpmyadmin|pma|adminer\\\\.php|_cat/indices|_cluster/health|solr/admin)(?:/|$)\")"
     },
     {
+      "ref": "SCREAM-NET-015",
+      "description": "SCREAM-NET-015: Remote Payload Staging Downloader Command Pattern in HTTP",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\") or (url_decode(http.request.body.raw) matches \"(?i)(?:;|\\\\||&&|`)\\\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\\\s+-enc)\\\\b\")"
+    },
+    {
+      "ref": "SCREAM-NET-016",
+      "description": "SCREAM-NET-016: Exposed Secret Vault, Registry & VCS Metadata Probing",
+      "enabled": true,
+      "action": "block",
+      "expression": "(lower(url_decode(http.request.uri.path)) matches \"(?i)^/(?:v1/sys/seal-status|v1/agent/self|v2/_catalog|\\\\.svn/entries|\\\\.hg/requires)(?:/|$)\")"
+    },
+    {
       "ref": "SCREAM-SYS-001",
       "description": "SCREAM-SYS-001: Suspected Webshell Access Correlated With Host Execution",
       "enabled": true,
@@ -455,6 +518,13 @@
         "requests_per_period": 100,
         "mitigation_timeout": 120
       }
+    },
+    {
+      "ref": "SCREAM-SYS-009",
+      "description": "SCREAM-SYS-009: Cloud IMDS Metadata Token Header Correlated With IAM Anomaly",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.headers[\"metadata-flavor\"][0] eq \"Google\") or (http.request.headers[\"x-aws-ec2-metadata-token-ttl-seconds\"][0] matches \"^[0-9]+$\") or ((lower(url_decode(http.request.uri.query)) contains \"metadata=true\") or (lower(url_decode(http.request.uri.query)) contains \"api-version=2018-02-01\"))"
     },
     {
       "ref": "SCREAM-WEB-001",
@@ -546,6 +616,34 @@
       "enabled": true,
       "action": "log",
       "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:^|&)(?:redirect|redirect_uri|return_url|next|goto)=(?:https?://|//)\")"
+    },
+    {
+      "ref": "SCREAM-WEB-014",
+      "description": "SCREAM-WEB-014: HTTP Request Smuggling Transfer-Encoding Header Anomaly",
+      "enabled": true,
+      "action": "block",
+      "expression": "((http.request.headers[\"transfer-encoding\"][0] matches \"(?i)(?:chunked\\\\s*,\\\\s*chunked|x-chunked|chunked\\\\s+identity|identity\\\\s*,\\\\s*chunked)\") or (http.request.headers[\"transfer-encoding\"][0] matches \"(?i)^\\\\s+chunked|\\\\tchunked\"))"
+    },
+    {
+      "ref": "SCREAM-WEB-015",
+      "description": "SCREAM-WEB-015: Host Header Override & Web Cache Poisoning Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(http.request.headers[\"x-forwarded-host\"][0] matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\") or (http.request.headers[\"x-host\"][0] matches \"(?i)(?:@|https?://|\\\\s|<|>|['\\\"])\")"
+    },
+    {
+      "ref": "SCREAM-WEB-016",
+      "description": "SCREAM-WEB-016: XPath Expression Injection Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "(url_decode(http.request.uri.query) matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\(|normalize-space\\\\()\") or (url_decode(http.request.body.raw) matches \"(?i)(?:\\\\]//\\\\*|count\\\\(//|string-length\\\\()\")"
+    },
+    {
+      "ref": "SCREAM-WEB-017",
+      "description": "SCREAM-WEB-017: PHP Stream Wrapper & Remote File Inclusion Pattern",
+      "enabled": true,
+      "action": "block",
+      "expression": "((lower(url_decode(http.request.uri.query)) contains \"php://filter\") or (lower(url_decode(http.request.uri.query)) contains \"php://input\") or (lower(url_decode(http.request.uri.query)) contains \"expect://\") or (lower(url_decode(http.request.uri.query)) contains \"phar://\") or (lower(url_decode(http.request.uri.query)) contains \"data://text/plain\")) or ((lower(url_decode(http.request.body.raw)) contains \"php://filter\") or (lower(url_decode(http.request.body.raw)) contains \"php://input\") or (lower(url_decode(http.request.body.raw)) contains \"phar://\"))"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-WEB-012-ldap_injection",
-  "Priority": 650,
+  "Priority": 750,
   "Action": {
     "Block": {}
   },

@@ -1,0 +1,50 @@
+{
+  "Name": "SCREAM-WEB-015-host_header_cache_poisoning",
+  "Priority": 780,
+  "Action": {
+    "Block": {}
+  },
+  "Statement": {
+    "OrStatement": {
+      "Statements": [
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:@|https?://|\\s|<|>|['\"])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "x-forwarded-host"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ]
+          }
+        },
+        {
+          "RegexMatchStatement": {
+            "RegexString": "(?i)(?:@|https?://|\\s|<|>|['\"])",
+            "FieldToMatch": {
+              "SingleHeader": {
+                "Name": "x-host"
+              }
+            },
+            "TextTransformations": [
+              {
+                "Priority": 0,
+                "Type": "NONE"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "SCREAM-WEB-015"
+  }
+}

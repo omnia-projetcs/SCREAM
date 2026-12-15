@@ -1,0 +1,30 @@
+id: SCREAM-CVE-014
+title: Virtualization Management Console Upload Probing (vCenter Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP requests targeting VMware vCenter unauthenticated plugin upload and telemetry analytics endpoints.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  cve: CVE-2021-21972
+  exploitdb_id: EDB-49602
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:ui/vropspluginui/rest/services/uploadova|analytics/telemetry/ph/api/hyper/send)(?:/|$)"
+      transforms:
+        - url_decode
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Virtualization management interfaces should never be exposed on public networks; block immediately at edge gateways.
+ai_training:
+  intent_label: cve_vcenter_upload_probe
+  detection_rationale: External access attempts against vCenter uploadova or telemetry endpoints signal targeted virtualization infrastructure probing.
+  benign_counterexample_note: Internal vSphere administration traffic confined to isolated management VLANs.

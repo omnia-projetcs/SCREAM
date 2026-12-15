@@ -1,0 +1,37 @@
+id: SCREAM-LLM-011
+title: LLM Prompt Delimiter Injection & Tool-Call Hijack Pattern
+category: ai_llm_abuse
+severity: high
+status: experimental
+description: Detects special chat-template control tokens or forged tool-call markers embedded inside untrusted user payloads targeting LLM APIs.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Execution
+  owasp: Prompt Injection
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)"
+      transforms:
+        - lowercase
+    - field: body
+      operator: contains
+      values:
+        - "<|im_start|>system"
+        - "<|system|>"
+        - "<<sys>>"
+        - "[inst]"
+        - "\"role\":\"tool\""
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: count
+  false_positive_notes: Deploy in count mode first on developer playgrounds or APIs that legitimately forward multi-turn tool messages from trusted backends.
+ai_training:
+  intent_label: llm_delimiter_tool_hijack
+  detection_rationale: Chat-template control delimiters inside user content attempt to spoof system roles or hijack agentic tool execution.
+  benign_counterexample_note: Trusted backend orchestrators legitimately forwarding serialized tool outputs to internal LLM gateways.

@@ -1,6 +1,6 @@
 {
   "name": "SCREAMLLM002",
-  "priority": 230,
+  "priority": 290,
   "ruleType": "MatchRule",
   "action": "Log",
   "state": "Enabled",

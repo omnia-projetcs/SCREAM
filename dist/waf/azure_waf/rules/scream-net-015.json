@@ -1,0 +1,52 @@
+{
+  "customRules": [
+    {
+      "name": "SCREAMNET015Cond1",
+      "priority": 530,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "QueryString"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SCREAMNET015Cond2",
+      "priority": 531,
+      "ruleType": "MatchRule",
+      "action": "Block",
+      "state": "Enabled",
+      "matchConditions": [
+        {
+          "matchVariables": [
+            {
+              "variableName": "RequestBody"
+            }
+          ],
+          "operator": "Regex",
+          "negationCondition": false,
+          "matchValues": [
+            "(?i)(?:;|\\||&&|`)\\s*(?:curl|wget|certutil|bitsadmin|tftp|powershell\\s+-enc)\\b"
+          ],
+          "transforms": [
+            "UrlDecode"
+          ]
+        }
+      ]
+    }
+  ]
+}

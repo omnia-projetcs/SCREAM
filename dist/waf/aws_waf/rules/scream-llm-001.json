@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-LLM-001-llm_prompt_injection",
-  "Priority": 220,
+  "Priority": 280,
   "Action": {
     "Count": {}
   },

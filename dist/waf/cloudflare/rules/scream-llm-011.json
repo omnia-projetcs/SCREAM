@@ -1,0 +1,7 @@
+{
+  "ref": "SCREAM-LLM-011",
+  "description": "SCREAM-LLM-011: LLM Prompt Delimiter Injection & Tool-Call Hijack Pattern",
+  "enabled": true,
+  "action": "log",
+  "expression": "(lower(http.request.uri.path) matches \"(?i)^/(?:v1|api)/(?:chat|completions|assistants|llm)\") and ((lower(http.request.body.raw) contains \"<|im_start|>system\") or (lower(http.request.body.raw) contains \"<|system|>\") or (lower(http.request.body.raw) contains \"<<sys>>\") or (lower(http.request.body.raw) contains \"[inst]\") or (lower(http.request.body.raw) contains \"\\\"role\\\":\\\"tool\\\"\"))"
+}

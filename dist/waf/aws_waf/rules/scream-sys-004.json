@@ -1,6 +1,6 @@
 {
   "Name": "SCREAM-SYS-004-ssrf_internal_correlated",
-  "Priority": 490,
+  "Priority": 580,
   "Action": {
     "Block": {}
   },

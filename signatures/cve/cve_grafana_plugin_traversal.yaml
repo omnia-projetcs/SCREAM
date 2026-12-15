@@ -1,0 +1,35 @@
+id: SCREAM-CVE-015
+title: Observability Dashboard Plugin Path Traversal (Grafana Class)
+category: cve
+severity: high
+status: stable
+description: Detects directory traversal patterns targeting static plugin asset handlers on Grafana and observability web dashboards.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Collection
+  cve: CVE-2021-43798
+  exploitdb_id: EDB-50581
+  port: 3000
+detection:
+  logic: all
+  conditions:
+    - field: uri
+      operator: starts_with
+      values:
+        - "/public/plugins/"
+      transforms:
+        - lowercase
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)(?:\\.\\./|\\.\\.%2f|%2e%2e|%252e)"
+      transforms:
+        - url_decode
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Standard plugin asset loads under /public/plugins/ never include parent-directory traversal segments.
+ai_training:
+  intent_label: cve_grafana_plugin_traversal
+  detection_rationale: Traversal segments inside /public/plugins/ requests target arbitrary local file disclosure on observability servers.
+  benign_counterexample_note: Normal dashboard browser requests loading compiled JavaScript or SVG assets from /public/plugins/.

@@ -1,7 +1,7 @@
 {
   "name": "SCREAM-SYS-005: Privileged Admin API Call Correlated With Host Identity Change",
   "enabled": true,
-  "priority": 500,
+  "priority": 590,
   "action": "RULE_ACTION_ALERT",
   "filter": "HTTPMethod == \"POST\" & URL matches \"(?i)^/(?:admin|api/v[0-9]+/admin)/(?:users|roles|tokens|keys)\"",
   "metadata": {

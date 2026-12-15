@@ -1,0 +1,28 @@
+id: SCREAM-CVE-013
+title: Network Device Web UI Auth Bypass Probing (Cisco IOS XE Class)
+category: cve
+severity: critical
+status: stable
+description: Detects external HTTP probes targeting Cisco IOS XE Web UI privilege escalation and legacy level-15 exec paths.
+taxonomy:
+  mitre_tactics:
+    - Initial Access
+    - Persistence
+  cve: CVE-2023-20198
+  port: 443
+detection:
+  logic: any
+  conditions:
+    - field: uri
+      operator: regex
+      values:
+        - "(?i)^/(?:webui/logoutconfirm\\.html|%25/webui/|level/15/exec/)"
+      transforms:
+        - lowercase
+waf_recommendation:
+  default_action: block
+  false_positive_notes: Disable HTTP/HTTPS management on public interfaces of network appliances and enforce edge blocking.
+ai_training:
+  intent_label: cve_cisco_ios_xe_probe
+  detection_rationale: Probing /webui/logoutconfirm.html or double-encoded /webui/ paths indicates scanning for IOS XE Web UI privilege creation.
+  benign_counterexample_note: Out-of-band network management consoles accessed exclusively from dedicated NOC bastion subnets.
